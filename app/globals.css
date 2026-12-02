@@ -114,7 +114,3 @@ dialog::backdrop {
     scroll-behavior: auto;
   }
 }
-
-.bay-scene { scroll-margin-top: 5rem; }
-.cover h1 { overflow-wrap: anywhere; }
-section[id] { scroll-margin-top: 4.5rem; }

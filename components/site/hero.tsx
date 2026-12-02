@@ -13,7 +13,7 @@ export function Hero() {
           <p className="scene-lede">Patios, decks and outdoor gathering spaces. Built by one crew in Collingwood and the Blue Mountains.</p>
           <a className="scene-button" href="#work">View the projects <ArrowDown size={17} aria-hidden="true"/></a>
         </div>
-        <a className="scene-detail" href="/projects/oak-trestle-table/"><Image src="/work/harvest-joinery.webp" alt="Framing square against a timber table base" width={112} height={90}/><span><small>In the workshop</small><strong>The Harvest Table</strong></span><ArrowUpRight size={18} aria-hidden="true"/></a>
+        <a className="scene-detail" href="#craft"><Image src="/work/harvest-joinery.webp" alt="Framing square against a timber table base" width={112} height={90}/><span><small>In the workshop</small><strong>See the joinery</strong></span><ArrowUpRight size={18} aria-hidden="true"/></a>
       </div>
     </div>
   </section>
