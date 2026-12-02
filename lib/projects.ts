@@ -58,7 +58,7 @@ export const caseStudies: CaseStudy[] = [
         duration: 'Days 1 to 2',
         body: 'We shot grades from the porch slab to the drive and marked where the roof sheds water. The path line was moved 300 mm off the drip line so runoff lands in stone, not under it.',
         points: ['Laser grades every 2 m', 'Drip line mapped from the eaves', 'Final line staked with the owners on site'],
-        photos: [jpg('13', 'Granite flagstone laid out from under the covered porch toward the gravel drive')],
+        photos: [{ src: '/work/entry-layout.webp', alt: 'Granite pieces arranged around the covered entry before fitting' }],
       },
       {
         name: 'Excavation and base',
@@ -81,7 +81,7 @@ export const caseStudies: CaseStudy[] = [
         points: ['No saw-cut straight edges', 'Joints held under 15 mm', 'Each stone set and checked with a level'],
         photos: [
           { src: '/work/entry-laying.webp', alt: 'Flagstone pieces laid out around the posts during installation' },
-          jpg('04', 'Hand-cut granite flagstone fitted tight with narrow joints'),
+          { src: '/work/entry-joints.webp', alt: 'Close view of the fitted stone and gravel border' },
         ],
       },
       {
@@ -89,7 +89,7 @@ export const caseStudies: CaseStudy[] = [
         duration: 'Days 19 to 20',
         body: 'A perforated pipe was bedded in clear stone along the runoff side and capped with washed river stone. Joints were swept full of stone chip, and we came back after the first freeze to check every edge.',
         points: ['100 mm perforated pipe to daylight', 'River stone border over the pipe', 'Post-freeze inspection included'],
-        photos: [jpg('17', 'Finished granite walkway with the drainage border running down one side')],
+        photos: [{ src: '/work/entry-border.webp', alt: 'Finished stone edge beside the gravel border' }, { src: '/work/entry-finish-detail.webp', alt: 'Close detail of the gravel and fitted granite on the finished walk' }],
       },
     ],
     outcome:
@@ -97,71 +97,83 @@ export const caseStudies: CaseStudy[] = [
     outcomePhoto: { src: '/work/entry-outcome.webp', alt: 'Granite entry viewed from the lawn in front of the timber canopy' },
   },
   {
-    slug: 'lakeside-deck',
-    title: 'Custom timber deck',
-    place: 'Georgian Bay',
-    year: '2025',
-    duration: '7 weeks',
-    trades: ['Custom decks', 'Railings', 'Landscape lighting'],
-    summary: 'A two-level hardwood deck on helical piles and 140 m of boardwalk to the water, with cable railings and lighting wired in during the framing.',
-    brief:
-      'An older cottage with a failing pressure-treated deck and a narrow path down to the water. The owners wanted somewhere to eat outside as a family of ten, and a safe walk to the dock after dark.',
-    challenge:
-      'Bedrock sits under a thin layer of soil, so poured footings were not practical, and the conservation authority limits disturbance near the shore. Every post had to go in without an excavator.',
-    cover: png('deck-finished', 'Two-level hardwood deck with cable railings and wide stairs stepping down to granite flagstone'),
-    specs: [
-      { label: 'Deck area', value: '68 m² over two levels' },
-      { label: 'Boardwalk', value: '140 m to the water' },
-      { label: 'Decking', value: 'Ipe, 21 mm, hidden fasteners' },
-      { label: 'Framing', value: 'Joists at 300 mm, taped on top' },
-      { label: 'Footings', value: 'Helical steel piles, 34 in total' },
-      { label: 'Railings', value: '316 stainless cable, oak cap' },
-      { label: 'Lighting', value: '12 V riser and post lights, 2700K' },
-      { label: 'Permits', value: 'Building and conservation authority' },
+    "slug": "lakeside-deck",
+    "title": "Custom timber deck and privacy screen",
+    "place": "Southern Georgian Bay",
+    "year": "",
+    "duration": "",
+    "trades": [
+      "Custom decks",
+      "Timber structures"
     ],
-    phases: [
+    "summary": "Broad timber steps and built-in seating make a compact deck feel like a room outdoors.",
+    "brief": "Connect the house to the patio with enough space to sit and gather.",
+    "challenge": "The deck, steps, seating and screening share a compact footprint. The edges and transitions do most of the work.",
+    "cover": {
+      "src": "/work/deck-finished-wide.webp",
+      "alt": "Finished timber deck with broad steps, seating and privacy screen"
+    },
+    "specs": [
       {
-        name: 'Design and permits',
-        duration: 'Weeks 1 to 2',
-        body: 'We drew the deck to the cottage floor height so there is no step out the door, and split it into two levels to follow the rock. Drawings went to the township and the conservation authority together.',
-        points: ['Level with the interior floor', 'Lower level sized for a table of ten', 'Joint permit submission'],
-        photos: [jpg('57', 'The old dock and deck stripped back to inspect the timber below')],
-      },
-      {
-        name: 'Piles and framing',
-        duration: 'Weeks 3 to 4',
-        body: 'Helical piles were driven by hand-held machine to refusal on the bedrock, so nothing had to be dug near the shore. The frame went in at 300 mm centres, with butyl tape on every joist to stop rot at the fasteners.',
-        points: ['34 helical piles, torque logged on each', 'Joists at 300 mm for hardwood', 'Joist tape on every top edge'],
-        photos: [png('deck-framing', 'Deck joists on helical steel piles with black joist tape on every top edge')],
-      },
-      {
-        name: 'Wiring in the frame',
-        duration: 'Week 4',
-        body: 'Low-voltage cable was run through the open framing before a board went down, with a riser light on every stair and posts along the boardwalk. Doing it now means no surface conduit and nothing to dig up later.',
-        points: ['Cable run before decking', 'Riser light on every step', 'Timer and dimmer at the door'],
-        photos: [png('lighting-fixture', 'Bronze low-voltage path light fixture set beside stone')],
-      },
-      {
-        name: 'Decking and stairs',
-        duration: 'Weeks 5 to 6',
-        body: 'Ipe boards were picture-framed at the edges and fixed with hidden clips, so there are no screw heads underfoot. Stairs were set wide and shallow so they are easy to carry food down.',
-        points: ['Picture-frame border boards', 'Hidden clip fasteners', 'Stairs at a 150 mm rise'],
-        photos: [
-          jpg('12', 'Decking framed tight around a piling, with a cleat set flush at the edge'),
-          jpg('02', 'New decking running the full length of the boardwalk'),
-        ],
-      },
-      {
-        name: 'Railings and boardwalk',
-        duration: 'Week 7',
-        body: 'Cable railings went on the upper level, where the drop is over 600 mm, capped in white oak. The boardwalk follows the shoreline to a wide landing at the water.',
-        points: ['Cable spaced under 100 mm', 'Oak cap oiled on site', 'Landing sized for chairs at the water'],
-        photos: [jpg('63', 'The boardwalk following the shoreline down to the water with timber steps')],
-      },
+        "label": "Details",
+        "value": "Wide steps, privacy screen and built-in seating"
+      }
     ],
-    outcome:
-      'The family eats outside most nights from May to October. The walk to the dock is lit end to end, and no part of the deck needs staining.',
-    outcomePhoto: jpg('62', 'Wide decked landing at the head of the channel'),
+    "phases": [
+      {
+        "name": "Set the perimeter",
+        "duration": "",
+        "body": "Follow the deck edge where it passes the existing wall. This junction shows where the new surface meets the house.",
+        "points": [],
+        "photos": [
+          {
+            "src": "/work/deck-trim.webp",
+            "alt": "Timber boards meeting the wall at the edge of the deck"
+          }
+        ]
+      },
+      {
+        "name": "Connect the patio",
+        "duration": "",
+        "body": "The broad timber steps carry the deck out to the patio and make the entry usable across the width.",
+        "points": [],
+        "photos": [
+          {
+            "src": "/work/deck-wide-steps.webp",
+            "alt": "Wide timber steps meeting the existing patio"
+          }
+        ]
+      },
+      {
+        "name": "Build the screen",
+        "duration": "",
+        "body": "The dark privacy screen defines the outside edge of the seating area.",
+        "points": [],
+        "photos": [
+          {
+            "src": "/work/deck-screen-outer.webp",
+            "alt": "Dark privacy screening and timber framing viewed from outside"
+          }
+        ]
+      },
+      {
+        "name": "Fit the seating",
+        "duration": "",
+        "body": "The timber seat and surrounding screens give the terrace a place to gather.",
+        "points": [],
+        "photos": [
+          {
+            "src": "/work/deck-seating.webp",
+            "alt": "Built-in timber seating beside the dark screen"
+          }
+        ]
+      }
+    ],
+    "outcome": "The finished deck opens over broad steps to the patio, with a screened corner for seating.",
+    "outcomePhoto": {
+      "src": "/work/deck-finished-wide.webp",
+      "alt": "Finished timber deck with broad steps, seating and privacy screen"
+    }
   },
   {
     slug: 'stone-porch',
@@ -211,91 +223,245 @@ export const caseStudies: CaseStudy[] = [
     outcomePhoto: jpg('07', 'Stone-faced columns and porch wall with dark stone treads over the steps'),
   },
   {
-    slug: 'oak-trestle-table',
-    title: 'The Harvest Table',
-    place: 'From the workshop',
-    year: 'Photo journal',
-    duration: 'Restoration',
-    trades: ['Custom outdoor tables'],
-    summary: 'A long outdoor harvest table, seen from the workshop bench to its setting among the evergreens.',
-    brief: 'Follow the restoration through the timber, the details of the frame and the long tabletop.',
-    challenge: 'A table of this length makes the condition of the boards, the fit of the frame and the finish across the top especially visible.',
-    cover: { src: '/work/harvest-finished.webp', alt: 'Long wooden harvest table set in front of evergreens' },
-    specs: [
-      { label: 'Project', value: 'Outdoor harvest table restoration' },
-      { label: 'Details', value: 'Timber surfaces, frame and tabletop' },
+    "slug": "oak-trestle-table",
+    "title": "The Blue Mountains Harvest Table",
+    "place": "The Blue Mountains",
+    "year": "2026",
+    "duration": "",
+    "trades": [
+      "Custom outdoor tables",
+      "Furniture restoration"
     ],
-    phases: [
+    "summary": "An outdoor farmhouse table saved from the firewood pile, with its original timber and hand-cut joinery still visible under the new whitewash.",
+    "brief": "The table was set aside during a granite walk and herringbone patio build. With the homeowner’s go-ahead, the crew brought it back to the shop to see what could be saved.",
+    "challenge": "It was headed back outside into full sun and rain. The team had to rebuild the structure and protect the timber while keeping the worn edges, nail holes and grey undertones that made it worth saving.",
+    "cover": {
+      "src": "/work/harvest-journal-26.webp",
+      "alt": "Finished whitewashed harvest table with pale top and restored trestle base"
+    },
+    "specs": [
       {
-        name: 'Inspect the boards',
-        duration: 'Preparation',
-        body: 'The workshop photos show individual boards laid out on stands, with the timber face and edges exposed for inspection.',
-        points: ['Review the full length of each board', 'Check the faces and edges before reassembly'],
-        photos: [{ src: '/work/harvest-raw.webp', alt: 'Long timber board supported on workshop stands' }],
+        "label": "Original construction",
+        "value": "Through mortise-and-tenon base with square-cut nails in the top"
       },
       {
-        name: 'Check the frame',
-        duration: 'Fit',
-        body: 'A framing square against the timber support shows the close work at the base, where small adjustments matter over the length of the table.',
-        points: ['Check the frame for square', 'Review the connection between the legs and rails'],
-        photos: [{ src: '/work/harvest-joinery.webp', alt: 'Framing square held against the timber table frame' }],
+        "label": "Repairs",
+        "value": "Reinforced frame and marine epoxy fills"
       },
       {
-        name: 'Work the tabletop',
-        duration: 'Surface preparation',
-        body: 'The long top is worked in sections. The bench photo shows the length of the surface and the tools set out beside it.',
-        points: ['Prepare the long face and edges', 'Check the surface across adjoining pieces'],
-        photos: [{ src: '/work/harvest-finish.webp', alt: 'Long tabletop section on workshop stands beside tools' }],
+        "label": "Finish",
+        "value": "Hand-worked whitewash with seven coats of satin marine clear coat"
       },
+      {
+        "label": "Exterior details",
+        "value": "Spaced top boards and recessed rubber feet"
+      }
     ],
-    outcome: 'The wide garden view shows the table’s proportions in its outdoor setting.',
-    outcomePhoto: { src: '/work/harvest-finished.webp', alt: 'Wooden harvest table against a backdrop of evergreens' },
+    "phases": [
+      {
+        "name": "Rescue and assess",
+        "duration": "",
+        "body": "The table had been moved aside while the new patio went in. Pieces came loose every time it was moved, but once it was in the shop, the timber proved sound. The trouble was in its joints, weathered top and old coating.",
+        "points": [],
+        "photos": [
+          {
+            "src": "/work/harvest-journal-1.webp",
+            "alt": "Original table set aside in the woods"
+          },
+          {
+            "src": "/work/harvest-journal-2.webp",
+            "alt": "Weathered tabletop on supports during assessment"
+          }
+        ]
+      },
+      {
+        "name": "Take the base apart",
+        "duration": "",
+        "body": "Square-cut nails in the top and hand-cut through mortise-and-tenon joints in the base gave clues to the table’s age. Heat released the old glue in three legs. The fourth had been repaired with newer glue and needed a careful cut to free it.",
+        "points": [],
+        "photos": [
+          {
+            "src": "/work/harvest-journal-3.webp",
+            "alt": "Timber board and exposed fasteners during disassembly"
+          },
+          {
+            "src": "/work/harvest-journal-8.webp",
+            "alt": "Original mortise area exposed on a table leg"
+          },
+          {
+            "src": "/work/harvest-journal-9.webp",
+            "alt": "Framing square beside the original table joint"
+          }
+        ]
+      },
+      {
+        "name": "Square and reinforce the frame",
+        "duration": "",
+        "body": "The original joints were cleaned, glued and wedged square. Structural fasteners reinforce the frame from underneath so the joinery and old timber remain the details you see in use.",
+        "points": [],
+        "photos": [
+          {
+            "src": "/work/harvest-journal-5.webp",
+            "alt": "Clamped table frame during reassembly"
+          },
+          {
+            "src": "/work/harvest-journal-10.webp",
+            "alt": "Close view of a frame joint during repair"
+          },
+          {
+            "src": "/work/harvest-journal-13.webp",
+            "alt": "Reassembled corner of the table frame"
+          }
+        ]
+      },
+      {
+        "name": "Repair cracks and nail holes",
+        "duration": "",
+        "body": "The crew glued sound splits and used marine epoxy for the remaining voids. Dark pigment blended the larger repairs into the weathered boards. Clear epoxy kept old nail holes visible while sealing them.",
+        "points": [],
+        "photos": [
+          {
+            "src": "/work/harvest-journal-17.webp",
+            "alt": "Weathered boards with filled splits along the surface"
+          },
+          {
+            "src": "/work/harvest-journal-18.webp",
+            "alt": "Close view of dark repair areas on the old boards"
+          },
+          {
+            "src": "/work/harvest-journal-19.webp",
+            "alt": "Epoxy materials laid out in the workshop"
+          }
+        ]
+      },
+      {
+        "name": "Flatten the top by hand",
+        "duration": "",
+        "body": "The boards had cupped in the sun. A planer would have erased too much character, so the crew used belt and finish sanders, working from 60 to 320 grit. The two boards with the original square pins were moved to the outside edges where they would be visible.",
+        "points": [],
+        "photos": [
+          {
+            "src": "/work/harvest-journal-15.webp",
+            "alt": "Long board laid out for sanding"
+          },
+          {
+            "src": "/work/harvest-journal-16.webp",
+            "alt": "Sander beside a board being flattened"
+          },
+          {
+            "src": "/work/harvest-journal-22.webp",
+            "alt": "Prepared tabletop boards laid out together"
+          }
+        ]
+      },
+      {
+        "name": "Build the whitewash in layers",
+        "duration": "",
+        "body": "Grey undertones were set first. Dylan then tested whites and rubbed the chosen blend into each board. She sanded back selected areas and repeated the process so the finish kept its depth and the old wood showed through.",
+        "points": [],
+        "photos": [
+          {
+            "src": "/work/harvest-journal-27.webp",
+            "alt": "Whitewashed surface showing the grain and old timber marks"
+          },
+          {
+            "src": "/work/harvest-journal-28.webp",
+            "alt": "Pale finish across multiple tabletop boards"
+          }
+        ]
+      },
+      {
+        "name": "Seal, refit and protect the feet",
+        "duration": "",
+        "body": "Seven coats of satin marine clear coat went on before final fitting. The top went back together with small spaces between the boards so rain can pass through. Recessed rubber feet lift the ends of the legs clear of standing water.",
+        "points": [],
+        "photos": [
+          {
+            "src": "/work/harvest-journal-25.webp",
+            "alt": "Restored table corner with whitewashed top and leg"
+          },
+          {
+            "src": "/work/harvest-journal-30.webp",
+            "alt": "Underside of the table showing the fitted supports"
+          }
+        ]
+      }
+    ],
+    "outcome": "The finished table retains the old timber’s colour and wear. The whitewash follows the grain, and the rebuilt base is ready for its place on the patio again.",
+    "outcomePhoto": {
+      "src": "/work/harvest-journal-26.webp",
+      "alt": "Finished whitewashed harvest table with pale top and restored trestle base"
+    }
   },
   {
-    slug: 'patio-restoration',
-    title: 'Flagstone patio restoration',
-    place: 'Georgian Bay',
-    year: '2025',
-    duration: '6 days',
-    trades: ['Natural stone', 'Property care'],
-    summary: 'A twenty-year-old 64 m² flagstone patio brought back without replacing the stone: joints raked, lifted pieces reset and the field swept tight.',
-    brief:
-      'A good stone patio that had been let go: weeds in every joint, several lifted stones and a slope that held water by the house. The owners asked whether it needed replacing. It did not.',
-    challenge:
-      'Pressure-washing a weedy patio blasts out the bedding and loosens the stone. The joints had to be cleared by hand first, and the lifted stones reset on new base without disturbing the rest.',
-    cover: jpg('24', 'Restored flagstone patio, the irregular stones swept tight and edged by a stacked stone wall'),
-    specs: [
-      { label: 'Area', value: '64 m²' },
-      { label: 'Stones reset', value: '23' },
-      { label: 'Joints', value: 'Raked, refilled with stone chip' },
-      { label: 'Washing', value: 'Low pressure, after raking' },
-      { label: 'Ongoing', value: 'Spring and fall visits' },
+    "slug": "patio-restoration",
+    "title": "Herringbone patio",
+    "place": "Southern Georgian Bay",
+    "year": "",
+    "duration": "",
+    "trades": [
+      "Custom stonework"
     ],
-    phases: [
+    "summary": "A herringbone field with a defined edge extends the living space outside the house.",
+    "brief": "Shape a paved terrace alongside the rear doors and carry the pattern across the full surface.",
+    "challenge": "The diagonal pattern has to land cleanly at the house, around the lawn edge and along the border.",
+    "cover": {
+      "src": "/work/patio-complete.webp",
+      "alt": "Finished herringbone patio beside a dark exterior"
+    },
+    "specs": [
       {
-        name: 'Rake every joint',
-        duration: 'Days 1 to 2',
-        body: 'Every joint was cleared of roots and soil by hand before any water touched the stone. This is what keeps the bedding intact under the field.',
-        points: ['Roots pulled, not cut', 'Soil cleared to the bedding', 'Debris bagged and removed'],
-        photos: [jpg('40', 'Weeds and debris being pulled from the patio joints before washing')],
+        "label": "Pattern",
+        "value": "Herringbone"
       },
       {
-        name: 'Reset lifted stone',
-        duration: 'Days 3 to 4',
-        body: 'Twenty-three stones were lifted, their base dug out and replaced with fresh screenings, then reset to the fall. Nothing was shimmed with sand.',
-        points: ['New screenings under each stone', 'Fall corrected at the house', 'Each reset stone checked with a level'],
-        photos: [jpg('39', 'Patio part way through washing, with reset stones in place')],
-      },
-      {
-        name: 'Wash and sweep',
-        duration: 'Days 5 to 6',
-        body: 'A low-pressure wash took the surface back to clean stone, then the joints were swept full and wetted down to settle. The patio is now on a spring and fall care visit.',
-        points: ['Low-pressure wash only', 'Joints swept full twice', 'Added to the property care plan'],
-        photos: [jpg('24', 'Flagstone patio washed clean and swept tight')],
-      },
+        "label": "Edges",
+        "value": "Defined perimeter bordering the lawn and house"
+      }
     ],
-    outcome: 'The patio looks close to new for a fraction of a rebuild, and the water by the house now drains away.',
-    outcomePhoto: jpg('24', 'Restored flagstone patio edged by a stacked stone wall'),
+    "phases": [
+      {
+        "name": "Prepare the field",
+        "duration": "",
+        "body": "The work begins with an open base and enough room to establish the starting lines.",
+        "points": [],
+        "photos": [
+          {
+            "src": "/work/patio-base.webp",
+            "alt": "Prepared patio base with the first rows of pavers"
+          }
+        ]
+      },
+      {
+        "name": "Lay the pattern",
+        "duration": "",
+        "body": "The arrangement of the early rows determines where the diagonal joints meet the perimeter.",
+        "points": [],
+        "photos": [
+          {
+            "src": "/work/patio-field.webp",
+            "alt": "Herringbone paving field with the border taking shape"
+          }
+        ]
+      },
+      {
+        "name": "Fit the border",
+        "duration": "",
+        "body": "The perimeter finishes the pattern and defines the change from stone to lawn.",
+        "points": [],
+        "photos": [
+          {
+            "src": "/work/patio-edge.webp",
+            "alt": "Broad view of the herringbone field and its edge"
+          }
+        ]
+      }
+    ],
+    "outcome": "The finished patio reads as one continuous field from the rear doors to the garden edge.",
+    "outcomePhoto": {
+      "src": "/work/patio-complete.webp",
+      "alt": "Finished herringbone patio beside a dark exterior"
+    }
   },
 ]
 

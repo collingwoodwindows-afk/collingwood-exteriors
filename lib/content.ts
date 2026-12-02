@@ -115,8 +115,8 @@ export const projects: Project[] = [
     title: 'White oak trestle table',
     place: 'Thornbury, Ontario',
     category: 'Custom Tables',
-    cover: { src: '/work/harvest-finished.webp', alt: 'Solid white oak trestle dining table on a granite flagstone patio' },
-    wide: [{ src: '/work/harvest-finished.webp', alt: 'White oak trestle table set on a flagstone patio' }],
+    cover: { src: '/work/harvest-journal-26.webp', alt: 'Solid white oak trestle dining table on a granite flagstone patio' },
+    wide: [{ src: '/work/harvest-journal-26.webp', alt: 'White oak trestle table set on a flagstone patio' }],
     details: [
       { src: '/work/harvest-joinery.webp', alt: 'Hand-cut mortise and tenon joint in an oak table leg' },
       { src: '/work/harvest-finish.webp', alt: 'Penetrating oil being rubbed into the planed oak top' },
@@ -241,9 +241,9 @@ export const process: Record<'flagstone' | 'tables', Step[]> = {
       detail: 'The workshop view shows how much room it takes to work across the full length of a harvest table.',
     },
     {
-      title: 'Set it outdoors',
-      photo: { src: '/work/harvest-finished.webp', alt: 'Long wooden harvest table among evergreens' },
-      note: 'The garden view puts the scale of the table in context.',
+      title: 'See the finished table',
+      photo: { src: '/work/harvest-journal-26.webp', alt: 'Finished whitewashed harvest table in the workshop' },
+      note: 'The finished whitewash shows the original grain and age of the boards.',
       detail: 'See the full Harvest Table entry in the project journal for the detail photos.',
     },
   ],

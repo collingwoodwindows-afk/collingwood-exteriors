@@ -14,5 +14,5 @@ export const nav = [
   { href: '/#services', label: 'Services' },
   { href: '/#work', label: 'Project journal' },
   { href: '/#craft', label: 'Craft' },
-  { href: '/about', label: 'About' },
+  { href: '/about/', label: 'About' },
 ]

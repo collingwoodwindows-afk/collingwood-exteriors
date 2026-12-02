@@ -54,7 +54,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               { label: 'Completed', value: c.year },
               { label: 'Duration', value: c.duration },
               { label: 'Phases', value: `${c.phases.length} phases` },
-            ].map((f) => (
+            ].filter((f) => f.value).map((f) => (
               <div key={f.label} className="flex flex-col gap-1 border-r py-7 pr-4 last:border-r-0 md:px-6 md:first:pl-0">
                 <dt className="text-xs uppercase tracking-[0.18em] text-muted-foreground">{f.label}</dt>
                 <dd className="font-display text-xl tracking-tight">{f.value}</dd>
@@ -84,7 +84,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                     How it was built
                   </h2>
                 </div>
-                <ol className="hidden flex-col border-l lg:flex">
+                <ol className="flex flex-col border-l">
                   {c.phases.map((ph, i) => (
                     <li key={ph.name}>
                       <a href={`#phase-${i + 1}`} className="flex flex-col gap-0.5 py-3 pl-5 text-sm hover:text-primary">
@@ -95,13 +95,14 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                       </a>
                     </li>
                   ))}
+                  <li><a href="#result" className="block py-3 pl-5 text-sm font-medium">See the finished work</a></li>
                 </ol>
               </div>
             </aside>
 
             <ol className="flex flex-col gap-20 lg:col-span-8">
               {c.phases.map((ph, i) => (
-                <li key={ph.name} id={`phase-${i + 1}`} className="flex scroll-mt-12 flex-col gap-6 border-t pt-8">
+                <li key={ph.name} id={`phase-${i + 1}`} className="flex scroll-mt-24 flex-col gap-6 border-t pt-8">
                   <div className="flex items-baseline justify-between gap-4">
                     <h3 className="font-display text-2xl font-medium tracking-[-0.02em] md:text-3xl">
                       <span className="mr-3 text-muted-foreground">{i + 1}</span>
@@ -111,20 +112,23 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                   </div>
                   <div className={ph.photos.length > 1 ? 'grid gap-3 sm:grid-cols-2' : ''}>
                     {ph.photos.map((photo) => (
-                      <div key={photo.src} className="relative aspect-[4/3] overflow-hidden bg-background">
-                        <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
-                      </div>
+                      <figure key={photo.src} className="mb-2">
+                        <a href={photo.src} className="relative block aspect-[4/3] overflow-hidden bg-background" aria-label={'View full image: ' + photo.alt}>
+                          <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-contain" />
+                        </a>
+                        <figcaption className="mt-2 text-sm text-muted-foreground">{photo.alt}</figcaption>
+                      </figure>
                     ))}
                   </div>
-                  <div className="grid gap-6 md:grid-cols-5">
-                    <p className="leading-relaxed text-pretty md:col-span-3">{ph.body}</p>
-                    <ul className="flex flex-col gap-2 text-sm text-muted-foreground md:col-span-2">
+                  <div className={ph.points.length ? "grid gap-6 md:grid-cols-5" : ""}>
+                    <p className="max-w-prose leading-relaxed text-pretty md:col-span-3">{ph.body}</p>
+                    {ph.points.length > 0 && <ul className="flex flex-col gap-2 text-sm text-muted-foreground md:col-span-2">
                       {ph.points.map((pt) => (
                         <li key={pt} className="border-b pb-2">
                           {pt}
                         </li>
                       ))}
-                    </ul>
+                    </ul>}
                   </div>
                 </li>
               ))}
@@ -147,7 +151,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           </dl>
         </section>
 
-        <section className="bg-foreground text-primary-foreground">
+        <section id="result" className="scroll-mt-24 bg-foreground text-primary-foreground">
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 md:px-10 md:py-32 lg:grid-cols-2 lg:gap-20">
             <div className="relative aspect-[4/3] overflow-hidden">
               <Image src={c.outcomePhoto.src} alt={c.outcomePhoto.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />

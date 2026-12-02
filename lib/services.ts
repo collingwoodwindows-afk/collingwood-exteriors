@@ -124,7 +124,7 @@ export const services: Service[] = [
     name: 'Outdoor tables',
     line: 'Handcrafted harvest tables, benches and outdoor dining pieces sized to your space.',
     points: ['Timber and finish selected for the setting', 'Custom sizing', 'Refinishing and restoration'],
-    img: { src: '/work/harvest-finished.webp', alt: 'Long wooden harvest table in a garden setting' },
+    img: { src: '/work/harvest-journal-26.webp', alt: 'Restored whitewashed table in the workshop' },
     statement: 'A table built the same way as the pavilion over it.',
     intro:
       'Our tables are built in the shop from air-dried local white oak, joined with drawbored mortise and tenons and pegged so they can move with the seasons without loosening. They are sized to your patio and the people who sit at it.',
@@ -224,7 +224,7 @@ export const services: Service[] = [
     name: 'Custom decks',
     line: 'Hardwood decks, elevated terraces and boardwalks, engineered on helical piles and drawn to the floor of the house.',
     points: ['Ipe, white oak or thermally modified ash', 'Helical piles, no digging near the water', 'Lighting and railings built into the frame'],
-    img: { src: '/work/deck-finished.png', alt: 'Two-level hardwood deck with cable railings stepping down to granite flagstone' },
+    img: { src: '/work/deck-finished-wide.webp', alt: 'Two-level hardwood deck with cable railings stepping down to granite flagstone' },
     statement: 'Decks drawn to the floor of the house, not the lumberyard.',
     intro:
       'Decks are engineered on helical piles so we never dig near the shoreline, framed with hidden fasteners and built with lighting and railings in the frame from day one. The result reads as an extension of the house.',
@@ -237,7 +237,7 @@ export const services: Service[] = [
     ],
     gallery: [
       { src: '/work/deck-framing.png', alt: 'Deck framing on helical piles' },
-      { src: '/work/deck-finished.png', alt: 'Finished two-level hardwood deck with cable railings' },
+      { src: '/work/deck-finished-wide.webp', alt: 'Finished two-level hardwood deck with cable railings' },
     ],
     specs: [
       { label: 'Decking', value: 'Ipe, white oak or thermally modified ash' },

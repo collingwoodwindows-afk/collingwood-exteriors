@@ -2,22 +2,21 @@ import { site } from '@/lib/site'
 
 export function Mark({ className = '' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden="true" fill="currentColor">
-      <rect x="3" y="21" width="12" height="7" />
-      <rect x="17" y="21" width="12" height="7" />
-      <rect x="9" y="12.5" width="14" height="7" />
-      <path d="M16 3 L25 11 H7 Z" />
+    <svg viewBox="0 0 44 44" className={className} aria-hidden="true" fill="none">
+      <path d="M31.5 11.5a14 14 0 1 0 0 21" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M34.5 15.5H23l-5 6.5M34.5 22H18l-5 6.5h21.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }
 
 export function Wordmark({ sub = true, className = '' }: { sub?: boolean; className?: string }) {
   return (
-    <span className={`flex items-center gap-3 ${className}`}>
-      <Mark className="size-7 shrink-0 text-accent md:size-8" />
+    <span className={['flex items-center gap-2.5', className].join(' ')}>
+      <Mark className="size-9 shrink-0 text-accent md:size-11" />
       <span className="flex flex-col leading-none">
-        <span className="font-display text-lg font-semibold tracking-tight md:text-xl">{site.name}</span>
-        {sub && <span className="mt-1.5 text-[10px] uppercase tracking-[0.24em] opacity-60">{site.tagline}</span>}
+        <span style={{ fontFamily: "Georgia, serif" }} className="text-[1.35rem] tracking-[-0.035em] md:text-[1.65rem]">Collingwood</span>
+        <span className="mt-1 text-[0.58rem] font-semibold uppercase tracking-[0.32em]">Exteriors</span>
+        {sub && <span className="mt-1.5 hidden text-[0.58rem] uppercase tracking-[0.16em] opacity-75 lg:block">{site.tagline}</span>}
       </span>
     </span>
   )

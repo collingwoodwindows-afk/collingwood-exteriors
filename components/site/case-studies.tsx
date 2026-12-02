@@ -15,7 +15,7 @@ export function CaseStudies() {
     </article>
     <h3 className="journal-more">More from the journal</h3><div className="project-wall journal-grid">{more.map(p => <Link key={p.slug} className="project-panel" href={`/projects/${p.slug}`}>
       <Image src={p.cover.src} alt={p.cover.alt} fill sizes="(min-width:1100px) 24vw,(min-width:650px) 47vw,100vw" className="object-cover"/>
-      <div className="panel-caption"><div><small>{p.place} / {p.year}</small><h3>{p.title}</h3></div><ArrowUpRight aria-hidden="true"/></div>
+      <div className="panel-caption"><div><small>{[p.place, p.year].filter(Boolean).join(' / ')}</small><h3>{p.title}</h3></div><ArrowUpRight aria-hidden="true"/></div>
     </Link>)}</div>
   </div></section>
 }
