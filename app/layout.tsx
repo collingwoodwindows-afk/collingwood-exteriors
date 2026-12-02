@@ -1,28 +1,10 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter_Tight, Geist } from 'next/font/google'
-
+import { Geist } from 'next/font/google'
+import { SiteHeader } from '@/components/site/site-header'
+import { SiteFooter } from '@/components/site/site-footer'
+import {site} from '@/lib/site'
 import './globals.css'
-
-const display = Inter_Tight({ subsets: ['latin'], variable: '--font-display' })
-const geist = Geist({ subsets: ['latin'], variable: '--font-geist' })
-
-export const metadata: Metadata = {
-  title: 'Collingwood Exteriors | Custom stonework, lighting and railings',
-  description:
-    'Custom natural stonework, architectural outdoor lighting and premium railings for properties in Collingwood and southern Georgian Bay.',
-}
-
-export const viewport: Viewport = {
-  themeColor: '#14191c',
-}
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en" className={`${display.variable} ${geist.variable} bg-background`}>
-      <body className="font-sans">
-        {children}
-
-      </body>
-    </html>
-  )
-}
+const geist=Geist({subsets:['latin'],variable:'--font-geist'})
+export const metadata:Metadata={metadataBase:new URL(site.url),robots:{index:false,follow:false},title:{default:'Collingwood Exteriors | Stonework, Lighting & Railings',template:'%s | Collingwood Exteriors'},description:site.description,openGraph:{siteName:site.name,title:site.name,description:site.description,locale:'en_CA',type:'website',images:[{url:'/work/porch-after-dark.webp',alt:'A Georgian Bay terrace at dusk'}]}}
+export const viewport:Viewport={themeColor:'#192d29'}
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en-CA" className={`${geist.variable} bg-background`}><body className="font-sans"><SiteHeader/>{children}<SiteFooter/></body></html>}

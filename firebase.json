@@ -1,0 +1,1 @@
+{"hosting":{"site":"cullen-contracting","public":"out","ignore":["firebase.json","**/.*","**/node_modules/**"],"headers":[{"source":"**","headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow"}]}]}}
