@@ -2,10 +2,20 @@
 
 import { useState } from 'react'
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
-import { site } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
-const scopes = ['Custom stonework', 'Architectural lighting', 'Custom railings']
+const scopes = [
+  'Flagstone patio or walk',
+  'Stone steps or porch',
+  'Railings',
+  'Landscape lighting',
+  'Timber pavilion or deck',
+  'Fire feature',
+  'Custom deck or terrace',
+  'Custom outdoor table',
+  'Seasonal care',
+  'Something else',
+]
 const sizes = ['Under 20 m²', '20 to 60 m²', 'Over 60 m²', 'Not sure yet']
 const timelines = ['This season', 'Next spring', 'Within a year', 'Just planning']
 const stepNames = ['Scope', 'Size & timing', 'Your details']
@@ -45,7 +55,7 @@ export function ConsultForm() {
     e.preventDefault()
     if (step < 2) return next()
     if (!data.name.trim() || !/^\S+@\S+\.\S+$/.test(data.email) || !data.address.trim())
-      return setError('Add your name, a valid email and the project town or neighbourhood.')
+      return setError('Add your name, a valid email and the property address.')
     setSent(true)
   }
 
@@ -59,7 +69,7 @@ export function ConsultForm() {
               Walk the property with us.
             </h2>
             <p className="max-w-sm leading-relaxed text-primary-foreground/80">
-              Tell us what you have in mind. We’ll review the details and talk through whether a site visit makes sense.
+              Three short steps. Send us your brief to start the conversation.
             </p>
           </div>
 
@@ -67,9 +77,9 @@ export function ConsultForm() {
             <p className="text-xs uppercase tracking-[0.2em] text-primary-foreground/60">What happens next</p>
             <ol className="mt-4 flex flex-col border-t border-primary-foreground/15">
               {[
-                ['Site walk', 'Review the property, access and the areas you want to improve.'],
-                ['Drawn proposal', 'Review materials, the scope of work and the estimate before deciding.'],
-                ['Booked crew', 'Agree on timing and walk through the finished work together.'],
+                ['Site walk', 'An hour on the property with the person who will run the job, not a salesperson.'],
+                ['Drawn proposal', 'Review the scope, materials and estimate before deciding.'],
+                ['Booked crew', 'A start date and one crew from first dig to final walk-through.'],
               ].map(([title, body]) => (
                 <li key={title} className="flex flex-col gap-1 border-b border-primary-foreground/15 py-4">
                   <span className="font-display text-lg font-medium tracking-tight">{title}</span>
@@ -82,13 +92,13 @@ export function ConsultForm() {
           <div className="flex flex-col gap-1 text-sm text-primary-foreground/70">
             <span>Prefer to talk?</span>
             <a
-              href={`tel:${site.tel}`}
+              href="tel:+17052206574"
               className="font-display text-2xl tracking-tight text-primary-foreground transition-colors hover:text-accent"
             >
-              {site.phone}
+              (705) 220-6574
             </a>
-            <a href={`mailto:${site.email}`} className="transition-colors hover:text-accent">
-              {site.email}
+            <a href="mailto:cullencontracting@gmail.com" className="transition-colors hover:text-accent">
+              cullencontracting@gmail.com
             </a>
           </div>
         </div>
@@ -102,7 +112,7 @@ export function ConsultForm() {
               <h3 className="font-serif text-3xl tracking-tight">Thank you, {data.name.split(' ')[0]}.</h3>
               <p className="leading-relaxed text-muted-foreground">
                 Your project brief is ready. Open it in your email app, review it, then press send to request your visit.
-                <a className="solid-link mt-5" href={`mailto:${site.email}?subject=Site%20visit%20request&body=${encodeURIComponent([data.name, data.email, data.phone, data.address, data.scope.join(', '), data.size, data.timeline, data.notes].filter(Boolean).join('\n'))}`}>Open email draft ↗</a>
+                <a className="solid-link mt-5" href={`mailto:cullencontracting@gmail.com?subject=Site%20visit%20request&body=${encodeURIComponent([data.name, data.email, data.phone, data.address, data.scope.join(', '), data.size, data.timeline, data.notes].filter(Boolean).join('\n'))}`}>Open email draft ↗</a>
               </p>
               <button
                 onClick={() => {
@@ -176,10 +186,10 @@ export function ConsultForm() {
                   <Field label="Email" type="email" value={data.email} onChange={(v) => set('email', v)} autoComplete="email" required />
                   <Field label="Phone (optional)" type="tel" value={data.phone} onChange={(v) => set('phone', v)} autoComplete="tel" />
                   <Field
-                    label="Project town or neighbourhood"
+                    label="Property address"
                     value={data.address}
                     onChange={(v) => set('address', v)}
-                    autoComplete="address-level2"
+                    autoComplete="street-address"
                     required
                   />
                   <label className="flex flex-col gap-2 text-sm sm:col-span-2">

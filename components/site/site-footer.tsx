@@ -21,7 +21,7 @@ export function SiteFooter() {
         <div className="flex flex-col gap-6 md:col-span-4">
           <Wordmark />
           <p className="max-w-sm leading-relaxed text-primary-foreground/70">
-            Stonework, architectural lighting and custom railings for properties across southern Georgian Bay.
+            Stone, water, light and timber for properties across southern Georgian Bay.
           </p>
           <div className="flex flex-col gap-1">
             <a href={`tel:${site.tel}`} className="font-display text-xl tracking-tight hover:text-accent">
@@ -49,6 +49,7 @@ export function SiteFooter() {
           <ul className="mt-4 flex flex-col gap-2 text-sm text-primary-foreground/75">
             <li><Link href="/about" className="hover:text-primary-foreground">About the crew</Link></li>
             <li><Link href="/#work" className="hover:text-primary-foreground">Case studies</Link></li>
+            <li><Link href="/#craft" className="hover:text-primary-foreground">Process &amp; craft</Link></li>
             <li><Link href="/#consult" className="hover:text-primary-foreground">Book a visit</Link></li>
           </ul>
         </nav>

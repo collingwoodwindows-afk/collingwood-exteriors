@@ -115,7 +115,6 @@ dialog::backdrop {
   }
 }
 
-.scene-copy h1 { font-size: clamp(2.2rem, 8.2vw, 7.4rem); line-height: .97; }
-.journal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.journal-grid .project-panel:nth-child(n) { aspect-ratio: 1.4; }
-@media (max-width: 600px) { .journal-grid { grid-template-columns: 1fr; } }
+.bay-scene { scroll-margin-top: 5rem; }
+.cover h1 { overflow-wrap: anywhere; }
+section[id] { scroll-margin-top: 4.5rem; }

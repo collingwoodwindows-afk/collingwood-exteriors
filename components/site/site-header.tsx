@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { Menu, Phone, X } from 'lucide-react'
 
-import { nav, site } from '@/lib/site'
+import { nav } from '@/lib/site'
 import { Wordmark } from './wordmark'
 
 export function SiteHeader() {
@@ -55,11 +55,11 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-3">
           <a
-            href={`tel:${site.tel}`}
+            href="tel:+17052206574"
             className="hidden items-center gap-2 text-sm text-primary-foreground/75 transition-colors hover:text-primary-foreground lg:flex"
           >
             <Phone className="size-4" aria-hidden="true" />
-            {site.phone}
+            (705) 220-6574
           </a>
           <a
             href="/#consult"
@@ -102,8 +102,8 @@ export function SiteHeader() {
             >
               Book a site visit
             </a>
-            <a href={`tel:${site.tel}`} className="rounded-sm border border-primary-foreground/20 px-5 py-4 text-center text-sm">
-              Call {site.phone}
+            <a href="tel:+17052206574" className="rounded-sm border border-primary-foreground/20 px-5 py-4 text-center text-sm">
+              Call (705) 220-6574
             </a>
           </div>
         </div>

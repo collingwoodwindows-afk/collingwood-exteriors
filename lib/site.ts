@@ -6,12 +6,13 @@ export const site = {
   tel: '+17052206574',
   email: 'cullencontracting@gmail.com',
   description:
-    'Custom natural stonework, architectural landscape lighting and premium railings in Collingwood and The Blue Mountains.',
+    'Custom stonework, architectural lighting, railings, decks and handcrafted outdoor tables in southern Georgian Bay.',
   towns: ['Collingwood', 'The Blue Mountains', 'Thornbury', 'Meaford', 'Wasaga Beach', 'Creemore', 'Clarksburg', 'Barrie'],
 }
 
 export const nav = [
   { href: '/#services', label: 'Services' },
   { href: '/#work', label: 'Project journal' },
+  { href: '/#craft', label: 'Craft' },
   { href: '/about', label: 'About' },
 ]

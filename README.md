@@ -1,6 +1,6 @@
 # Collingwood Exteriors review
 
-Recovered v0 redesign, adapted for natural stonework, architectural lighting and custom railings. The consultation form prepares an email draft using the public Cullen Contracting contact.
+Recovered v0 redesign, adapted for natural stonework, architectural lighting, railings, decks, custom outdoor tables and related exterior work. The consultation form prepares an email draft using the public Cullen Contracting contact.
 
 Run `pnpm install --frozen-lockfile` and `pnpm dev` for local development. Build the static review with `pnpm exec next build --webpack`.
 
