@@ -224,7 +224,7 @@ export const services: Service[] = [
     name: 'Custom decks',
     line: 'Hardwood decks, elevated terraces and boardwalks, engineered on helical piles and drawn to the floor of the house.',
     points: ['Ipe, white oak or thermally modified ash', 'Helical piles, no digging near the water', 'Lighting and railings built into the frame'],
-    img: { src: '/work/deck-finished-wide.webp', alt: 'Two-level hardwood deck with cable railings stepping down to granite flagstone' },
+    img: { src: '/work/deck-finished-wide.webp', alt: 'Finished timber deck with wide steps and a privacy screen' },
     statement: 'Decks drawn to the floor of the house, not the lumberyard.',
     intro:
       'Decks are engineered on helical piles so we never dig near the shoreline, framed with hidden fasteners and built with lighting and railings in the frame from day one. The result reads as an extension of the house.',

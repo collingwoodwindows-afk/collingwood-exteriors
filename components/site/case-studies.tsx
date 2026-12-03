@@ -17,5 +17,6 @@ export function CaseStudies() {
       <Image src={p.cover.src} alt={p.cover.alt} fill sizes="(min-width:1100px) 24vw,(min-width:650px) 47vw,100vw" className="object-cover"/>
       <div className="panel-caption"><div><small>{[p.place, p.year].filter(Boolean).join(' / ')}</small><h3>{p.title}</h3></div><ArrowUpRight aria-hidden="true"/></div>
     </Link>)}</div>
+    <Link href="/projects/" className="journal-read mt-3">Browse the full project journal <ArrowUpRight size={18} aria-hidden="true" /></Link>
   </div></section>
 }
