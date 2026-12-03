@@ -21,7 +21,7 @@ export function BeforeAfter() {
       className="mx-auto grid max-w-7xl gap-10 px-5 py-20 md:grid-cols-12 md:px-10 md:py-28"
     >
       <div className="flex flex-col gap-5 md:col-span-4 md:justify-center">
-        <p className="text-xs uppercase tracking-[0.2em] text-primary">Before &amp; after</p>
+        <p className="text-sm uppercase tracking-[0.2em] text-primary">Before &amp; after</p>
         <h2 className="font-display text-4xl font-medium tracking-[-0.03em] text-balance md:text-5xl">
           A tired patio, brought back.
         </h2>
@@ -62,8 +62,8 @@ export function BeforeAfter() {
               draggable={false}
             />
           </div>
-          <span className="absolute top-3 left-3 rounded-sm bg-foreground/80 px-2 py-1 text-xs text-card">Before</span>
-          <span className="absolute top-3 right-3 rounded-sm bg-primary px-2 py-1 text-xs text-primary-foreground">After</span>
+          <span className="absolute top-3 left-3 rounded-sm bg-foreground/80 px-2 py-1 text-sm text-card">Before</span>
+          <span className="absolute top-3 right-3 rounded-sm bg-primary px-2 py-1 text-sm text-primary-foreground">After</span>
           <div className="pointer-events-none absolute inset-y-0" style={{ left: `${pos}%` }}>
             <div className="absolute inset-y-0 -ml-px w-0.5 bg-card" />
             <div className="absolute top-1/2 -ml-5 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-card text-foreground shadow-md">

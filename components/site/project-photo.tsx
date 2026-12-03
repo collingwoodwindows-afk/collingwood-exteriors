@@ -12,7 +12,7 @@ export function ProjectPhoto(props: ComponentProps<typeof Image>) {
   const eager = Boolean(priority || preload)
 
   return (
-    <picture>
+    <picture className={props.fill ? 'project-photo-fill' : undefined}>
       <source type="image/webp" srcSet={sourceSet} sizes={props.sizes ?? '100vw'} />
       <Image {...image} loading={eager ? "eager" : image.loading} fetchPriority={eager ? "high" : image.fetchPriority} />
     </picture>

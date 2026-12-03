@@ -53,7 +53,7 @@ export function Railings() {
       <div className="mx-auto max-w-7xl px-5 py-24 md:px-10 md:py-32">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="text-xs uppercase tracking-[0.24em] text-primary">Railings</p>
+            <p className="text-sm uppercase tracking-[0.24em] text-primary">Railings</p>
             <h2 className="mt-4 font-display text-4xl font-medium tracking-[-0.03em] text-balance md:text-6xl">
               Any rail, fixed into stone the right way.
             </h2>
@@ -94,7 +94,7 @@ export function Railings() {
             <dl className="mt-8 flex flex-col">
               {f.specs.map(([k, v]) => (
                 <div key={k} className="flex flex-col gap-1 border-t py-4">
-                  <dt className="text-xs uppercase tracking-[0.18em] text-muted-foreground">{k}</dt>
+                  <dt className="text-sm uppercase tracking-[0.18em] text-muted-foreground">{k}</dt>
                   <dd className="text-sm leading-relaxed">{v}</dd>
                 </div>
               ))}
@@ -103,7 +103,7 @@ export function Railings() {
         </div>
 
         <div className="mt-16 flex flex-col gap-4 border-t pt-8 md:flex-row md:items-baseline md:gap-10">
-          <p className="shrink-0 text-xs uppercase tracking-[0.24em] text-muted-foreground">We also build</p>
+          <p className="shrink-0 text-sm uppercase tracking-[0.24em] text-muted-foreground">We also build</p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
             {alsoBuilt.map((a) => (
               <li key={a}>{a}</li>

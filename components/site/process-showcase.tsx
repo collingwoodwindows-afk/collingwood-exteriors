@@ -29,7 +29,7 @@ export function ProcessShowcase() {
       <div className="mx-auto flex max-w-7xl flex-col gap-10 px-5 py-20 md:px-10 md:py-28">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="flex max-w-2xl flex-col gap-4">
-            <p className="text-xs uppercase tracking-[0.2em] text-primary">Process &amp; craft</p>
+            <p className="text-sm uppercase tracking-[0.2em] text-primary">Process &amp; craft</p>
             <h2 className="font-display text-4xl font-medium tracking-[-0.03em] text-balance md:text-6xl">
               From rough stock to final fit.
             </h2>

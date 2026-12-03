@@ -85,7 +85,7 @@ export function ConsultForm() {
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:grid-cols-12 md:px-10 md:py-28">
         <div className="flex flex-col gap-10 md:col-span-5">
           <div className="flex flex-col gap-4">
-            <p className="text-xs uppercase tracking-[0.2em] text-accent">Consultation</p>
+            <p className="text-sm uppercase tracking-[0.2em] text-accent">Consultation</p>
             <h2 className="font-display text-4xl font-medium tracking-[-0.03em] text-balance md:text-6xl">
               Walk the property with us.
             </h2>
@@ -95,7 +95,7 @@ export function ConsultForm() {
           </div>
 
           <div className="flex flex-col">
-            <p className="text-xs uppercase tracking-[0.2em] text-primary-foreground/60">What happens next</p>
+            <p className="text-sm uppercase tracking-[0.2em] text-primary-foreground/60">What happens next</p>
             <ol className="mt-4 flex flex-col border-t border-primary-foreground/15">
               {[
                 ['Site walk', 'Walk the site together and review priorities, access and existing conditions.'],
@@ -161,7 +161,7 @@ export function ConsultForm() {
                 {stepNames.map((n, i) => (
                   <li key={n} className="flex flex-col gap-2" aria-current={i === step ? 'step' : undefined}>
                     <span className={cn('h-1 rounded-full', i <= step ? 'bg-primary' : 'bg-border')} />
-                    <span className={cn('text-xs', i === step ? 'text-foreground' : 'text-muted-foreground')}>
+                    <span className={cn('text-sm', i === step ? 'text-foreground' : 'text-muted-foreground')}>
                       {i + 1}. {n}
                     </span>
                   </li>

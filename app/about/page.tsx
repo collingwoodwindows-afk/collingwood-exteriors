@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
-
-import { ProjectPhoto as Image } from '@/components/site/project-photo'
+import { ProjectPhoto } from '@/components/site/project-photo'
 
 export const metadata = {
   title: 'About the crew',
@@ -17,16 +16,16 @@ const steps = [
 export default function AboutPage() {
   return (
     <main id="main-content" tabIndex={-1}>
-      <section className="cover detail">
+      <section className="cover detail" aria-labelledby="about-title">
         <div className="cover-copy">
-          <p className="byline">About the crew</p>
-          <h1>Behind<br />the work.</h1>
+          <p className="byline">About the crew · Southern Georgian Bay</p>
+          <h1 id="about-title">Behind<br />the work.</h1>
           <p className="cover-intro">We build and restore the parts of a property people use every day: the front walk, the deck steps and the table outside.</p>
-          <Link href="/#consult" className="solid-link">Arrange a site walk <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          <Link href="/#consult" className="solid-link">Arrange a site walk <ArrowUpRight aria-hidden="true" /></Link>
         </div>
         <figure className="cover-photo">
-          <Image src="/work/harvest-journal-9.webp" alt="Checking the fit of an original timber joint with a framing square" fill priority sizes="(min-width:900px) 54vw,100vw" className="object-cover" />
-          <figcaption>In the workshop <span>Harvest Table restoration</span></figcaption>
+          <ProjectPhoto src="/work/harvest-journal-9.webp" alt="Checking the fit of an original timber joint with a framing square" fill priority sizes="(min-width: 900px) 54vw, 100vw" className="object-cover" />
+          <figcaption><span>In the workshop</span><span>Harvest Table restoration</span></figcaption>
         </figure>
       </section>
       <section className="wrap folio">
@@ -36,9 +35,9 @@ export default function AboutPage() {
           <p>For properties in Collingwood, The Blue Mountains and the surrounding area, the work starts with the site and the way you use it.</p>
         </div>
         <ol className="method">
-          {steps.map((step) => <li key={step.title}><h3>{step.title}</h3><p>{step.body}</p></li>)}
+          {steps.map((step, index) => <li key={step.title}><small>Step {index + 1}</small><h3>{step.title}</h3><p>{step.body}</p></li>)}
         </ol>
-        <Link href="/projects/" className="plain-link">See how the work comes together ↗</Link>
+        <Link href="/projects/" className="plain-link">See how the work comes together <ArrowUpRight aria-hidden="true" /></Link>
       </section>
     </main>
   )

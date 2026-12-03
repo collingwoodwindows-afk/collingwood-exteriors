@@ -13,7 +13,7 @@ export function Testimonial() {
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-foreground via-foreground/80 to-foreground/20" aria-hidden="true" />
 
       <figure className="mx-auto flex min-h-[80svh] max-w-7xl flex-col justify-center px-5 py-28 md:px-10">
-        <p className="text-xs uppercase tracking-[0.24em] text-accent">From a client</p>
+        <p className="text-sm uppercase tracking-[0.24em] text-accent">From a client</p>
         <blockquote id="testimonial-quote" className="mt-8 max-w-4xl">
           <p className="font-display text-3xl font-medium leading-[1.1] tracking-[-0.025em] text-balance md:text-5xl lg:text-6xl">
             {'\u201CThey walked the property three times before they gave us a number. Four winters later, not one stone has moved.\u201D'}

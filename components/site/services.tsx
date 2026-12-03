@@ -2,4 +2,27 @@ import { services } from '@/lib/services'
 import Link from 'next/link'
 import { ProjectPhoto as Image } from '@/components/site/project-photo'
 import { ArrowUpRight } from 'lucide-react'
-export function Services(){return <section id="services" className="trade-index"><div className="wrap folio"><p className="byline">Our disciplines</p><div className="section-head"><h2>One property.<br/><em>One crew.</em></h2><p>From the grade beneath a patio to the light across it, we plan the trades together.</p></div><div className="trade-list">{services.map(s=><Link key={s.slug} href={`/services/${s.slug}`}><Image width={72} height={60} src={s.img.src} alt="" className="trade-thumb"/><span>{s.name}</span><ArrowUpRight aria-hidden="true" size={20}/></Link>)}</div></div></section>}
+
+export function Services() {
+  return (
+    <section id="services" className="trade-index" aria-labelledby="services-title">
+      <div className="wrap folio">
+        <p className="byline">The work, thoughtfully connected</p>
+        <div className="section-head">
+          <h2 id="services-title">Every material.<br /><em>One considered plan.</em></h2>
+          <p>Stone, timber, light and metal planned together, so the finished property feels like one place—not a list of separate trades.</p>
+        </div>
+        <div className="trade-list">
+          {services.map((service, index) => (
+            <Link key={service.slug} href={`/services/${service.slug}/`} className="trade-link">
+              <span className="trade-index-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <Image width={116} height={80} src={service.img.src} alt="" className="trade-thumb" sizes="116px" />
+              <span className="trade-title"><strong>{service.name}</strong><small>{service.line}</small></span>
+              <ArrowUpRight aria-hidden="true" size={20} />
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
