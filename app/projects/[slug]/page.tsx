@@ -30,7 +30,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
   return (
     <>
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <section className="relative isolate flex min-h-[85svh] flex-col justify-end overflow-hidden bg-foreground text-primary-foreground">
           <Image src={c.cover.src} alt={c.cover.alt} fill priority sizes="100vw" className="-z-10 object-cover" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-t from-foreground via-foreground/50 to-foreground/30" aria-hidden="true" />

@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
+import { site } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 const scopes = [
@@ -9,7 +10,7 @@ const scopes = [
   'Stone steps or porch',
   'Railings',
   'Landscape lighting',
-  'Timber pavilion or deck',
+  'Timber structure',
   'Fire feature',
   'Custom deck or terrace',
   'Custom outdoor table',
@@ -27,17 +28,37 @@ type Data = {
   name: string
   email: string
   phone: string
-  address: string
+  location: string
   notes: string
 }
 
-const empty: Data = { scope: [], size: '', timeline: '', name: '', email: '', phone: '', address: '', notes: '' }
+const empty: Data = { scope: [], size: '', timeline: '', name: '', email: '', phone: '', location: '', notes: '' }
 
 export function ConsultForm() {
   const [step, setStep] = useState(0)
   const [data, setData] = useState<Data>(empty)
-  const [sent, setSent] = useState(false)
+  const [ready, setReady] = useState(false)
   const [error, setError] = useState('')
+  const [copyStatus, setCopyStatus] = useState('')
+  const brief = [
+    'Name: ' + data.name.trim(),
+    'Email: ' + data.email.trim(),
+    data.phone.trim() && 'Phone: ' + data.phone.trim(),
+    'Project location: ' + data.location.trim(),
+    'Scope: ' + data.scope.join(', '),
+    'Approximate size: ' + data.size,
+    'Timing: ' + data.timeline,
+    data.notes.trim() && '\n' + data.notes.trim(),
+  ].filter(Boolean).join('\n')
+
+  async function copyBrief() {
+    try {
+      await navigator.clipboard.writeText(brief)
+      setCopyStatus('Brief copied. Paste it into an email to ' + site.email + '.')
+    } catch {
+      setCopyStatus('Select and copy the brief below, then paste it into your email.')
+    }
+  }
 
   const set = <K extends keyof Data>(k: K, v: Data[K]) => {
     setData((d) => ({ ...d, [k]: v }))
@@ -54,9 +75,9 @@ export function ConsultForm() {
   const submit = (e: React.FormEvent) => {
     e.preventDefault()
     if (step < 2) return next()
-    if (!data.name.trim() || !/^\S+@\S+\.\S+$/.test(data.email) || !data.address.trim())
-      return setError('Add your name, a valid email and the property address.')
-    setSent(true)
+    if (!data.name.trim() || !/^\S+@\S+\.\S+$/.test(data.email) || !data.location.trim())
+      return setError('Add your name, a valid email and the project town or area.')
+    setReady(true)
   }
 
   return (
@@ -77,9 +98,9 @@ export function ConsultForm() {
             <p className="text-xs uppercase tracking-[0.2em] text-primary-foreground/60">What happens next</p>
             <ol className="mt-4 flex flex-col border-t border-primary-foreground/15">
               {[
-                ['Site walk', 'An hour on the property with the person who will run the job, not a salesperson.'],
-                ['Drawn proposal', 'Review the scope, materials and estimate before deciding.'],
-                ['Booked crew', 'A start date and one crew from first dig to final walk-through.'],
+                ['Site walk', 'Walk the site together and review priorities, access and existing conditions.'],
+                ['Written proposal', 'Review the scope, materials and estimate before deciding.'],
+                ['Schedule the work', 'Once the scope is agreed, confirm timing and how the work will be staged.'],
               ].map(([title, body]) => (
                 <li key={title} className="flex flex-col gap-1 border-b border-primary-foreground/15 py-4">
                   <span className="font-display text-lg font-medium tracking-tight">{title}</span>
@@ -104,21 +125,30 @@ export function ConsultForm() {
         </div>
 
         <div className="rounded-md bg-card p-5 text-foreground md:col-span-7 md:self-start md:p-8">
-          {sent ? (
+          {ready ? (
             <div className="flex flex-col items-start gap-4 py-6" role="status">
               <span className="flex size-11 items-center justify-center rounded-full bg-primary text-primary-foreground">
                 <Check className="size-5" aria-hidden="true" />
               </span>
-              <h3 className="font-serif text-3xl tracking-tight">Thank you, {data.name.split(' ')[0]}.</h3>
+              <h3 className="font-serif text-3xl tracking-tight">Thank you, {data.name.trim().split(/\s+/)[0]}.</h3>
               <p className="leading-relaxed text-muted-foreground">
-                Your project brief is ready. Open it in your email app, review it, then press send to request your visit.
-                <a className="solid-link mt-5" href={`mailto:cullencontracting@gmail.com?subject=Site%20visit%20request&body=${encodeURIComponent([data.name, data.email, data.phone, data.address, data.scope.join(', '), data.size, data.timeline, data.notes].filter(Boolean).join('\n'))}`}>Open email draft ↗</a>
+                Your brief is ready to email to {site.email}.
               </p>
+              <div className="flex flex-wrap items-center gap-4">
+                <a className="solid-link" href={'mailto:' + site.email + '?subject=Site%20visit%20request&body=' + encodeURIComponent(brief)}>Open email draft ↗</a>
+                <button type="button" onClick={copyBrief} className="text-sm font-medium underline underline-offset-4">Copy project brief</button>
+              </div>
+              <p role="status" className="text-sm text-muted-foreground">{copyStatus}</p>
+              <details className="w-full border-t pt-3">
+                <summary className="cursor-pointer text-sm">Preview your brief</summary>
+                <pre className="mt-3 whitespace-pre-wrap break-words font-sans text-sm">{brief}</pre>
+              </details>
               <button
                 onClick={() => {
                   setData(empty)
                   setStep(0)
-                  setSent(false)
+                  setReady(false)
+                  setCopyStatus('')
                 }}
                 className="text-sm underline underline-offset-4"
               >
@@ -186,10 +216,10 @@ export function ConsultForm() {
                   <Field label="Email" type="email" value={data.email} onChange={(v) => set('email', v)} autoComplete="email" required />
                   <Field label="Phone (optional)" type="tel" value={data.phone} onChange={(v) => set('phone', v)} autoComplete="tel" />
                   <Field
-                    label="Property address"
-                    value={data.address}
-                    onChange={(v) => set('address', v)}
-                    autoComplete="street-address"
+                    label="Project town or area"
+                    value={data.location}
+                    onChange={(v) => set('location', v)}
+                    autoComplete="address-level2"
                     required
                   />
                   <label className="flex flex-col gap-2 text-sm sm:col-span-2">

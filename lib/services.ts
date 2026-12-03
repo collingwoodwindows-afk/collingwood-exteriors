@@ -43,7 +43,6 @@ export const services: Service[] = [
       { label: 'Base depth', value: '200 to 300 mm compacted Granular A' },
       { label: 'Fall', value: '2% minimum away from the foundation' },
       { label: 'Joints', value: 'Under 15 mm, polymeric or mortared' },
-      { label: 'Warranty', value: '5 years on settling and movement' },
     ],
     related: ['granite-entry-court', 'patio-restoration', 'stone-porch'],
     faq: [
@@ -65,7 +64,7 @@ export const services: Service[] = [
       { title: 'Measure and draw', body: 'We template on site and draw the rail to the Ontario Building Code for height, spacing and load.' },
       { title: 'Fabricate', body: 'Posts, panels and caps are built in our shop so they fit the stone and the frame, not a catalogue.' },
       { title: 'Core and anchor', body: 'Posts are core-drilled into stone and set in non-shrink grout, or through-bolted into blocked framing.' },
-      { title: 'Finish and test', body: 'Every section is load-checked, levelled and cleaned before we hand it over.' },
+      { title: 'Finish and test', body: 'Walk through the finished rails and check alignment, clearances and the finish at each connection.' },
     ],
     gallery: [
       { src: '/work/rail-glass.png', alt: 'Frameless glass railing on a stone terrace' },
@@ -77,7 +76,6 @@ export const services: Service[] = [
       { label: 'Hardware', value: '316 marine-grade stainless' },
       { label: 'Steel', value: 'Hot-dip galvanized, powder-coated' },
       { label: 'Guard height', value: '1070 mm where required' },
-      { label: 'Warranty', value: '5 years on fabrication and install' },
     ],
     related: ['lakeside-deck', 'stone-porch'],
     faq: [
@@ -111,7 +109,6 @@ export const services: Service[] = [
       { label: 'Colour', value: '2700K warm white, 90+ CRI' },
       { label: 'System', value: '12 V low-voltage, multi-tap transformers' },
       { label: 'Control', value: 'Astronomical timer and app' },
-      { label: 'Warranty', value: '10 years on fixtures, 5 on install' },
     ],
     related: ['granite-entry-court', 'lakeside-deck'],
     faq: [
@@ -145,7 +142,6 @@ export const services: Service[] = [
       { label: 'Joinery', value: 'Drawbored mortise and tenon, oak pegs' },
       { label: 'Finish', value: 'Penetrating hardwax oil' },
       { label: 'Sizes', value: '6 to 12 ft, built to order' },
-      { label: 'Warranty', value: 'Lifetime on joinery' },
     ],
     related: ['oak-trestle-table'],
     faq: [
@@ -178,7 +174,6 @@ export const services: Service[] = [
       { label: 'Joinery', value: 'Pegged mortise and tenon' },
       { label: 'Footings', value: 'Below 1.2 m frost line' },
       { label: 'Roofing', value: 'Standing seam steel or cedar shake' },
-      { label: 'Warranty', value: '10 years on structure' },
     ],
     related: ['granite-entry-court', 'oak-trestle-table'],
     faq: [
@@ -198,7 +193,7 @@ export const services: Service[] = [
     scope: ['Wood-burning fire pits', 'Natural gas and propane fire tables', 'Outdoor hearths and fireplaces', 'Seat walls and benches', 'Wood storage niches', 'Gas line coordination'],
     method: [
       { title: 'Place it', body: 'We check prevailing wind, setbacks and sightlines from the house before choosing the spot.' },
-      { title: 'Foundation', body: 'A drained, compacted base so the fire feature never heaves out of level.' },
+      { title: 'Foundation', body: 'Prepare the foundation for the selected materials, site conditions and installation requirements.' },
       { title: 'Build', body: 'Stone shell, firebrick liner, cut-stone cap. Gas burners installed by a licensed fitter.' },
       { title: 'Seat and light', body: 'Seat walls at 450 mm, with lighting tucked under the caps.' },
     ],
@@ -211,7 +206,6 @@ export const services: Service[] = [
       { label: 'Liner', value: 'Refractory firebrick' },
       { label: 'Caps', value: 'Cut limestone or granite' },
       { label: 'Seat height', value: '450 mm' },
-      { label: 'Warranty', value: '5 years on stonework' },
     ],
     related: ['patio-restoration', 'lakeside-deck'],
     faq: [
@@ -231,7 +225,7 @@ export const services: Service[] = [
     scope: ['Hardwood decks and terraces', 'Multi-level and wraparound decks', 'Boardwalks and docks', 'Screened porches', 'Integrated stairs to stone', 'Under-deck drainage'],
     method: [
       { title: 'Design', body: 'Levels drawn to the interior floor height, sightlines and the path down to the yard.' },
-      { title: 'Piles', body: 'Helical piles installed to engineered torque, with no excavation near water or roots.' },
+      { title: 'Piles', body: 'Choose a footing system for the ground conditions, span and site access.' },
       { title: 'Frame', body: 'Pressure-treated or steel framing, blocked for rails and pre-wired for lighting.' },
       { title: 'Deck and finish', body: 'Hardwood boards with hidden fasteners, end-sealed and oiled.' },
     ],
@@ -244,7 +238,6 @@ export const services: Service[] = [
       { label: 'Foundation', value: 'Engineered helical piles' },
       { label: 'Fasteners', value: 'Hidden stainless clips' },
       { label: 'Railings', value: 'Glass, cable or timber' },
-      { label: 'Warranty', value: '5 years on build' },
     ],
     related: ['lakeside-deck'],
     faq: [

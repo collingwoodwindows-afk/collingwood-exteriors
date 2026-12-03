@@ -1,7 +1,7 @@
 export const site = {
   name: 'Collingwood Exteriors',
   tagline: 'Southern Georgian Bay',
-  url: 'https://cullencontracting.ca',
+  url: 'https://collingwood-exteriors-review.web.app',
   phone: '(705) 220-6574',
   tel: '+17052206574',
   email: 'cullencontracting@gmail.com',
@@ -12,7 +12,7 @@ export const site = {
 
 export const nav = [
   { href: '/#services', label: 'Services' },
-  { href: '/#work', label: 'Project journal' },
+  { href: '/projects/', label: 'Project journal' },
   { href: '/#craft', label: 'Craft' },
   { href: '/about/', label: 'About' },
 ]

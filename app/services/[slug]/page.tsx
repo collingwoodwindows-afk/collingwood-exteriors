@@ -68,7 +68,7 @@ export default async function ServicePage({ params }: Props) {
   const projects = note.proof.map(getCaseStudy).filter((project): project is (typeof caseStudies)[number] => Boolean(project))
 
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <section className="cover detail">
         <div className="cover-copy">
           <Link href="/#services" className="byline">← All disciplines</Link>

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function JournalPage() {
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <header className="portfolio-room">
         <div className="wrap folio journal-index-heading">
           <p className="scene-kicker">Southern Georgian Bay</p>
