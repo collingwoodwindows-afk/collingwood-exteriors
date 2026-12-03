@@ -22,7 +22,7 @@ export const services: Service[] = [
     name: 'Natural stone',
     line: 'Flagstone patios, walks, steps and stone-clad porches, every joint hand-cut.',
     points: ['Muskoka granite and Ontario limestone', '200 mm compacted base, 2% fall', 'Joints held under 15 mm'],
-    img: { src: '/work/24.jpg', alt: 'Irregular flagstone patio with tight joints edged by a stacked stone wall' },
+    img: { src: '/work/entry-cover.webp', alt: 'Fitted natural stone outside a covered timber entry' },
     statement: 'Stone that is still flat after the twentieth freeze.',
     intro:
       'Most stone failures happen underground. We excavate below the frost-active layer, build a compacted granular base in lifts, set a fall away from the house, then hand-fit every piece so the joints stay tight and the surface sheds water.',

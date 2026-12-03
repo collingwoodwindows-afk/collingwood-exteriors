@@ -8,10 +8,13 @@ export function ProjectPhoto(props: ComponentProps<typeof Image>) {
   const sourceSet = typeof props.src === 'string' ? sourceSets[props.src] : undefined
   if (!sourceSet) return <Image {...props} />
 
+  const { priority, preload, ...image } = props
+  const eager = Boolean(priority || preload)
+
   return (
     <picture>
       <source type="image/webp" srcSet={sourceSet} sizes={props.sizes ?? '100vw'} />
-      <Image {...props} />
+      <Image {...image} loading={eager ? "eager" : image.loading} fetchPriority={eager ? "high" : image.fetchPriority} />
     </picture>
   )
 }

@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import { ProjectPhoto as Image } from '@/components/site/project-photo'
 import { useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { process } from '@/lib/content'

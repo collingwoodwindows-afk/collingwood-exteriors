@@ -198,7 +198,7 @@ export const process: Record<'flagstone' | 'tables', Step[]> = {
   flagstone: [
     {
       title: 'Select the stone',
-      photo: p('35', 'Granite flagstone laid out from the entry, the next run stacked ready on the grass'),
+      photo: { src: '/work/entry-layout.webp', alt: 'Granite laid out around a covered timber entry before fitting' },
       note: 'Pallets are opened and every piece is set out on the lawn before anything is cut.',
       detail: 'We pick for thickness and colour across the whole field, not pallet by pallet. A stone under 40 mm goes back.',
     },

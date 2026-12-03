@@ -72,7 +72,7 @@ export const caseStudies: CaseStudy[] = [
         duration: 'Day 8',
         body: 'Every pallet was opened and the stone laid out on the lawn. We graded it for thickness and colour across the whole job, so the field reads as one surface rather than pallet by pallet.',
         points: ['Pieces under 40 mm sent back', 'Largest stones kept for the porch threshold', 'Colour balanced across the full run'],
-        photos: [jpg('35', 'Granite flagstone set out on the grass and sorted before laying')],
+        photos: [{ src: '/work/entry-laying.webp', alt: 'Granite pieces of different sizes arranged beside the timber porch posts before fitting' }],
       },
       {
         name: 'Hand-cut laying',
