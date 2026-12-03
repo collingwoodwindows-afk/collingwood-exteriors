@@ -1,8 +1,8 @@
 const seasons = [
-  { name: 'Natural stone', when: '', work: ['Check joints and step edges after winter', 'Clear leaf buildup and rinse gently'] },
-  { name: 'Lighting', when: '', work: ['Keep lenses clear of soil and leaves', 'Review timer settings when daylight hours change'] },
-  { name: 'Railings', when: '', work: ['Check fasteners and handrails seasonally', 'Use cleaners suited to the finish'] },
-  { name: 'Outdoor timber', when: '', work: ['Follow the finish manufacturer’s care instructions', 'Allow air to circulate under covers'] },
+  { name: 'Natural stone', work: ['Check joints and step edges after winter', 'Clear leaf buildup and rinse gently'] },
+  { name: 'Lighting', work: ['Keep lenses clear of soil and leaves', 'Review timer settings when daylight hours change'] },
+  { name: 'Railings', work: ['Check fasteners and handrails seasonally', 'Use cleaners suited to the finish'] },
+  { name: 'Outdoor timber', work: ['Follow the finish manufacturer’s care instructions', 'Allow air to circulate under covers'] },
 ]
 
 export function CarePlan() {
@@ -11,7 +11,7 @@ export function CarePlan() {
       <div className="mx-auto max-w-7xl px-5 py-24 md:px-10 md:py-32">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="text-xs uppercase tracking-[0.24em] text-primary">Property care</p>
+            <p className="text-sm uppercase tracking-[0.24em] text-primary">Property care</p>
             <h2 className="mt-4 font-display text-4xl font-medium tracking-[-0.03em] text-balance md:text-6xl">
               Care for the materials.
             </h2>
@@ -26,7 +26,6 @@ export function CarePlan() {
             <li key={s.name} className="flex flex-col gap-6 border-b py-8 md:px-6 md:first:pl-0 lg:border-b-0 lg:border-l lg:first:border-l-0">
               <div className="flex items-baseline justify-between gap-4">
                 <h3 className="font-display text-2xl font-medium tracking-tight">{s.name}</h3>
-                <span className="text-xs text-muted-foreground">{s.when}</span>
               </div>
               <ul className="flex flex-col gap-3 text-sm leading-relaxed text-foreground/80">
                 {s.work.map((w) => (
