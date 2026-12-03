@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { ProjectPhoto as Image } from '@/components/site/project-photo'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { caseStudies } from '@/lib/projects'

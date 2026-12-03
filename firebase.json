@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "site": "cullen-contracting",
+    "site": "collingwood-exteriors-review",
     "public": "out",
     "ignore": [
       "firebase.json",

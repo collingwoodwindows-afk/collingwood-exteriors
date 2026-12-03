@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation'
-import Image from 'next/image'
+import { ProjectPhoto as Image } from '@/components/site/project-photo'
 import Link from 'next/link'
 import { services, getService } from '@/lib/services'
 import { getCaseStudy } from '@/lib/projects'
