@@ -151,3 +151,4 @@ dialog::backdrop {
 .archive-project-cover > .reveal{padding:0}
 .archive-project-photo{margin:0;max-width:560px}
 @media(max-width:800px){.archive-project-cover{grid-template-columns:1fr;gap:2rem}}
+.reveal > h1{animation:none}
