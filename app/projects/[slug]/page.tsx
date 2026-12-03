@@ -25,17 +25,22 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   const c = getCaseStudy(slug)
   if (!c) notFound()
 
+  const archiveCover = c.slug === 'stone-porch'
   const index = caseStudies.findIndex((x) => x.slug === c.slug)
   const next = caseStudies[(index + 1) % caseStudies.length]
 
   return (
     <>
       <main id="main-content" tabIndex={-1}>
-        <section className="relative isolate flex min-h-[85svh] flex-col justify-end overflow-hidden bg-foreground text-primary-foreground">
-          <Image src={c.cover.src} alt={c.cover.alt} fill priority sizes="100vw" className="-z-10 object-cover" />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-foreground via-foreground/50 to-foreground/30" aria-hidden="true" />
+        <section className={archiveCover ? "archive-project-cover bg-foreground text-primary-foreground" : "relative isolate flex min-h-[85svh] flex-col justify-end overflow-hidden bg-foreground text-primary-foreground"}>
+          {!archiveCover && (
+            <>
+              <Image src={c.cover.src} alt={c.cover.alt} fill priority sizes="100vw" className="-z-10 object-cover" />
+              <div className="absolute inset-0 -z-10 bg-gradient-to-t from-foreground via-foreground/50 to-foreground/30" aria-hidden="true" />
+            </>
+          )}
           <div className="reveal mx-auto w-full max-w-7xl px-5 pt-40 pb-14 md:px-10 md:pb-20">
-            <Link href="/#work" className="inline-flex items-center gap-2 text-sm text-primary-foreground/75 hover:text-primary-foreground">
+            <Link href="/projects/" className="inline-flex items-center gap-2 text-sm text-primary-foreground/75 hover:text-primary-foreground">
               <ArrowLeft className="size-4" aria-hidden="true" />
               Project journal
             </Link>
@@ -45,6 +50,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">{c.summary}</p>
           </div>
+          {archiveCover && (
+            <figure className="archive-project-photo">
+              <Image src={c.cover.src} alt={c.cover.alt} width={640} height={480} priority className="h-auto w-full" />
+              <figcaption className="mt-3 text-sm text-primary-foreground/70">Finished porch, from the project archive</figcaption>
+            </figure>
+          )}
         </section>
 
         <section className="border-b">

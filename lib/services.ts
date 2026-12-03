@@ -216,13 +216,13 @@ export const services: Service[] = [
   {
     slug: 'custom-decks',
     name: 'Custom decks',
-    line: 'Hardwood decks, elevated terraces and boardwalks, engineered on helical piles and drawn to the floor of the house.',
+    line: 'Custom decks and terraces with stairs, screens and seating worked into the layout.',
     points: ['Ipe, white oak or thermally modified ash', 'Helical piles, no digging near the water', 'Lighting and railings built into the frame'],
     img: { src: '/work/deck-finished-wide.webp', alt: 'Finished timber deck with wide steps and a privacy screen' },
     statement: 'Decks drawn to the floor of the house, not the lumberyard.',
     intro:
       'Decks are engineered on helical piles so we never dig near the shoreline, framed with hidden fasteners and built with lighting and railings in the frame from day one. The result reads as an extension of the house.',
-    scope: ['Hardwood decks and terraces', 'Multi-level and wraparound decks', 'Boardwalks and docks', 'Screened porches', 'Integrated stairs to stone', 'Under-deck drainage'],
+    scope: ['Hardwood decks and terraces', 'Multi-level and wraparound decks', 'Screened porches', 'Integrated stairs to stone', 'Privacy screens and built-in seating'],
     method: [
       { title: 'Design', body: 'Levels drawn to the interior floor height, sightlines and the path down to the yard.' },
       { title: 'Piles', body: 'Choose a footing system for the ground conditions, span and site access.' },
