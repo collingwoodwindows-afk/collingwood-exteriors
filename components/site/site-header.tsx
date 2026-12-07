@@ -48,7 +48,7 @@ export function SiteHeader() {
           <Wordmark />
         </a>
 
-        <nav aria-label="Main" className="hidden items-center gap-9 text-sm md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-9 text-sm lg:flex">
           {nav.map((n) => (
             <a
               key={n.href}
@@ -80,7 +80,7 @@ export function SiteHeader() {
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            className="flex size-10 items-center justify-center rounded-sm border border-primary-foreground/20 md:hidden"
+            className="flex size-10 items-center justify-center rounded-sm border border-primary-foreground/20 lg:hidden"
           >
             {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
             <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
@@ -89,7 +89,7 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <div id="mobile-menu" className="h-[calc(100svh-4.5rem)] overflow-y-auto border-t border-primary-foreground/10 md:hidden">
+        <div id="mobile-menu" className="h-[calc(100svh-4.5rem)] overflow-y-auto border-t border-primary-foreground/10 lg:hidden">
           <nav aria-label="Mobile" className="flex flex-col px-5 py-6">
             {nav.map((n) => (
               <a
