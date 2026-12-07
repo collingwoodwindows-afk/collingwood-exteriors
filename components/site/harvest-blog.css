@@ -64,8 +64,8 @@
 .hb .fr { float: right; margin-left: 28px; margin-right: -14%; }
 .hb .fl { float: left; margin-right: 28px; margin-left: -14%; }
 .hb .fl.sm, .hb .fr.sm { width: 38%; }
-.hb .wide { margin: 28px -16% 32px; }
-.hb .grid { display: grid; gap: 14px; margin: 28px -16% 32px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hb .wide { margin: 28px -16% 32px; clear: both; }
+.hb .grid { clear: both; display: grid; gap: 14px; margin: 28px -16% 32px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .hb .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .hb .grid img { aspect-ratio: 3 / 4; object-fit: cover; }
 .hb .grid.land img { aspect-ratio: 4 / 3; }
@@ -83,8 +83,8 @@
 .hb .keep figcaption { color: #cfc6bb; }
 
 /* grey band: the whitewash method */
-.hb .method { background: var(--hb-grey); padding: clamp(36px, 5vw, 64px) max(4vw, 16px); margin: 0 calc(50% - 50vw) clamp(36px, 5vw, 60px); }
-.hb .method .col { max-width: 980px; }
+.hb .wash { background: var(--hb-grey); padding: clamp(36px, 5vw, 64px) max(4vw, 16px); margin: 0 calc(50% - 50vw) clamp(36px, 5vw, 60px); }
+.hb .wash .col { max-width: 980px; }
 .hb .steps { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 28px; counter-reset: s; }
 .hb .steps li { counter-increment: s; padding-top: 14px; border-top: 2px solid var(--hb-ink); }
 .hb .steps li::before { content: 'Step ' counter(s); display: block; font-size: 13px; font-weight: 600; color: var(--hb-accent); margin-bottom: 4px; }

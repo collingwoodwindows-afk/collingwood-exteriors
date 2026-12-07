@@ -142,7 +142,7 @@ export function HarvestStory() {
                 </div>
               </section>
 
-              <section id="whitewash" className="method">
+              <section id="whitewash" className="wash">
                 <div className="col">
                   <h2>Perfecting the whitewash</h2>
                   <p>The client wanted a whitewash. There is a lot more to a good one than most people realize, and when it is done right you can see the difference. The base, made of old beams that had already seen plenty of weather, needed little more than a light sanding to bring out the dark lines in the stressed areas. The real work was building the colour underneath.</p>
