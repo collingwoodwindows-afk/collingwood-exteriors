@@ -20,7 +20,7 @@ export function Lighting() {
       <div className="mx-auto max-w-7xl px-5 py-24 md:px-10 md:py-32">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-xs uppercase tracking-[0.24em] text-accent">Landscape lighting</p>
+            <p className="text-sm uppercase tracking-[0.24em] text-accent">Landscape lighting</p>
             <h2 className="mt-4 max-w-3xl font-display text-4xl font-medium tracking-[-0.03em] text-balance md:text-6xl">
               Half the year it is dark by five. Use the property anyway.
             </h2>
@@ -73,7 +73,7 @@ export function Lighting() {
         <dl className="mt-16 grid gap-10 border-t border-primary-foreground/15 pt-10 sm:grid-cols-2 lg:grid-cols-4">
           {specs.map((s) => (
             <div key={s.k}>
-              <dt className="text-xs uppercase tracking-[0.2em] text-accent">{s.k}</dt>
+              <dt className="text-sm uppercase tracking-[0.2em] text-accent">{s.k}</dt>
               <dd className="mt-3 leading-relaxed text-primary-foreground/80">{s.v}</dd>
             </div>
           ))}

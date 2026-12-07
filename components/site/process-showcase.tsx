@@ -4,7 +4,6 @@ import { ProjectPhoto as Image } from '@/components/site/project-photo'
 import { useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { process } from '@/lib/content'
-import { cn } from '@/lib/utils'
 
 type Track = keyof typeof process
 
@@ -25,69 +24,48 @@ export function ProcessShowcase() {
   }
 
   return (
-    <section id="craft" className="border-y bg-card">
-      <div className="mx-auto flex max-w-7xl flex-col gap-10 px-5 py-20 md:px-10 md:py-28">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div className="flex max-w-2xl flex-col gap-4">
-            <p className="text-xs uppercase tracking-[0.2em] text-primary">Process &amp; craft</p>
-            <h2 className="font-display text-4xl font-medium tracking-[-0.03em] text-balance md:text-6xl">
-              From rough stock to final fit.
-            </h2>
+    <section id="craft" aria-labelledby="craft-title">
+      <div className="wrap folio">
+        <div className="section-head craft-heading">
+          <div>
+            <p className="field-label"><span aria-hidden="true" /> Process &amp; craft</p>
+            <h2 id="craft-title">How we build</h2>
+            <p className="craft-intro">Follow a flagstone install or see how we restore an outdoor table, step by step.</p>
           </div>
-          <div role="group" aria-label="Craft" className="flex rounded-md border p-1">
+          <div role="group" aria-label="Craft" className="craft-materials">
             {tracks.map((t) => (
-              <button
-                key={t.id}
-                aria-pressed={track === t.id}
-                onClick={() => choose(t.id)}
-                className={cn(
-                  'rounded-sm px-4 py-2 text-sm transition-colors',
-                  track === t.id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
-                )}
-              >
+              <button key={t.id} type="button" aria-pressed={track === t.id} onClick={() => choose(t.id)}>
                 {t.label}
               </button>
             ))}
           </div>
         </div>
 
-        <ol className="grid grid-cols-4 border-t" aria-label="Steps">
+        <ol className="craft-steps" aria-label="Steps">
           {steps.map((s, i) => (
             <li key={s.title}>
-              <button
-                onClick={() => setIndex(i)}
-                aria-current={i === index ? 'step' : undefined}
-                className={cn(
-                  '-mt-px flex w-full flex-col items-start gap-1 border-t-2 pt-4 pr-3 text-left transition-colors',
-                  i === index ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground',
-                )}
-              >
-                <span className="font-serif text-sm">Step {i + 1}</span>
-                <span className="hidden text-sm font-medium md:block">{s.title}</span>
+              <button type="button" onClick={() => setIndex(i)} aria-current={i === index ? 'step' : undefined}>
+                <small>Step {i + 1}</small><span>{s.title}</span>
               </button>
             </li>
           ))}
         </ol>
 
-        <div className="grid gap-8 md:grid-cols-12 md:gap-12" aria-live="polite">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-md md:col-span-7">
-            <Image
-              key={step.photo.src + track}
-              src={step.photo.src}
-              alt={step.photo.alt}
-              fill
-              sizes="(min-width: 768px) 55vw, 100vw"
-              className="photo-in object-cover"
-            />
-          </div>
-          <div className="flex flex-col justify-between gap-8 md:col-span-5">
-            <div key={step.title + track} className="reveal flex flex-col gap-4">
-              <p className="font-serif text-7xl leading-none text-primary md:text-8xl">0{index + 1}</p>
-              <h3 className="font-serif text-3xl tracking-tight">{step.title}</h3>
-              <p className="text-lg leading-relaxed">{step.note}</p>
-              <p className="border-l-2 border-primary pl-4 text-sm leading-relaxed text-muted-foreground">{step.detail}</p>
+        <div className="craft-spread">
+          <figure className="craft-plate">
+            <div className="craft-photo">
+              <Image src={step.photo.src} alt={step.photo.alt} fill sizes="(min-width: 768px) 58vw, 100vw" className="object-cover" />
             </div>
-            <div className="flex items-center gap-3">
+            <figcaption className="plate-caption"><span>{tracks.find((t) => t.id === track)?.label}</span><span>Step {index + 1} of {steps.length}</span></figcaption>
+          </figure>
+          <div className="craft-notes">
+            <div className="craft-step-copy" aria-live="polite" aria-atomic="true">
+              <p className="field-label"><span aria-hidden="true" /> Step {index + 1}</p>
+              <h3 className="font-serif">{step.title}</h3>
+              <p>{step.note}</p>
+              <p>{step.detail}</p>
+            </div>
+            <div className="craft-controls flex items-center gap-3">
               <button
                 onClick={() => setIndex((i) => Math.max(0, i - 1))}
                 disabled={index === 0}
