@@ -8,11 +8,11 @@ const seasons = [
 export function CarePlan() {
   return (
     <section id="care" className="bg-background">
-      <div className="mx-auto max-w-7xl px-5 py-24 md:px-10 md:py-32">
+      <div className="wrap section-y">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="text-xs uppercase tracking-[0.24em] text-primary">Property care</p>
-            <h2 className="mt-4 font-display text-4xl font-medium tracking-[-0.03em] text-balance md:text-6xl">
+            <p className="eyebrow">Property care</p>
+            <h2 className="mt-4 display">
               Care for the materials.
             </h2>
           </div>
@@ -21,9 +21,9 @@ export function CarePlan() {
           </p>
         </div>
 
-        <ol className="mt-16 grid border-t md:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-16 grid border-t md:grid-cols-2 xl:grid-cols-4">
           {seasons.map((s) => (
-            <li key={s.name} className="flex flex-col gap-6 border-b py-8 md:px-6 md:first:pl-0 lg:border-b-0 lg:border-l lg:first:border-l-0">
+            <li key={s.name} className="flex flex-col gap-6 border-b py-8 md:pr-6 md:even:border-l md:even:pl-6 xl:border-b-0 xl:border-l xl:pl-6 xl:first:border-l-0 xl:first:pl-0">
               <div className="flex items-baseline justify-between gap-4">
                 <h3 className="font-display text-2xl font-medium tracking-tight">{s.name}</h3>
                 <span className="text-xs text-muted-foreground">{s.when}</span>

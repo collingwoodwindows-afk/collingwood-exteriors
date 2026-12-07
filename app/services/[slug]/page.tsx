@@ -2,12 +2,13 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowUpRight } from 'lucide-react'
+import { RailingsGallery } from '@/components/site/railings'
 
 import { ProjectPhoto as Image } from '@/components/site/project-photo'
 import { caseStudies, getCaseStudy } from '@/lib/projects'
 import { getService, services } from '@/lib/services'
 
-const designNotes: Record<string, { heading: string; body: string; concept?: boolean; proof: string[] }> = {
+const designNotes: Record<string, { heading: string; body: string; concept?: boolean; gallery?: boolean; proof: string[] }> = {
   'natural-stone': {
     heading: 'Start with the stone and the thresholds.',
     body: 'Look at the entry from the drive and from inside the house. Those two views help set the line of the walk, where a step should land and which pieces deserve the most visible positions.',
@@ -15,8 +16,8 @@ const designNotes: Record<string, { heading: string; body: string; concept?: boo
   },
   railings: {
     heading: 'Decide what the railing should frame.',
-    body: 'A terrace overlooking a garden and a stair at the front door have different jobs. We discuss sightlines, how the handrail feels, what it mounts to and how the finish will weather.',
-    concept: true,
+    body: 'A terrace overlooking a garden and a stair at the front door have different jobs. We discuss sightlines, how the handrail feels, what it mounts to and where picket gives way to glass.',
+    gallery: true,
     proof: [],
   },
   'landscape-lighting': {
@@ -83,7 +84,7 @@ export default async function ServicePage({ params }: Props) {
       </section>
 
       <section className="wrap folio">
-        <p className="byline">Before work begins</p>
+        <p className="eyebrow">Before work begins</p>
         <div className="section-head">
           <h2>{note.heading}</h2>
           <p>{note.body}</p>
@@ -92,6 +93,18 @@ export default async function ServicePage({ params }: Props) {
           {service.scope.map((item) => <li key={item}>{item}</li>)}
         </ul>
       </section>
+
+      {note.gallery && (
+        <section className="portfolio-room">
+          <div className="wrap folio">
+            <div className="room-head">
+              <div><p className="scene-kicker">From the job site</p><h2>Finished railings.</h2></div>
+              <p>Picket on the steps, glass where the view matters, and both where they meet.</p>
+            </div>
+            <RailingsGallery count={8} className="rail-mosaic-full" />
+          </div>
+        </section>
+      )}
 
       {projects.length > 0 && (
         <section className="portfolio-room">
@@ -112,14 +125,14 @@ export default async function ServicePage({ params }: Props) {
       )}
 
       <section className="wrap folio">
-        <p className="byline">Construction sequence</p>
+        <p className="eyebrow">Construction sequence</p>
         <div className="section-head"><h2>How the work comes together.</h2></div>
         <ol className="method">
           {service.method.map((step, index) => (
             <li key={step.title}><small>Step {index + 1}</small><h3>{step.title}</h3><p>{step.body}</p></li>
           ))}
         </ol>
-        <Link href="/#consult" className="plain-link">Ask about your project ↗</Link>
+        <Link href="/#consult" className="plain-link">Ask about your project <ArrowUpRight size={16} aria-hidden="true" /></Link>
       </section>
     </main>
   )

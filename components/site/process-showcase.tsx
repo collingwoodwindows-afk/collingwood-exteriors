@@ -26,11 +26,18 @@ export function ProcessShowcase() {
 
   return (
     <section id="craft" className="border-y bg-card">
-      <div className="mx-auto flex max-w-7xl flex-col gap-10 px-5 py-20 md:px-10 md:py-28">
+      <div
+        className="wrap flex flex-col gap-10 section-y"
+        onKeyDown={(e) => {
+          if (!(e.target instanceof HTMLButtonElement)) return
+          if (e.key === 'ArrowRight') setIndex((i) => Math.min(steps.length - 1, i + 1))
+          else if (e.key === 'ArrowLeft') setIndex((i) => Math.max(0, i - 1))
+        }}
+      >
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="flex max-w-2xl flex-col gap-4">
-            <p className="text-xs uppercase tracking-[0.2em] text-primary">Process &amp; craft</p>
-            <h2 className="font-display text-4xl font-medium tracking-[-0.03em] text-balance md:text-6xl">
+            <p className="eyebrow">Process &amp; craft</p>
+            <h2 className="display">
               From rough stock to final fit.
             </h2>
           </div>
@@ -41,7 +48,7 @@ export function ProcessShowcase() {
                 aria-pressed={track === t.id}
                 onClick={() => choose(t.id)}
                 className={cn(
-                  'rounded-sm px-4 py-2 text-sm transition-colors',
+                  'whitespace-nowrap rounded-sm px-4 py-2 text-sm transition-colors',
                   track === t.id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
                 )}
               >
@@ -58,7 +65,7 @@ export function ProcessShowcase() {
                 onClick={() => setIndex(i)}
                 aria-current={i === index ? 'step' : undefined}
                 className={cn(
-                  '-mt-px flex w-full flex-col items-start gap-1 border-t-2 pt-4 pr-3 text-left transition-colors',
+                  '-mt-px flex w-full flex-col items-start gap-1 border-t-2 pt-4 pr-3 text-left transition-colors duration-300',
                   i === index ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground',
                 )}
               >
@@ -70,15 +77,21 @@ export function ProcessShowcase() {
         </ol>
 
         <div className="grid gap-8 md:grid-cols-12 md:gap-12" aria-live="polite">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-md md:col-span-7">
-            <Image
-              key={step.photo.src + track}
-              src={step.photo.src}
-              alt={step.photo.alt}
-              fill
-              sizes="(min-width: 768px) 55vw, 100vw"
-              className="photo-in object-cover"
-            />
+          <div className="relative aspect-[4/3] overflow-hidden bg-background md:col-span-7">
+            {steps.map((s, i) => (
+              <Image
+                key={track + s.photo.src}
+                src={s.photo.src}
+                alt={i === index ? s.photo.alt : ''}
+                aria-hidden={i !== index}
+                fill
+                sizes="(min-width: 768px) 55vw, 100vw"
+                className={cn(
+                  'object-cover transition-[opacity,transform] duration-700 ease-out motion-reduce:transition-none',
+                  i === index ? 'scale-100 opacity-100' : 'scale-[1.015] opacity-0',
+                )}
+              />
+            ))}
           </div>
           <div className="flex flex-col justify-between gap-8 md:col-span-5">
             <div key={step.title + track} className="reveal flex flex-col gap-4">

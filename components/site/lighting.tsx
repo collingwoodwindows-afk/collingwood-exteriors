@@ -17,11 +17,11 @@ export function Lighting() {
 
   return (
     <section id="lighting" className="bg-foreground text-primary-foreground">
-      <div className="mx-auto max-w-7xl px-5 py-24 md:px-10 md:py-32">
+      <div className="wrap section-y">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="text-xs uppercase tracking-[0.24em] text-accent">Landscape lighting</p>
-            <h2 className="mt-4 max-w-3xl font-display text-4xl font-medium tracking-[-0.03em] text-balance md:text-6xl">
+            <h2 className="mt-4 max-w-3xl display">
               Half the year it is dark by five. Use the property anyway.
             </h2>
           </div>

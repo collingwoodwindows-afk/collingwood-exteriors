@@ -30,15 +30,15 @@ export default function AboutPage() {
         </figure>
       </section>
       <section className="wrap folio">
-        <p className="byline">Working together</p>
+        <p className="eyebrow">Working together</p>
         <div className="section-head">
           <h2>From the first walk to the last detail.</h2>
           <p>For properties in Collingwood, The Blue Mountains and the surrounding area, the work starts with the site and the way you use it.</p>
         </div>
         <ol className="method">
-          {steps.map((step) => <li key={step.title}><h3>{step.title}</h3><p>{step.body}</p></li>)}
+          {steps.map((step, index) => <li key={step.title}><small>Step {index + 1}</small><h3>{step.title}</h3><p>{step.body}</p></li>)}
         </ol>
-        <Link href="/projects/" className="plain-link">See how the work comes together ↗</Link>
+        <Link href="/projects/" className="plain-link">See how the work comes together <ArrowUpRight size={16} aria-hidden="true" /></Link>
       </section>
     </main>
   )
