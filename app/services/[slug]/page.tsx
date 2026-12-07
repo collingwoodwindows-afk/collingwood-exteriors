@@ -3,7 +3,9 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowUpRight } from 'lucide-react'
 import { RailingsGallery } from '@/components/site/railings'
-import { JsonLd, breadcrumbJsonLd, serviceJsonLd } from '@/lib/seo'
+import { JsonLd, breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from '@/lib/seo'
+import { servicePages } from '@/lib/service-pages'
+import { site } from '@/lib/site'
 
 import { ProjectPhoto as Image } from '@/components/site/project-photo'
 import { caseStudies, getCaseStudy } from '@/lib/projects'
@@ -57,7 +59,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const path = '/services/' + service.slug + '/'
   return {
     title: service.name + ' in Collingwood & The Blue Mountains',
-    description: service.line,
+    description: servicePages[service.slug].intro[0].slice(0, 155).replace(/\s+\S*$/, '') + '…',
     alternates: { canonical: path },
     openGraph: { title: service.name + ' | Collingwood Exteriors', description: service.line, url: path, images: [service.img.src] },
   }
@@ -67,18 +69,22 @@ export default async function ServicePage({ params }: Props) {
   const service = getService((await params).slug)
   if (!service) notFound()
   const note = designNotes[service.slug]
+  const page = servicePages[service.slug]
   const projects = note.proof.map(getCaseStudy).filter((project): project is (typeof caseStudies)[number] => Boolean(project))
+  const related = page.related.map((slug) => getService(slug)).filter((s): s is (typeof services)[number] => Boolean(s))
+  const name = service.name.toLowerCase()
 
   return (
     <main id="main-content" tabIndex={-1}>
       <JsonLd data={serviceJsonLd(service)} />
+      <JsonLd data={faqJsonLd(page.faqs)} />
       <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Services', path: '/#services' }, { name: service.name, path: '/services/' + service.slug + '/' }])} />
       <section className="cover detail">
         <div className="cover-copy">
-          <Link href="/#services" className="byline">← All disciplines</Link>
-          <h1>{service.name}</h1>
+          <Link href="/#services" className="byline">← All services</Link>
+          <h1>{service.name}<span className="h1-place">in Collingwood &amp; The Blue Mountains</span></h1>
           <p className="cover-intro">{service.line}</p>
-          <Link href="/#consult" className="solid-link">Discuss your property <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          <Link href="/#consult" className="solid-link">Book a site visit <ArrowUpRight size={16} aria-hidden="true" /></Link>
         </div>
         <figure className="cover-photo">
           <Image src={service.img.src} alt={service.img.alt} fill priority sizes="(min-width:900px) 54vw,100vw" className="object-cover" />
@@ -86,15 +92,22 @@ export default async function ServicePage({ params }: Props) {
         </figure>
       </section>
 
-      <section className="wrap folio">
-        <p className="eyebrow">Before work begins</p>
-        <div className="section-head">
-          <h2>{note.heading}</h2>
-          <p>{note.body}</p>
+      <ul className="fact-strip" aria-label={service.name + ' at a glance'}>
+        {page.facts.map((fact, i) => <li key={fact}><span aria-hidden="true">0{i + 1}</span>{fact}</li>)}
+      </ul>
+
+      <section className="wrap folio service-overview">
+        <div>
+          <p className="eyebrow">{service.name} in Collingwood</p>
+          <h2 className="display display-sm">{page.lead}</h2>
         </div>
-        <ul className="scope-grid">
-          {service.scope.map((item) => <li key={item}>{item}</li>)}
-        </ul>
+        <div className="service-intro">
+          {page.intro.map((para) => <p key={para.slice(0, 24)}>{para}</p>)}
+          <h3>What we build</h3>
+          <ul className="scope-grid">
+            {service.scope.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        </div>
       </section>
 
       {note.gallery && (
@@ -128,14 +141,61 @@ export default async function ServicePage({ params }: Props) {
       )}
 
       <section className="wrap folio">
-        <p className="eyebrow">Construction sequence</p>
-        <div className="section-head"><h2>How the work comes together.</h2></div>
+        <p className="eyebrow">Before work begins</p>
+        <div className="section-head">
+          <h2>{note.heading}</h2>
+          <p>{note.body}</p>
+        </div>
         <ol className="method">
           {service.method.map((step, index) => (
             <li key={step.title}><small>Step {index + 1}</small><h3>{step.title}</h3><p>{step.body}</p></li>
           ))}
         </ol>
-        <Link href="/#consult" className="plain-link">Ask about your project <ArrowUpRight size={16} aria-hidden="true" /></Link>
+      </section>
+
+      <section className="service-faq" aria-labelledby="faq-title">
+        <div className="wrap folio">
+          <div>
+            <p className="eyebrow">Questions</p>
+            <h2 id="faq-title" className="display display-sm">{service.name}: what people ask.</h2>
+          </div>
+          <div className="faq-list">
+            {page.faqs.map((f, i) => (
+              <details key={f.q} open={i === 0}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap folio service-reach">
+        <div>
+          <p className="eyebrow">Where we work</p>
+          <h2 className="display display-sm">{service.name} across southern Georgian Bay.</h2>
+          <p>We build {name} in {site.towns.slice(0, -1).join(', ')} and {site.towns.at(-1)}. Book a site visit and we will walk the property with you.</p>
+          <div className="reach-actions">
+            <Link href="/#consult" className="solid-link">Book a site visit <ArrowUpRight size={16} aria-hidden="true" /></Link>
+            <a href={'tel:' + site.tel} className="plain-link">Call {site.phone}</a>
+          </div>
+        </div>
+        {related.length > 0 && (
+          <div>
+            <h3>Often built together</h3>
+            <ul className="related-services">
+              {related.map((r) => (
+                <li key={r.slug}>
+                  <Link href={'/services/' + r.slug + '/'}>
+                    <Image src={r.img.src} alt="" width={96} height={72} className="trade-thumb" />
+                    <span>{r.name}<small>{r.line}</small></span>
+                    <ArrowUpRight size={18} aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
     </main>
   )

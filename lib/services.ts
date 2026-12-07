@@ -195,12 +195,12 @@ export const services: Service[] = [
     statement: 'Decks drawn to the floor of the house, not the lumberyard.',
     intro:
       'Decks are engineered on helical piles so we never dig near the shoreline, framed with hidden fasteners and built with lighting and railings in the frame from day one. The result reads as an extension of the house.',
-    scope: ['Hardwood decks and terraces', 'Multi-level and wraparound decks', 'Screened porches', 'Integrated stairs to stone', 'Privacy screens and built-in seating'],
+    scope: ['Custom decks and terraces', 'Multi-level and wraparound decks', 'Deck stairs and landings', 'Integrated stairs to stone', 'Privacy screens and built-in seating'],
     method: [
       { title: 'Design', body: 'Levels drawn to the interior floor height, sightlines and the path down to the yard.' },
       { title: 'Piles', body: 'Choose a footing system for the ground conditions, span and site access.' },
-      { title: 'Frame', body: 'Pressure-treated or steel framing, blocked for rails and pre-wired for lighting.' },
-      { title: 'Deck and finish', body: 'Hardwood boards with hidden fasteners, end-sealed and oiled.' },
+      { title: 'Frame', body: 'The frame is laid out and blocked wherever railings, seating and screens will fasten, and wired for lighting where it is planned.' },
+      { title: 'Deck and finish', body: 'Boards, stairs and railings are fitted, cut ends sealed and every edge finished clean.' },
     ],
     gallery: [
       { src: '/work/deck-framing.png', alt: 'Deck framing on helical piles' },
