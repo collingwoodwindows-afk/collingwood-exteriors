@@ -1,3 +1,7 @@
+import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
+import { ProjectPhoto } from './project-photo'
+
 const seasons = [
   { name: 'Natural stone', work: ['Check joints and step edges after winter', 'Clear leaf buildup and rinse gently'] },
   { name: 'Lighting', work: ['Keep lenses clear of soil and leaves', 'Review timer settings when daylight hours change'] },
@@ -8,10 +12,15 @@ const seasons = [
 export function CarePlan() {
   return (
     <section id="care" className="bg-background">
-      <div className="mx-auto max-w-7xl px-5 py-24 md:px-10 md:py-32">
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+      <div className="care-spread">
+        <figure className="care-plate">
+          <div className="care-photograph"><ProjectPhoto src="/work/deck-seating.webp" alt="Timber bench integrated with the privacy screen of a completed deck" fill sizes="(min-width: 960px) 39vw, 100vw" className="object-cover" /></div>
+          <figcaption><Link href="/projects/lakeside-deck/">Built-in timber seating <ArrowUpRight size={17} aria-hidden="true" /></Link></figcaption>
+        </figure>
+        <div className="care-guide">
+        <div>
           <div className="lg:col-span-7">
-            <p className="text-sm uppercase tracking-[0.24em] text-primary">Property care</p>
+            <p className="field-label"><span aria-hidden="true" /> Property care</p>
             <h2 className="mt-4 font-display text-4xl font-medium tracking-[-0.03em] text-balance md:text-6xl">
               Care for the materials.
             </h2>
@@ -21,9 +30,9 @@ export function CarePlan() {
           </p>
         </div>
 
-        <ol className="mt-16 grid border-t md:grid-cols-2 lg:grid-cols-4">
+        <ol className="care-topics">
           {seasons.map((s) => (
-            <li key={s.name} className="flex flex-col gap-6 border-b py-8 md:px-6 md:first:pl-0 lg:border-b-0 lg:border-l lg:first:border-l-0">
+            <li key={s.name} className="flex flex-col gap-3 border-t py-5">
               <div className="flex items-baseline justify-between gap-4">
                 <h3 className="font-display text-2xl font-medium tracking-tight">{s.name}</h3>
               </div>
@@ -46,6 +55,7 @@ export function CarePlan() {
           <a href="#consult" className="inline-flex items-center rounded-sm border border-foreground px-5 py-3 text-sm font-medium transition-colors hover:bg-foreground hover:text-primary-foreground">
             Discuss your project
           </a>
+        </div>
         </div>
       </div>
     </section>

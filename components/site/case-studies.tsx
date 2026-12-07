@@ -4,15 +4,16 @@ import { ArrowUpRight } from 'lucide-react'
 import { caseStudies } from '@/lib/projects'
 
 export function CaseStudies() {
-  const [lead, ...more] = caseStudies
+  const lead = caseStudies.find(({ slug }) => slug === 'oak-trestle-table')!
+  const more = caseStudies.filter(({ slug }) => slug !== lead.slug)
   const phase = lead.phases[1]
 
   return (
     <section id="work" aria-labelledby="journal-title" className="portfolio-room">
       <div className="wrap folio">
         <div className="room-head">
-          <div><p className="scene-kicker">Built on site, kept for years</p><h2 id="journal-title">Work with a point of view.</h2></div>
-          <p>Finished places first. Then the choices, hard work and small details that made them last.</p>
+          <div><p className="field-label"><span aria-hidden="true" /> The project journal</p><h2 id="journal-title">Inside the work.</h2></div>
+          <p>Field notes from the workshop and the site, from the first cut to the finished piece.</p>
         </div>
         <article className="journal-lead">
           <Link href={`/projects/${lead.slug}/`} className="journal-photo" aria-label={`View the completed ${lead.title} project`}>
@@ -26,7 +27,7 @@ export function CaseStudies() {
             <Link className="journal-read" href={`/projects/${lead.slug}/`}>Read the build story <ArrowUpRight size={18} aria-hidden="true" /></Link>
             <Link className="journal-note" href={`/projects/${lead.slug}/#phase-2`}>
               <Image src={phase.photos[0].src} alt="" width={72} height={56} sizes="72px" />
-              <span><small>Inside the build · {phase.duration}</small><strong>{phase.name}</strong></span>
+              <span><small>{['Inside the build', phase.duration].filter(Boolean).join(' · ')}</small><strong>{phase.name}</strong></span>
               <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
           </div>
@@ -35,7 +36,7 @@ export function CaseStudies() {
         <div className="project-wall journal-grid">
           {more.map((project) => (
             <Link key={project.slug} className="project-panel" href={`/projects/${project.slug}/`}>
-              <Image src={project.cover.src} alt={project.cover.alt} fill sizes="(min-width: 1100px) 25vw, (min-width: 650px) 48vw, 100vw" className="object-cover" />
+              <div className="wall-print"><Image src={project.cover.src} alt={project.cover.alt} fill sizes="(min-width: 801px) 24vw, (min-width: 550px) 46vw, 100vw" className="object-cover" /></div>
               <div className="panel-caption"><div><small>{[project.place, project.year].filter(Boolean).join(' / ')}</small><h3>{project.title}</h3></div><ArrowUpRight aria-hidden="true" /></div>
             </Link>
           ))}

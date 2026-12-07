@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from 'next'
-import { Geist, Manrope } from 'next/font/google'
+import { Geist } from 'next/font/google'
 import { SiteHeader } from '@/components/site/site-header'
 import { SiteFooter } from '@/components/site/site-footer'
 import { site } from '@/lib/site'
 import './globals.css'
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist' })
-const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope' })
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -27,7 +26,7 @@ export const viewport: Viewport = { themeColor: '#202823', width: 'device-width'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-CA" className={`${geist.variable} ${manrope.variable} bg-background`}>
+    <html lang="en-CA" className={`${geist.variable} bg-background`}>
       <body className="font-sans">
         <a href="#main-content" className="skip-link">Skip to content</a>
         <SiteHeader />

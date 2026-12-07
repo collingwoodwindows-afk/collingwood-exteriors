@@ -26,8 +26,8 @@
   --radius-md: var(--radius);
   --radius-lg: calc(var(--radius) + 4px);
   --font-sans: var(--font-geist), Geist, system-ui, sans-serif;
-  --font-serif: var(--font-manrope), Manrope, system-ui, sans-serif;
-  --font-display: var(--font-manrope), Manrope, system-ui, sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-display: Georgia, 'Times New Roman', serif;
   --font-mono: var(--font-geist), Geist Mono, monospace;
   --leading-relaxed: 1.55;
 }
@@ -227,7 +227,17 @@
 
 #care { background: var(--background); }
 #care > div { width: min(100% - 3rem, 88rem); margin-inline: auto; padding-block: clamp(4.5rem, 8vw, 8.5rem); }
-#care ol { margin-top: 3.5rem; border-color: var(--border); }
+#care ol { margin-top: 2rem; border-color: var(--border); }
+.care-spread { display:grid; gap:clamp(2rem,5vw,6rem); align-items:center; }
+.care-guide h2 { margin-bottom:1rem; }
+.care-topics { display:grid; gap:0 2rem; }
+.care-plate { min-width:0; }
+.care-photograph { position:relative; aspect-ratio:1.75; }
+.care-plate figcaption { background:var(--foreground); color:var(--primary-foreground); }
+.care-plate a { min-height:3rem; display:flex; align-items:center; justify-content:space-between; padding:.75rem 1rem; }
+.care-plate a:hover { text-decoration:underline; }
+@media(min-width:560px) { .care-topics { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(min-width:960px) { .care-spread { grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); } .care-photograph { aspect-ratio:.8; } }
 #care ol > li { border-color: var(--border); }
 #care ol > li h3 { font-family: var(--font-display), sans-serif; letter-spacing: -.045em; }
 
@@ -630,3 +640,62 @@
   .project-process-nav ol { grid-template-columns: 1fr; }
   .project-facts dd { font-size: 1rem; }
 }
+
+.atelier-cover { padding-top: 5.4rem; background: var(--background); color: var(--foreground); }
+.atelier-spread { display: grid; grid-template-columns: minmax(0,.93fr) minmax(0,1.07fr); max-width: 112rem; margin: auto; }
+.atelier-intro { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; padding:clamp(3rem,6vw,7rem) clamp(1.5rem,3vw,4rem) clamp(3rem,6vw,7rem) clamp(1.5rem,5vw,6rem); }
+.field-label,.atelier-plate figcaption span { font: 600 .875rem/1.5 var(--font-sans); text-transform:uppercase; letter-spacing:.13em; }
+.field-label { display:flex; align-items:center; gap:.8rem; }
+.field-label > span { width:1.75rem; height:2px; flex:none; background:var(--accent); }
+.atelier-intro h1 { margin:clamp(1.75rem,3vw,3.5rem) 0 1.5rem; font:400 clamp(3.5rem,5.85vw,6.75rem)/1.04 var(--font-display); letter-spacing:-.066em; }
+.atelier-intro h1 i { color:var(--primary); }
+.atelier-deck { max-width:33ch; font-size:clamp(1.05rem,1.4vw,1.35rem); line-height:1.55; color:var(--muted-foreground); }
+.atelier-actions { display:flex; flex-wrap:wrap; align-items:center; gap:1.25rem; margin-top:2.25rem; }
+.atelier-actions a { display:inline-flex; align-items:center; gap:.7rem; min-height:3.1rem; font-size:.9375rem; font-weight:560; }
+.atelier-actions a:first-child { background:var(--primary); color:var(--primary-foreground); padding:.8rem 1.25rem; }
+.atelier-actions a:last-child { text-decoration:underline; text-underline-offset:.35em; }
+.atelier-actions a:hover { text-decoration:underline; }
+.atelier-plate { position:relative; margin:0; display:grid; grid-template-rows:1fr auto; min-width:0; }
+.atelier-elevation { position:relative; min-height:clamp(28rem,34vw,42rem); }
+.atelier-elevation img { object-position:52% 50%; }
+.atelier-plate figcaption { display:flex; justify-content:space-between; align-items:center; padding:1.15rem clamp(1.25rem,2.8vw,3rem) 1.2rem clamp(8.4rem,13vw,14rem); background:var(--foreground); color:var(--primary-foreground); }
+.atelier-plate figcaption span { display:block; color:var(--accent); }
+.atelier-plate figcaption strong { font:400 clamp(1.5rem,2.1vw,2.3rem)/1.25 var(--font-display); }
+.atelier-plate figcaption a { display:grid; place-items:center; width:3rem; height:3rem; border:1px solid currentColor; border-radius:50%; flex:none; }
+.atelier-plate figcaption a:hover { color:var(--accent); }
+.atelier-sample { position:absolute; z-index:1; bottom:1.25rem; left:clamp(-2rem,-2vw,-1rem); width:clamp(9rem,13vw,14rem); border:.4rem solid var(--background); }
+.atelier-sample img { width:100%; aspect-ratio:1.24; object-fit:cover; }
+.atelier-band { border-block:1px solid var(--border); }
+.atelier-band > div { width:min(calc(100% - 3rem),88rem); margin:auto; min-height:5.4rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+.atelier-band .field-label { color:var(--muted-foreground); }
+.atelier-band a { display:flex; align-items:center; gap:1.4rem; font:400 clamp(1.15rem,1.75vw,1.7rem)/1.4 var(--font-display); }
+.atelier-band a svg { width:1rem; color:var(--muted-foreground); }
+.atelier-band a:hover,.wall-print + .panel-caption:hover { text-decoration:underline; text-underline-offset:.2em; }
+.room-head h2,.section-head h2,.journal-copy h3,.journal-index-heading h1,.journal-index-copy h2,.project-hero h1,.cover h1,.service-copy h1 { font-family:var(--font-display); font-weight:400; letter-spacing:-.055em; }
+.room-head h2 { margin-top:.7rem; }
+.journal-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.5rem; }
+.journal-grid .project-panel { grid-column:auto; aspect-ratio:auto; overflow:visible; background:transparent; color:var(--foreground); }
+.journal-grid .project-panel::after { content:none; }
+.wall-print { position:relative; overflow:hidden; aspect-ratio:1.25; }
+.wall-print img { z-index:auto; }
+.journal-grid .panel-caption { position:static; align-items:flex-start; margin-top:1.1rem; gap:.5rem; }
+.journal-grid .panel-caption h3 { font:400 clamp(1.5rem,2vw,2rem)/1.12 var(--font-display); }
+.journal-grid .panel-caption small { color:var(--muted-foreground); }
+.journal-grid .panel-caption svg { width:1.15rem; }
+.trade-index > .folio { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:clamp(2rem,5vw,6rem); align-items:start; }
+.trade-intro { position:sticky; top:8rem; }
+.trade-index .section-head { display:block; }
+.trade-index .section-head > p { margin-top:1.75rem; }
+.trade-index .field-label { color:var(--primary-foreground); }
+.trade-index .trade-link { grid-template-columns:auto minmax(0,1fr) auto; min-height:7.6rem; }
+.trade-title strong { font-weight:400; }
+.trade-sample { position:relative; }
+.trade-sample small { position:absolute; bottom:0; left:0; padding:.02rem .3rem; font-size:.875rem; color:var(--primary-foreground); background:var(--foreground); }
+@media(max-width:960px) { .atelier-intro { padding-inline:1.5rem; } .atelier-intro h1 { font-size:clamp(3rem,5.9vw,4rem); } .trade-index > .folio { grid-template-columns:1fr; } .trade-intro { position:static; } }
+@media(max-width:800px) {
+ .atelier-cover { padding-top:4.75rem; } .atelier-spread { grid-template-columns:1fr; } .atelier-intro { padding:3rem 1.5rem 2.25rem; } .atelier-intro h1 { font-size:clamp(3.15rem,10vw,5.25rem); margin:1.15rem 0; } .atelier-actions { margin-top:1.25rem; }
+ .atelier-elevation { min-height:0; aspect-ratio:1.85; } .atelier-sample { width:6.5rem; left:1rem; bottom:.75rem; border-width:.25rem; } .atelier-plate figcaption { padding:.75rem 1rem .75rem 8.25rem; } .atelier-plate figcaption a { width:2.75rem; height:2.75rem; }
+ .atelier-band > div { flex-wrap:wrap; padding-block:1.25rem; justify-content:flex-start; gap:.65rem 1.25rem; } .atelier-band .field-label { width:100%; } .atelier-band a { gap:.3rem; min-height:2.75rem; }
+ .journal-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:550px) { .journal-grid { grid-template-columns:1fr; gap:2.25rem; } .atelier-intro { padding-inline:1.15rem; } .atelier-plate figcaption { gap:.5rem; } .atelier-plate figcaption strong { font-size:1.3rem; } .atelier-plate figcaption span { letter-spacing:.05em; } .atelier-band > div { gap:.1rem 1rem; } }
+@media(max-width:360px) { .atelier-sample { width:5rem; left:.65rem; } .atelier-plate figcaption { padding-left:6.3rem; } .atelier-intro h1 { font-size:2.95rem; } .atelier-actions { gap:.7rem; } }

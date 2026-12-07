@@ -7,16 +7,15 @@ export function Services() {
   return (
     <section id="services" className="trade-index" aria-labelledby="services-title">
       <div className="wrap folio">
-        <p className="byline">The work, thoughtfully connected</p>
+        <div className="trade-intro"><p className="field-label"><span aria-hidden="true" /> Our services</p>
         <div className="section-head">
-          <h2 id="services-title">Every material.<br /><em>One considered plan.</em></h2>
+          <h2 id="services-title">Stone, timber<br />&amp; beyond.</h2>
           <p>Stone, timber, light and metal planned together, so the finished property feels like one place—not a list of separate trades.</p>
         </div>
-        <div className="trade-list">
-          {services.map((service, index) => (
+        </div><div className="trade-list">
+          {services.map((service) => (
             <Link key={service.slug} href={`/services/${service.slug}/`} className="trade-link">
-              <span className="trade-index-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-              <Image width={116} height={80} src={service.img.src} alt="" className="trade-thumb" sizes="116px" />
+              <span className="trade-sample"><Image width={116} height={80} src={service.img.src} alt="" className="trade-thumb" sizes="116px" />{service.img.src.endsWith('.png') && <small>Concept</small>}</span>
               <span className="trade-title"><strong>{service.name}</strong><small>{service.line}</small></span>
               <ArrowUpRight aria-hidden="true" size={20} />
             </Link>
