@@ -1,0 +1,522 @@
+{
+"/work/01.jpg": [
+640,
+480
+],
+"/work/02.jpg": [
+482,
+640
+],
+"/work/03.jpg": [
+640,
+482
+],
+"/work/04.jpg": [
+480,
+640
+],
+"/work/05.jpg": [
+640,
+482
+],
+"/work/06.jpg": [
+640,
+480
+],
+"/work/07.jpg": [
+640,
+480
+],
+"/work/08.jpg": [
+482,
+640
+],
+"/work/09.jpg": [
+482,
+640
+],
+"/work/10.jpg": [
+482,
+640
+],
+"/work/11.jpg": [
+482,
+640
+],
+"/work/12.jpg": [
+640,
+482
+],
+"/work/13.jpg": [
+640,
+482
+],
+"/work/14.jpg": [
+640,
+482
+],
+"/work/15.jpg": [
+640,
+480
+],
+"/work/16.jpg": [
+640,
+482
+],
+"/work/17.jpg": [
+640,
+482
+],
+"/work/18.jpg": [
+482,
+640
+],
+"/work/19.jpg": [
+640,
+480
+],
+"/work/20.jpg": [
+640,
+482
+],
+"/work/21.jpg": [
+482,
+640
+],
+"/work/22.jpg": [
+480,
+640
+],
+"/work/23.jpg": [
+482,
+640
+],
+"/work/24.jpg": [
+640,
+480
+],
+"/work/25.jpg": [
+482,
+640
+],
+"/work/26.jpg": [
+482,
+640
+],
+"/work/27.jpg": [
+482,
+640
+],
+"/work/28.jpg": [
+640,
+480
+],
+"/work/29.jpg": [
+482,
+640
+],
+"/work/30.jpg": [
+482,
+640
+],
+"/work/31.jpg": [
+482,
+640
+],
+"/work/32.jpg": [
+482,
+640
+],
+"/work/33.jpg": [
+640,
+482
+],
+"/work/34.jpg": [
+640,
+480
+],
+"/work/35.jpg": [
+640,
+482
+],
+"/work/36.jpg": [
+640,
+480
+],
+"/work/37.jpg": [
+640,
+482
+],
+"/work/38.jpg": [
+480,
+640
+],
+"/work/39.jpg": [
+640,
+480
+],
+"/work/40.jpg": [
+640,
+480
+],
+"/work/41.jpg": [
+640,
+480
+],
+"/work/42.jpg": [
+640,
+480
+],
+"/work/43.jpg": [
+480,
+640
+],
+"/work/44.jpg": [
+640,
+480
+],
+"/work/45.jpg": [
+640,
+480
+],
+"/work/46.jpg": [
+640,
+480
+],
+"/work/47.jpg": [
+640,
+480
+],
+"/work/48.jpg": [
+640,
+480
+],
+"/work/49.jpg": [
+640,
+480
+],
+"/work/50.jpg": [
+480,
+640
+],
+"/work/51.jpg": [
+640,
+480
+],
+"/work/52.jpg": [
+640,
+480
+],
+"/work/53.jpg": [
+640,
+480
+],
+"/work/54.jpg": [
+480,
+640
+],
+"/work/55.jpg": [
+640,
+480
+],
+"/work/56.jpg": [
+480,
+640
+],
+"/work/57.jpg": [
+482,
+640
+],
+"/work/58.jpg": [
+482,
+640
+],
+"/work/59.jpg": [
+482,
+640
+],
+"/work/60.jpg": [
+482,
+640
+],
+"/work/61.jpg": [
+482,
+640
+],
+"/work/62.jpg": [
+640,
+482
+],
+"/work/63.jpg": [
+482,
+640
+],
+"/work/64.jpg": [
+640,
+480
+],
+"/work/65.jpg": [
+640,
+480
+],
+"/work/deck-finished-wide.webp": [
+2560,
+1928
+],
+"/work/deck-finished.png": [
+1408,
+768
+],
+"/work/deck-framing.png": [
+1408,
+768
+],
+"/work/deck-screen-outer.webp": [
+1928,
+2560
+],
+"/work/deck-seating.webp": [
+1928,
+2560
+],
+"/work/deck-trim.webp": [
+1928,
+2560
+],
+"/work/deck-wide-steps.webp": [
+1928,
+2560
+],
+"/work/entry-border.webp": [
+1928,
+2560
+],
+"/work/entry-cover.webp": [
+2560,
+1928
+],
+"/work/entry-finish-detail.webp": [
+1928,
+2560
+],
+"/work/entry-joints.webp": [
+1928,
+2560
+],
+"/work/entry-laying.webp": [
+2560,
+1928
+],
+"/work/entry-layout.webp": [
+2560,
+1928
+],
+"/work/entry-outcome.webp": [
+2560,
+1928
+],
+"/work/fire-feature.png": [
+1408,
+768
+],
+"/work/harvest-finish.webp": [
+1928,
+2560
+],
+"/work/harvest-finished.webp": [
+2560,
+1928
+],
+"/work/harvest-joinery.webp": [
+1928,
+2560
+],
+"/work/harvest-journal-1.webp": [
+2560,
+1928
+],
+"/work/harvest-journal-10.webp": [
+1429,
+1898
+],
+"/work/harvest-journal-13.webp": [
+1928,
+2560
+],
+"/work/harvest-journal-15.webp": [
+1429,
+1898
+],
+"/work/harvest-journal-16.webp": [
+1928,
+2560
+],
+"/work/harvest-journal-17.webp": [
+1429,
+1898
+],
+"/work/harvest-journal-18.webp": [
+1928,
+2560
+],
+"/work/harvest-journal-19.webp": [
+1429,
+1898
+],
+"/work/harvest-journal-2.webp": [
+1429,
+1898
+],
+"/work/harvest-journal-22.webp": [
+1920,
+2560
+],
+"/work/harvest-journal-25.webp": [
+1920,
+2560
+],
+"/work/harvest-journal-26.webp": [
+2560,
+1920
+],
+"/work/harvest-journal-27.webp": [
+1920,
+2560
+],
+"/work/harvest-journal-28.webp": [
+1920,
+2560
+],
+"/work/harvest-journal-3.webp": [
+1429,
+1898
+],
+"/work/harvest-journal-30.webp": [
+1920,
+2560
+],
+"/work/harvest-journal-5.webp": [
+1928,
+2560
+],
+"/work/harvest-journal-8.webp": [
+1928,
+2560
+],
+"/work/harvest-journal-9.webp": [
+1928,
+2560
+],
+"/work/harvest-journal-base-finished.webp": [
+1400,
+1050
+],
+"/work/harvest-journal-brew.webp": [
+1050,
+1400
+],
+"/work/harvest-journal-clamps.webp": [
+1054,
+1400
+],
+"/work/harvest-journal-dylan-leg.webp": [
+1050,
+1400
+],
+"/work/harvest-journal-dylan-sanding.webp": [
+1400,
+1050
+],
+"/work/harvest-journal-dylan.webp": [
+1163,
+1400
+],
+"/work/harvest-journal-end-view.webp": [
+1050,
+1400
+],
+"/work/harvest-journal-fasten.webp": [
+1054,
+1400
+],
+"/work/harvest-journal-foot.webp": [
+1050,
+1400
+],
+"/work/harvest-journal-frame.webp": [
+1054,
+1400
+],
+"/work/harvest-journal-glue-up.webp": [
+1054,
+1400
+],
+"/work/harvest-journal-grey-leg.webp": [
+1050,
+1400
+],
+"/work/harvest-journal-old-finish.webp": [
+1054,
+1400
+],
+"/work/harvest-journal-top-filling.webp": [
+1050,
+1400
+],
+"/work/harvest-journal-top-sanded.webp": [
+1050,
+1400
+],
+"/work/harvest-journal-topcoat.webp": [
+1400,
+1050
+],
+"/work/harvest-raw.webp": [
+1928,
+2560
+],
+"/work/hero-dusk.png": [
+1376,
+768
+],
+"/work/lighting-fixture.png": [
+1408,
+768
+],
+"/work/lighting-path.png": [
+1408,
+768
+],
+"/work/patio-base.webp": [
+2560,
+1928
+],
+"/work/patio-complete.webp": [
+2560,
+1928
+],
+"/work/patio-edge.webp": [
+2560,
+1928
+],
+"/work/patio-field.webp": [
+2560,
+1928
+],
+"/work/rail-cable.png": [
+1408,
+768
+],
+"/work/rail-glass.png": [
+1408,
+768
+],
+"/work/rail-steel.png": [
+1408,
+768
+],
+"/work/timber-pavilion.png": [
+1408,
+768
+]
+}

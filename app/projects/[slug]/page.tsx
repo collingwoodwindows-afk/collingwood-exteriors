@@ -5,6 +5,8 @@ import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { caseStudies, getCaseStudy } from '@/lib/projects'
 import { HarvestStory } from '@/components/site/harvest-story'
+import { JournalStory } from '@/components/site/journal-story'
+import { stories } from '@/lib/stories'
 
 export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }))
@@ -27,6 +29,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   if (!c) notFound()
 
   if (c.slug === 'oak-trestle-table') return <HarvestStory />
+  if (stories[c.slug]) return <JournalStory s={stories[c.slug]} />
 
   const archiveCover = c.slug === 'stone-porch'
   const index = caseStudies.findIndex((x) => x.slug === c.slug)
