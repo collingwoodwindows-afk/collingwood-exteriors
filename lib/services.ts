@@ -124,7 +124,7 @@ export const services: Service[] = [
     img: { src: '/work/harvest-journal-26.webp', alt: 'Restored whitewashed table in the workshop' },
     statement: 'A table built the same way as the pavilion over it.',
     intro:
-      'Our tables are built in the shop from air-dried local white oak, joined with drawbored mortise and tenons and pegged so they can move with the seasons without loosening. They are sized to your patio and the people who sit at it.',
+      'We restore and build outdoor tables the way we would a wooden boat: sound joinery, marine epoxy and a waterproof marine clear coat, with the boards free to move with the seasons. Old tables keep their nail holes, checks and character. New ones are sized to your patio and the people who sit at it.',
     scope: ['Trestle dining tables', 'Matching benches', 'Harvest and live-edge tops', 'Side and serving tables', 'Built-in seating', 'Refinishing and repair'],
     method: [
       { title: 'Select', body: 'Review dimensions and choose timber for the setting and intended use.' },
@@ -133,19 +133,19 @@ export const services: Service[] = [
       { title: 'Deliver', body: 'We deliver, level and set the table on your patio.' },
     ],
     gallery: [
-      { src: '/work/harvest-raw.webp', alt: 'Rough sawn white oak boards in the shop' },
-      { src: '/work/harvest-joinery.webp', alt: 'Drawbored mortise and tenon joint in white oak' },
-      { src: '/work/harvest-finish.webp', alt: 'Oil finish being applied to a white oak table top' },
+      { src: '/work/harvest-raw.webp', alt: 'Sanded Douglas fir tabletop board on workshop stands' },
+      { src: '/work/harvest-joinery.webp', alt: 'Framing square against a reglued leg and apron joint' },
+      { src: '/work/harvest-finish.webp', alt: 'Weathered top board being sanded by hand on the driveway' },
     ],
     specs: [
-      { label: 'Timber', value: 'Air-dried Ontario white oak' },
-      { label: 'Joinery', value: 'Drawbored mortise and tenon, oak pegs' },
-      { label: 'Finish', value: 'Penetrating hardwax oil' },
+      { label: 'Timber', value: 'Reclaimed or new, chosen for the setting' },
+      { label: 'Joinery', value: 'Mortise and tenon, reinforced with hidden structural fasteners' },
+      { label: 'Finish', value: 'Water-based marine clear coat with high UV protection' },
       { label: 'Sizes', value: '6 to 12 ft, built to order' },
     ],
     related: ['oak-trestle-table'],
     faq: [
-      { q: 'Can the table stay out all winter?', a: 'Yes. White oak is naturally rot-resistant. We recommend lifting it off the stone onto blocks so the feet can dry.' },
+      { q: 'Can the table stay out all winter?', a: 'Yes. The marine finish is waterproof, the top boards are spaced so rain drains through, and inset rubber feet keep the leg ends out of standing water. A light scuff and fresh coat every year or two keeps it that way.' },
       { q: 'How long does a table take?', a: 'Six to eight weeks from deposit, depending on the season.' },
     ],
   },

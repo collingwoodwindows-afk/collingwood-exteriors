@@ -1,0 +1,61 @@
+# Publishes the review site (cullencontracting.ca/demo -> collingwood-exteriors-review.web.app)
+# whenever exteriors-review changes, or on demand from the Actions tab.
+# Follows the "Publish a review" steps in README.md.
+#
+# One-time setup: add the repository secret FIREBASE_SERVICE_ACCOUNT containing the JSON
+# key of a service account in the cullen-contracting Firebase project with the
+# "Firebase Hosting Admin" role.
+
+name: Deploy review site
+
+on:
+  push:
+    branches: [exteriors-review]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-review
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm exec next build --webpack
+
+      - name: Stamp release
+        run: node scripts/stamp-review.mjs
+
+      - name: Deploy to Firebase Hosting
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: cullen-contracting
+          channelId: live
+
+      - name: Confirm the deployed commit
+        run: |
+          sleep 15
+          deployed=$(curl -fsS https://collingwood-exteriors-review.web.app/release.json | jq -r .commit)
+          echo "deployed=$deployed expected=$GITHUB_SHA"
+          test "$deployed" = "$GITHUB_SHA"

@@ -12,7 +12,9 @@ The [release manifest](https://collingwood-exteriors-review.web.app/release.json
 
 ## Publish a review
 
-On a clean committed checkout:
+The **Deploy review site** GitHub Action runs these steps automatically whenever **exteriors-review** changes, and can be run by hand from the repository's Actions tab. It needs the repository secret **FIREBASE_SERVICE_ACCOUNT**: the JSON key of a service account in the cullen-contracting Firebase project with the Firebase Hosting Admin role. It deploys only the dedicated review site and confirms the published **/release.json** matches the commit.
+
+To publish by hand instead, on a clean committed checkout:
 
 1. Fetch tags with **git fetch origin --tags**.
 2. Install with **pnpm install --frozen-lockfile**.
