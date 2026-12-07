@@ -21,9 +21,9 @@ const SIZES: Record<string, [number, number]> = {
 
 const src = (n: string) => `/work/harvest-journal-${n}.webp`
 
-function Img({ n, alt, sizes = '(min-width: 1100px) 400px, 100vw', priority }: { n: string; alt: string; sizes?: string; priority?: boolean }) {
+function Img({ n, alt, sizes = '(min-width: 1100px) 400px, 100vw', priority, eager }: { n: string; alt: string; sizes?: string; priority?: boolean; eager?: boolean }) {
   const [w, h] = SIZES[n]
-  return <ProjectPhoto src={src(n)} alt={alt} width={w} height={h} sizes={sizes} priority={priority} />
+  return <ProjectPhoto src={src(n)} alt={alt} width={w} height={h} sizes={sizes} priority={priority} loading={eager ? 'eager' : undefined} />
 }
 
 function Fig({ n, alt, caption, className, sizes }: { n: string; alt: string; caption: string; className?: string; sizes?: string }) {
@@ -58,12 +58,12 @@ export function HarvestStory() {
         <main id="main-content" tabIndex={-1}>
           <nav className="stages" aria-label="The restoration, stage by stage">
             <ol>
-              <li><a href="#rescue"><Img n="1" alt="" sizes={thumb} /><span>The rescue</span><small>Out of the trees</small></a></li>
-              <li><a href="#joinery"><Img n="13" alt="" sizes={thumb} /><span>The joinery</span><small>Freeing old glue</small></a></li>
-              <li><a href="#authentic"><Img n="old-finish" alt="" sizes={thumb} /><span>Authenticity</span><small>What we kept</small></a></li>
-              <li><a href="#epoxy"><Img n="17" alt="" sizes={thumb} /><span>Marine repairs</span><small>Seal, don’t hide</small></a></li>
-              <li><a href="#whitewash"><Img n="dylan-sanding" alt="" sizes={thumb} /><span>The whitewash</span><small>Grey, then white</small></a></li>
-              <li><a href="#details"><Img n="foot" alt="" sizes={thumb} /><span>The details</span><small>Built for weather</small></a></li>
+              <li><a href="#rescue"><Img n="1" alt="" sizes={thumb} eager /><span>The rescue</span><small>Out of the trees</small></a></li>
+              <li><a href="#joinery"><Img n="13" alt="" sizes={thumb} eager /><span>The joinery</span><small>Freeing old glue</small></a></li>
+              <li><a href="#authentic"><Img n="old-finish" alt="" sizes={thumb} eager /><span>Authenticity</span><small>What we kept</small></a></li>
+              <li><a href="#epoxy"><Img n="17" alt="" sizes={thumb} eager /><span>Marine repairs</span><small>Seal, don’t hide</small></a></li>
+              <li><a href="#whitewash"><Img n="dylan-sanding" alt="" sizes={thumb} eager /><span>The whitewash</span><small>Grey, then white</small></a></li>
+              <li><a href="#details"><Img n="foot" alt="" sizes={thumb} eager /><span>The details</span><small>Built for weather</small></a></li>
             </ol>
           </nav>
 

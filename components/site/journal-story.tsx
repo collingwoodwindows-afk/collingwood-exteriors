@@ -13,9 +13,9 @@ import './harvest-blog.css'
 
 const dims = sizes as unknown as Record<string, [number, number]>
 
-function Img({ p, sizes = '(min-width: 1100px) 400px, 100vw', priority }: { p: StoryPhoto; sizes?: string; priority?: boolean }) {
+function Img({ p, sizes = '(min-width: 1100px) 400px, 100vw', priority, eager }: { p: StoryPhoto; sizes?: string; priority?: boolean; eager?: boolean }) {
   const [w, h] = dims[p.src] ?? [1600, 1200]
-  return <ProjectPhoto src={p.src} alt={p.alt} width={w} height={h} sizes={sizes} priority={priority} />
+  return <ProjectPhoto src={p.src} alt={p.alt} width={w} height={h} sizes={sizes} priority={priority} loading={eager ? 'eager' : undefined} />
 }
 
 function Fig({ p, className, sizes }: { p: StoryPhoto; className?: string; sizes?: string }) {
@@ -91,7 +91,7 @@ export function JournalStory({ s }: { s: Story }) {
             <ol style={{ gridTemplateColumns: `repeat(${Math.max(s.stages.length, 4)}, minmax(0, 1fr))` }}>
               {s.stages.map((st) => (
                 <li key={st.href}>
-                  <a href={st.href}><Img p={{ ...st.photo, alt: '' }} sizes="(min-width: 760px) 200px, 120px" /><span>{st.label}</span><small>{st.sub}</small></a>
+                  <a href={st.href}><Img p={{ ...st.photo, alt: '' }} sizes="(min-width: 760px) 200px, 120px" eager /><span>{st.label}</span><small>{st.sub}</small></a>
                 </li>
               ))}
             </ol>
