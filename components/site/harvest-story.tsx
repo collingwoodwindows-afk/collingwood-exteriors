@@ -16,7 +16,7 @@ const SIZES: Record<string, [number, number]> = {
   'top-sanded': [1050, 1400], '27': [1920, 2560], brew: [1050, 1400], 'grey-leg': [1050, 1400],
   dylan: [1163, 1400], 'dylan-sanding': [1400, 1050], 'dylan-leg': [1050, 1400], '22': [1920, 2560],
   'base-finished': [1400, 1050], topcoat: [1400, 1050], '30': [1920, 2560], foot: [1050, 1400],
-  '26': [2560, 1920], 'end-view': [1050, 1400], '25': [1920, 2560], '28': [1920, 2560],
+  '26': [2560, 1920], 'underside-feet': [2560, 1920], 'end-view': [1050, 1400], '25': [1920, 2560], '28': [1920, 2560],
 }
 
 const src = (n: string) => `/work/harvest-journal-${n}.webp`
@@ -183,9 +183,9 @@ export function HarvestStory() {
                 <Fig className="fr" n="topcoat" alt="The finished table in the shop" caption="Seven coats of marine clear coat, rubbed down to satin." />
                 <p>The topcoat had to be waterproof, not merely water-resistant, and it had to get along with the stain and paint beneath it. Robinsons Hardware’s marine department set us up with a water-based clear coat with high UV protection, the same kind used on wooden boats. Flat isn’t made, so we special-ordered satin. Seven coats went on, followed by a wet rub with 2000-grit paper to knock down the shine.</p>
                 <p>Fitting the top took some patience. The boards were quite warped, so I hand-planed the high spots to bring the top reasonably flat. Each board sits with a small gap to let rain drain through, and is fastened with pocket holes and GRK screws. A few new structural pieces went underneath, but every board can still move on its own with the seasons without cracking.</p>
-                <Fig className="fl sm" n="30" alt="Underside of the table showing cleats and fasteners" caption="Underneath: new cleats, pocket holes and GRK screws." />
                 <Fig className="fr sm" n="foot" alt="A leg tip chiselled out to receive a rubber insert" caption="A leg tip chiselled out for its rubber foot." />
                 <p>One last touch. Outdoors, the bottoms of the legs would sit wet after every rain. I chiselled out each leg tip and inset a custom foot cut from a corrugated rubber mat, epoxied in to seal the end grain and reinforced with stainless steel screws. Because the feet are inset, they won’t break off when the table is moved. Water now runs freely underneath, and the profile is low enough that you hardly notice them.</p>
+                <Fig className="wide" n="underside-feet" alt="The table upside down, showing new cleats, pocket holes and the inset rubber feet" caption="Underneath: new cleats, pocket holes and GRK screws, with the inset rubber feet in place." sizes={wide} />
                 <div className="spec">
                   <h3>Project notes</h3>
                   <dl>
