@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
 import { site } from '@/lib/site'
 import { services } from '@/lib/services'
 import { Wordmark } from './wordmark'
@@ -8,13 +7,6 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="wrap">
-        <div className="footer-callout">
-          <div>
-            <p className="field-label"><span aria-hidden="true" /> Start here</p>
-            <h2>Good work starts <em>with a walk.</em></h2>
-          </div>
-          <Link href="/#consult" className="scene-button">Arrange a site visit <ArrowRight aria-hidden="true" /></Link>
-        </div>
         <div className="footer-main">
           <div className="footer-brand">
             <Wordmark />

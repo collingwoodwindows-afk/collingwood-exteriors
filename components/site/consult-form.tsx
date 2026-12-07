@@ -1,319 +1,81 @@
 'use client'
 
-import { useState } from 'react'
-import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { ArrowRight, ArrowUpRight, Mail, Phone } from 'lucide-react'
 import { site } from '@/lib/site'
-import { cn } from '@/lib/utils'
 
-const scopes = [
-  'Flagstone patio or walk',
-  'Stone steps or porch',
-  'Railings',
-  'Landscape lighting',
-  'Timber structure',
-  'Fire feature',
-  'Custom deck or terrace',
-  'Custom outdoor table',
-  'Seasonal care',
-  'Something else',
-]
-const sizes = ['Under 20 m²', '20 to 60 m²', 'Over 60 m²', 'Not sure yet']
-const timelines = ['This season', 'Next spring', 'Within a year', 'Just planning']
-const stepNames = ['Scope', 'Size & timing', 'Your details']
-
-type Data = {
-  scope: string[]
-  size: string
-  timeline: string
-  name: string
-  email: string
-  phone: string
-  location: string
-  notes: string
-}
-
-const empty: Data = { scope: [], size: '', timeline: '', name: '', email: '', phone: '', location: '', notes: '' }
+const projectTypes = ['Stonework or patio', 'Deck or terrace', 'Timber structure', 'Railings or lighting', 'Fire feature', 'Outdoor table', 'Seasonal care', 'Multiple or not sure']
 
 export function ConsultForm() {
-  const [step, setStep] = useState(0)
-  const [data, setData] = useState<Data>(empty)
-  const [ready, setReady] = useState(false)
-  const [error, setError] = useState('')
+  const [brief, setBrief] = useState('')
+  const [review, setReview] = useState(false)
   const [copyStatus, setCopyStatus] = useState('')
-  const brief = [
-    'Name: ' + data.name.trim(),
-    'Email: ' + data.email.trim(),
-    data.phone.trim() && 'Phone: ' + data.phone.trim(),
-    'Project location: ' + data.location.trim(),
-    'Scope: ' + data.scope.join(', '),
-    'Approximate size: ' + data.size,
-    'Timing: ' + data.timeline,
-    data.notes.trim() && '\n' + data.notes.trim(),
-  ].filter(Boolean).join('\n')
+  const [ready, setReady] = useState(false)
+  const draftHeading = useRef<HTMLHeadingElement>(null)
+  const nameInput = useRef<HTMLInputElement>(null)
+
+  useEffect(() => setReady(true), [])
+
+  useEffect(() => {
+    if (review) draftHeading.current?.focus()
+  }, [review])
+
+  function prepareDraft(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const form = new FormData(event.currentTarget)
+    const fields = ['Name', 'Project town', 'Project type', 'Project details']
+    setBrief(fields.map((label) => `${label}: ${String(form.get(label) ?? '').trim()}`).join('\n'))
+    setCopyStatus('')
+    setReview(true)
+  }
 
   async function copyBrief() {
     try {
       await navigator.clipboard.writeText(brief)
-      setCopyStatus('Brief copied. Paste it into an email to ' + site.email + '.')
+      setCopyStatus('Details copied. Paste them into an email to ' + site.email + '.')
     } catch {
-      setCopyStatus('Select and copy the brief below, then paste it into your email.')
+      setCopyStatus('Select and copy the text below, then paste it into your email.')
     }
-  }
-
-  const set = <K extends keyof Data>(k: K, v: Data[K]) => {
-    setData((d) => ({ ...d, [k]: v }))
-    setError('')
-  }
-
-  const next = () => {
-    if (step === 0 && !data.scope.length) return setError('Pick at least one type of work.')
-    if (step === 1 && (!data.size || !data.timeline)) return setError('Choose a rough size and a timeline.')
-    setError('')
-    setStep((s) => s + 1)
-  }
-
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (step < 2) return next()
-    if (!data.name.trim() || !/^\S+@\S+\.\S+$/.test(data.email) || !data.location.trim())
-      return setError('Add your name, a valid email and the project town or area.')
-    setReady(true)
   }
 
   return (
     <section id="consult" aria-labelledby="consult-title">
       <div className="wrap folio consult-spread">
-        <div className="flex flex-col gap-10">
-          <div className="flex flex-col gap-4">
-            <p className="field-label"><span aria-hidden="true" /> Consultation</p>
-            <h2 id="consult-title" className="consult-title font-display">Walk the property <em>with us.</em></h2>
-            <p className="max-w-sm leading-relaxed text-primary-foreground/80">
-              Three short steps. Send us your brief to start the conversation.
-            </p>
-          </div>
-
-          <div className="flex flex-col">
-            <p className="text-sm uppercase tracking-[0.2em] text-primary-foreground/60">What happens next</p>
-            <ol className="mt-4 flex flex-col border-t border-primary-foreground/15">
-              {[
-                ['Site walk', 'Walk the site together and review priorities, access and existing conditions.'],
-                ['Written proposal', 'Review the scope, materials and estimate before deciding.'],
-                ['Schedule the work', 'Once the scope is agreed, confirm timing and how the work will be staged.'],
-              ].map(([title, body]) => (
-                <li key={title} className="flex flex-col gap-1 border-b border-primary-foreground/15 py-4">
-                  <span className="font-display text-lg font-medium tracking-tight">{title}</span>
-                  <span className="text-sm leading-relaxed text-primary-foreground/70">{body}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          <div className="flex flex-col gap-1 text-sm text-primary-foreground/70">
-            <span>Prefer to talk?</span>
-            <a
-              href="tel:+17052206574"
-              className="font-display text-2xl tracking-tight text-primary-foreground transition-colors hover:text-accent"
-            >
-              (705) 220-6574
-            </a>
-            <a href="mailto:cullencontracting@gmail.com" className="transition-colors hover:text-accent">
-              cullencontracting@gmail.com
-            </a>
+        <div className="consult-intro">
+          <p className="field-label"><span aria-hidden="true" /> Site visits</p>
+          <h2 id="consult-title" className="consult-title font-serif">Let&apos;s look at your property</h2>
+          <p>Tell us what you want to build and where. If it&apos;s a fit, we&apos;ll arrange a site walk to discuss the work, materials and access before putting together a written proposal.</p>
+          <div className="consult-contact">
+            <a href={`tel:${site.tel}`}><Phone size={19} aria-hidden="true" />{site.phone}</a>
+            <a href={`mailto:${site.email}`}><Mail size={19} aria-hidden="true" />{site.email}</a>
           </div>
         </div>
-
         <div className="consult-sheet">
-          <p className="consult-sheet-label"><span>Project brief</span><span>Site visit inquiry</span></p>
-          {ready ? (
-            <div className="flex flex-col items-start gap-4 py-6" role="status">
-              <span className="flex size-11 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                <Check className="size-5" aria-hidden="true" />
-              </span>
-              <h3 className="font-serif text-3xl tracking-tight">Thank you, {data.name.trim().split(/\s+/)[0]}.</h3>
-              <p className="leading-relaxed text-muted-foreground">
-                Your brief is ready to email to {site.email}.
-              </p>
-              <div className="flex flex-wrap items-center gap-4">
-                <a className="solid-link" href={'mailto:' + site.email + '?subject=Site%20visit%20request&body=' + encodeURIComponent(brief)}>Open email draft ↗</a>
-                <button type="button" onClick={copyBrief} className="text-sm font-medium underline underline-offset-4">Copy project brief</button>
-              </div>
-              <p role="status" className="text-sm text-muted-foreground">{copyStatus}</p>
-              <details className="w-full border-t pt-3">
-                <summary className="cursor-pointer text-sm">Preview your brief</summary>
-                <pre className="mt-3 whitespace-pre-wrap break-words font-sans text-sm">{brief}</pre>
-              </details>
-              <button
-                onClick={() => {
-                  setData(empty)
-                  setStep(0)
-                  setReady(false)
-                  setCopyStatus('')
-                }}
-                className="text-sm underline underline-offset-4"
-              >
-                Start another request
-              </button>
+          <form method="post" hidden={review} onSubmit={prepareDraft} className="inquiry-form">
+            <div><h3 className="font-serif">Tell us about the project</h3><p>This prepares a draft you can send from your email app.</p></div>
+            <div className="inquiry-fields">
+              <label>Your name<input ref={nameInput} name="Name" autoComplete="name" maxLength={100} pattern=".*\S.*" required /></label>
+              <label>Project town<input name="Project town" autoComplete="address-level2" maxLength={100} pattern=".*\S.*" required /></label>
+              <label className="inquiry-wide">Type of work<select name="Project type" required defaultValue=""><option value="" disabled>Select a project type</option>{projectTypes.map((type) => <option key={type}>{type}</option>)}</select></label>
+              <label className="inquiry-wide">What are you planning?<textarea name="Project details" rows={4} maxLength={1200} placeholder="A few details about the space, what you want to change, or your timing." required /></label>
             </div>
-          ) : (
-            <form onSubmit={submit} noValidate className="flex flex-col gap-8">
-              <ol className="grid grid-cols-3 gap-2" aria-label="Progress">
-                {stepNames.map((n, i) => (
-                  <li key={n} className="flex flex-col gap-2" aria-current={i === step ? 'step' : undefined}>
-                    <span className={cn('h-1 rounded-full', i <= step ? 'bg-primary' : 'bg-border')} />
-                    <span className={cn('text-sm', i === step ? 'text-foreground' : 'text-muted-foreground')}>
-                      {i + 1}. {n}
-                    </span>
-                  </li>
-                ))}
-              </ol>
-
-              {step === 0 && (
-                <fieldset className="flex flex-col gap-4">
-                  <legend className="mb-4 font-serif text-2xl tracking-tight">What are you thinking about?</legend>
-                  <div className="grid gap-2 sm:grid-cols-2">
-                    {scopes.map((s) => {
-                      const on = data.scope.includes(s)
-                      return (
-                        <label
-                          key={s}
-                          className={cn(
-                            'flex cursor-pointer items-center gap-3 rounded-md border px-4 py-3.5 text-sm transition-colors',
-                            on ? 'border-primary bg-primary/5' : 'hover:border-foreground',
-                          )}
-                        >
-                          <input
-                            type="checkbox"
-                            checked={on}
-                            onChange={() => set('scope', on ? data.scope.filter((x) => x !== s) : [...data.scope, s])}
-                            className="size-4 accent-[var(--primary)]"
-                          />
-                          {s}
-                        </label>
-                      )
-                    })}
-                  </div>
-                </fieldset>
-              )}
-
-              {step === 1 && (
-                <div className="flex flex-col gap-8">
-                  <Choice legend="Rough size" options={sizes} value={data.size} onChange={(v) => set('size', v)} name="size" />
-                  <Choice
-                    legend="When would you like it done?"
-                    options={timelines}
-                    value={data.timeline}
-                    onChange={(v) => set('timeline', v)}
-                    name="timeline"
-                  />
-                </div>
-              )}
-
-              {step === 2 && (
-                <fieldset className="grid gap-4 sm:grid-cols-2">
-                  <legend className="mb-4 font-serif text-2xl tracking-tight">Where and who?</legend>
-                  <Field label="Full name" value={data.name} onChange={(v) => set('name', v)} autoComplete="name" required />
-                  <Field label="Email" type="email" value={data.email} onChange={(v) => set('email', v)} autoComplete="email" required />
-                  <Field label="Phone (optional)" type="tel" value={data.phone} onChange={(v) => set('phone', v)} autoComplete="tel" />
-                  <Field
-                    label="Project town or area"
-                    value={data.location}
-                    onChange={(v) => set('location', v)}
-                    autoComplete="address-level2"
-                    required
-                  />
-                  <label className="flex flex-col gap-2 text-sm sm:col-span-2">
-                    Anything we should know? (optional)
-                    <textarea
-                      rows={3}
-                      value={data.notes}
-                      onChange={(e) => set('notes', e.target.value)}
-                      className="rounded-md border bg-background px-3 py-2.5 leading-relaxed"
-                    />
-                  </label>
-                </fieldset>
-              )}
-
-              {error && (
-                <p role="alert" className="text-sm text-primary">
-                  {error}
-                </p>
-              )}
-
-              <div className="flex items-center justify-between gap-4">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setError('')
-                    setStep((s) => s - 1)
-                  }}
-                  className={cn('inline-flex items-center gap-2 text-sm', step === 0 && 'invisible')}
-                >
-                  <ArrowLeft className="size-4" aria-hidden="true" />
-                  Back
-                </button>
-                <button
-                  type="submit"
-                  className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
-                >
-                  {step < 2 ? 'Continue' : 'Prepare inquiry'}
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </button>
+            <button type="submit" disabled={!ready} className="bay-action">Prepare email draft <ArrowRight size={18} aria-hidden="true" /></button>
+            <noscript><p>To start a project without this form, call or email us directly.</p></noscript>
+          </form>
+          {review && (
+            <div className="inquiry-review">
+              <div><h3 ref={draftHeading} tabIndex={-1} className="font-serif">Your draft is ready</h3><p>Nothing has been sent yet. Open your email app to send the draft, or copy the details below.</p></div>
+              <pre className="font-sans">{brief}</pre>
+              <div className="inquiry-actions">
+                <a className="bay-action" href={`mailto:${site.email}?subject=Site%20visit%20inquiry&body=${encodeURIComponent(brief)}`}>Open email app <ArrowUpRight size={18} aria-hidden="true" /></a>
+                <button type="button" onClick={copyBrief} className="bay-link">Copy details</button>
+                <button type="button" className="bay-link" onClick={() => { setReview(false); requestAnimationFrame(() => nameInput.current?.focus()) }}>Edit draft</button>
               </div>
-            </form>
+              <p role="status">{copyStatus}</p>
+            </div>
           )}
         </div>
       </div>
     </section>
-  )
-}
-
-function Choice(props: { legend: string; options: string[]; value: string; onChange: (v: string) => void; name: string }) {
-  return (
-    <fieldset className="flex flex-col gap-3">
-      <legend className="mb-3 font-serif text-2xl tracking-tight">{props.legend}</legend>
-      <div className="grid grid-cols-2 gap-2">
-        {props.options.map((o) => (
-          <label
-            key={o}
-            className={cn(
-              'flex cursor-pointer items-center gap-3 rounded-md border px-4 py-3.5 text-sm transition-colors',
-              props.value === o ? 'border-primary bg-primary/5' : 'hover:border-foreground',
-            )}
-          >
-            <input
-              type="radio"
-              name={props.name}
-              checked={props.value === o}
-              onChange={() => props.onChange(o)}
-              className="size-4 accent-[var(--primary)]"
-            />
-            {o}
-          </label>
-        ))}
-      </div>
-    </fieldset>
-  )
-}
-
-function Field(props: {
-  label: string
-  value: string
-  onChange: (v: string) => void
-  type?: string
-  autoComplete?: string
-  required?: boolean
-}) {
-  return (
-    <label className="flex flex-col gap-2 text-sm">
-      {props.label}
-      <input
-        type={props.type ?? 'text'}
-        value={props.value}
-        required={props.required}
-        autoComplete={props.autoComplete}
-        onChange={(e) => props.onChange(e.target.value)}
-        className="rounded-md border bg-background px-3 py-2.5"
-      />
-    </label>
   )
 }

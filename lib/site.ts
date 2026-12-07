@@ -12,7 +12,7 @@ export const site = {
 
 export const nav = [
   { href: '/#services', label: 'Services' },
-  { href: '/projects/', label: 'Project journal' },
-  { href: '/#craft', label: 'Craft' },
+  { href: '/projects/', label: 'Our work' },
+  { href: '/#craft', label: 'How we build' },
   { href: '/about/', label: 'About' },
 ]

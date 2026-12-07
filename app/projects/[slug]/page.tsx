@@ -49,6 +49,15 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         </figure>
       </section>
 
+      <nav aria-label="On this project page" className="detail-jumps">
+        <div className="wrap">
+          <a href="#brief">Project brief</a>
+          <a href="#build">Build stages</a>
+          <a href="#materials">Materials</a>
+          <a href="#result">Finished work</a>
+        </div>
+      </nav>
+
       <section className="wrap" aria-label="Project details">
         <dl className="project-facts">
           {[
@@ -62,12 +71,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         </dl>
       </section>
 
-      <section className="wrap folio project-context">
+      <section id="brief" className="wrap folio project-context">
         <div><p className="byline">The brief</p><h2>{project.brief}</h2></div>
         <div><p className="byline">What made it hard</p><p>{project.challenge}</p></div>
       </section>
 
-      <section className="project-process" aria-labelledby="process-title">
+      <section id="build" className="project-process" aria-labelledby="process-title">
         <div className="wrap folio project-process-layout">
           <aside className="project-process-nav">
             <p className="byline">The work, in order</p>
@@ -106,7 +115,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         </div>
       </section>
 
-      <section className="wrap folio project-specification" aria-labelledby="specification-title">
+      <section id="materials" className="wrap folio project-specification" aria-labelledby="specification-title">
         <p className="byline">Specification</p>
         <h2 id="specification-title">Materials and details.</h2>
         <dl className="project-specs">

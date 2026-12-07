@@ -91,7 +91,16 @@ export default async function ServicePage({ params }: Props) {
         </ul>
       </section>
 
-      <section className="wrap folio" aria-labelledby="service-overview-title">
+      <nav aria-label="On this service page" className="detail-jumps">
+        <div className="wrap">
+          <a href="#scope">What we build</a>
+          {projects.length > 0 && <a href="#examples">Completed projects</a>}
+          <a href="#method">How we build it</a>
+          <a href="#questions">Common questions</a>
+        </div>
+      </nav>
+
+      <section id="scope" className="wrap folio" aria-labelledby="service-overview-title">
         <p className="byline">Before work begins</p>
         <div className="service-overview">
           <h2 id="service-overview-title">{note.heading}</h2>
@@ -103,7 +112,7 @@ export default async function ServicePage({ params }: Props) {
       </section>
 
       {projects.length > 0 && (
-        <section className="service-work" aria-labelledby="service-work-title">
+        <section id="examples" className="service-work" aria-labelledby="service-work-title">
           <div className="wrap folio">
             <div className="room-head">
               <div><p className="scene-kicker">Finished work, in context</p><h2 id="service-work-title">From the project journal.</h2></div>
@@ -121,7 +130,7 @@ export default async function ServicePage({ params }: Props) {
         </section>
       )}
 
-      <section className="wrap folio" aria-labelledby="service-method-title">
+      <section id="method" className="wrap folio" aria-labelledby="service-method-title">
         <p className="byline">Construction sequence</p>
         <div className="section-head service-section-head"><h2 id="service-method-title">How the work comes together.</h2></div>
         <ol className="service-method">
@@ -136,7 +145,7 @@ export default async function ServicePage({ params }: Props) {
         </dl>
       </section>
 
-      <section className="wrap folio service-faq" aria-labelledby="service-faq-title">
+      <section id="questions" className="wrap folio service-faq" aria-labelledby="service-faq-title">
         <div><p className="byline">Good questions</p><h2 id="service-faq-title">A few things worth knowing.</h2></div>
         <div className="service-faq-list">
           {service.faq.map((item) => (

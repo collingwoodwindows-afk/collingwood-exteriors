@@ -11,7 +11,7 @@ const instrument = Instrument_Serif({ subsets: ['latin'], weight: '400', style: 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   robots: { index: false, follow: false },
-  title: { default: 'Collingwood Exteriors | Stone, timber & outdoor living on Georgian Bay', template: '%s | Collingwood Exteriors' },
+  title: { default: 'Collingwood Exteriors | Stonework, Decks & Timber in Georgian Bay', template: '%s | Collingwood Exteriors' },
   description: site.description,
   openGraph: {
     siteName: site.name,

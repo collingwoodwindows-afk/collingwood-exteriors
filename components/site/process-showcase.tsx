@@ -29,7 +29,8 @@ export function ProcessShowcase() {
         <div className="section-head craft-heading">
           <div>
             <p className="field-label"><span aria-hidden="true" /> Process &amp; craft</p>
-            <h2 id="craft-title">From rough stock <em>to final fit.</em></h2>
+            <h2 id="craft-title">How we build</h2>
+            <p className="craft-intro">Follow a flagstone install or see how we restore an outdoor table, step by step.</p>
           </div>
           <div role="group" aria-label="Craft" className="craft-materials">
             {tracks.map((t) => (
