@@ -41,6 +41,8 @@ jobs:
       - name: Publish build to preview-site branch
         run: |
           cd out
+          # build output only: tell Vercel not to deploy this branch
+          echo '{"git":{"deploymentEnabled":false}}' > vercel.json
           git init -q -b preview-site
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
