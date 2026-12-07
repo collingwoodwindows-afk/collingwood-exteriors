@@ -31,14 +31,25 @@ const third = '(min-width: 1100px) 300px, 50vw'
 const half = '(min-width: 1100px) 450px, 50vw'
 const wide = '(min-width: 1100px) 900px, 100vw'
 
+// A photo floats beside the text only when there is enough text to sit beside it;
+// otherwise it goes under the text, so short chapters don't leave a blank column.
+function floats(c: StoryChapter) {
+  if (!c.float) return false
+  const [w, h] = dims[c.float.src] ?? [4, 3]
+  const chars = c.paras.join(' ').length
+  return h > w ? chars >= 600 : chars >= 280
+}
+
 function Chapter({ c }: { c: StoryChapter }) {
   const [first, ...rest] = c.paras
+  const beside = floats(c)
   return (
     <section id={c.id}>
       <h2>{c.title}</h2>
-      {c.float && <Fig p={c.float} className={c.floatSide === 'left' ? 'fl sm' : 'fr'} />}
+      {c.float && beside && <Fig p={c.float} className={c.floatSide === 'left' ? 'fl sm' : 'fr'} />}
       <p className={c.lead ? 'lead' : undefined}>{first}</p>
       {rest.map((t) => <p key={t}>{t}</p>)}
+      {c.float && !beside && <Fig p={c.float} className="inline" sizes="(min-width: 760px) 680px, 100vw" />}
       {c.quote && <blockquote>{c.quote}</blockquote>}
       {c.wide && <Fig p={c.wide} className="wide" sizes={wide} />}
       {c.grid && c.grid.length > 0 && (

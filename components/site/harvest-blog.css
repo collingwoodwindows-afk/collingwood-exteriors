@@ -59,10 +59,17 @@
 .hb .col { max-width: 680px; margin: 0 auto; }
 .hb section { padding-bottom: clamp(36px, 5vw, 60px); scroll-margin-top: 96px; }
 .hb section::after { content: ''; display: table; clear: both; }
+/* even spacing between sections: the section padding sets the gap, not whatever comes last */
+.hb article section > :last-child:not(.fr):not(.fl),
+.hb .keep > div > :last-child,
+.hb .wash .col > :last-child { margin-bottom: 0; }
+/* a photo set under a short chapter, at column width */
+.hb .inline { clear: both; margin: 24px 0 0; }
+.hb .inline img { aspect-ratio: 3 / 2; object-fit: cover; }
 .hb .lead::first-letter { font-family: var(--hb-head); font-weight: 650; float: left; font-size: 4.1em; line-height: 0.82; margin: 0.06em 0.1em 0 0; color: var(--hb-accent); }
 .hb .fr, .hb .fl { width: 46%; margin-bottom: 16px; }
-.hb .fr { float: right; margin-left: 28px; margin-right: -14%; }
-.hb .fl { float: left; margin-right: 28px; margin-left: -14%; }
+.hb .fr { float: right; margin-left: 28px; margin-right: -16%; }
+.hb .fl { float: left; margin-right: 28px; margin-left: -16%; }
 .hb .fl.sm, .hb .fr.sm { width: 38%; }
 .hb .wide { margin: 28px -16% 32px; clear: both; }
 .hb .grid { clear: both; display: grid; gap: 14px; margin: 28px -16% 32px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
