@@ -3,9 +3,16 @@ export type Photo = { src: string; alt: string }
 export type Phase = {
   name: string
   duration: string
-  body: string
+  /** One paragraph, or several for a longer journal chapter. */
+  body: string | string[]
   points: string[]
   photos: Photo[]
+  /** Optional heading shown above the points list. */
+  pointsTitle?: string
+  /** Optional pull quote shown after the chapter text. */
+  quote?: string
+  /** Optional portrait of the person credited in this chapter. */
+  portrait?: Photo & { name: string; role: string }
 }
 
 export type CaseStudy = {
@@ -23,6 +30,12 @@ export type CaseStudy = {
   phases: Phase[]
   outcome: string
   outcomePhoto: Photo
+  /** Optional author line shown under the summary. */
+  byline?: string
+  /** Optional extra photographs of the finished work. */
+  gallery?: Photo[]
+  /** Optional closing quote. */
+  closing?: { text: string; by: string }
 }
 
 const jpg = (n: string, alt: string): Photo => ({ src: `/work/${n}.jpg`, alt })
@@ -232,165 +245,295 @@ export const caseStudies: CaseStudy[] = [
       "Custom outdoor tables",
       "Furniture restoration"
     ],
-    "summary": "An outdoor farmhouse table saved from the firewood pile, with its original timber and hand-cut joinery still visible under the new whitewash.",
-    "brief": "The table was set aside during a granite walk and herringbone patio build. With the homeowner’s go-ahead, the crew brought it back to the shop to see what could be saved.",
-    "challenge": "It was headed back outside into full sun and rain. The team had to rebuild the structure and protect the timber while keeping the worn edges, nail holes and grey undertones that made it worth saving.",
+    "summary": "How we rebuilt an old fir farmhouse table to live in full sun and rain in the Blue Mountains, without sanding away a single year of its history.",
+    "byline": "By Mike Cullen · November 30, 2026",
+    "brief": "An old harvest table stood in the way of a granite walk and herringbone patio. Rather than cut it up for firewood, the homeowner trusted us to bring it back to life.",
+    "challenge": "It was going straight back onto a patio with full sun and no cover from the rain, so a museum-style restoration was never an option. The structure had to be rebuilt and the timber sealed, while keeping the worn edges, nail holes and grey undertones that made it worth saving.",
     "cover": {
       "src": "/work/harvest-journal-26.webp",
-      "alt": "Finished whitewashed harvest table with pale top and restored trestle base"
+      "alt": "The restored harvest table with its whitewashed top, in the workshop"
     },
     "specs": [
       {
-        "label": "Original construction",
-        "value": "Through mortise-and-tenon base with square-cut nails in the top"
+        "label": "Joinery",
+        "value": "Original hand-cut through mortise and tenon, reglued, wedged and reinforced with hidden GRK fasteners"
       },
       {
         "label": "Repairs",
-        "value": "Reinforced frame and marine epoxy fills"
+        "value": "WEST SYSTEM 105 epoxy, 405 Filleting Blend with iron oxide, clear epoxy in nail holes, Titebond III"
       },
       {
-        "label": "Finish",
-        "value": "Hand-worked whitewash with seven coats of satin marine clear coat"
+        "label": "Top",
+        "value": "Flattened by sanding only, 60 to 320 grit; no jointer or planer"
       },
       {
-        "label": "Exterior details",
-        "value": "Spaced top boards and recessed rubber feet"
+        "label": "Colour",
+        "value": "Tea for tannin, then iron acetate, under a custom whitewash blend with porch paint"
+      },
+      {
+        "label": "Topcoat",
+        "value": "Water-based marine clear, satin, 7 coats, wet-rubbed at 2000 grit"
+      },
+      {
+        "label": "Feet",
+        "value": "Inset corrugated rubber, epoxied and fixed with stainless steel screws"
       }
     ],
     "phases": [
       {
-        "name": "Rescue and assess",
-        "duration": "",
-        "body": "The table had been moved aside while the new patio went in. Pieces came loose every time it was moved, but once it was in the shop, the timber proved sound. The trouble was in its joints, weathered top and old coating.",
+        "name": "A table nobody planned to keep",
+        "duration": "The rescue",
+        "body": [
+          "This past summer I was hired for landscaping work near Collingwood, my favourite area to work in. It reminds me of the place I grew up: rivers, fishing, hiking trails, and Blue Mountain in the landscape around every turn. Some of my happiest moments of the season were the drives to and from that job.",
+          "The work was a front walkway in some of the finest granite flagstone I have ever laid, and a herringbone patio at the back of the house. Both demand exact layout and careful attention to detail.",
+          "An old harvest table stood in the way. Every time we moved it, another piece came off. Once the client decided it wouldn’t go back on the new patio, we parked it in the trees. I asked if she wanted it cut up for firewood, or if I could try bringing it back to life. We never discussed the process. She simply trusted me to do it right."
+        ],
         "points": [],
         "photos": [
           {
             "src": "/work/harvest-journal-1.webp",
-            "alt": "Original table set aside in the woods"
-          },
+            "alt": "Where it started: moved into the trees to make room for the new patio"
+          }
+        ]
+      },
+      {
+        "name": "Older, and better made, than it looked",
+        "duration": "The joinery",
+        "body": [
+          "Once the landscaping was finished I brought it home and took it apart to check for rot and weak joints. Structurally it needed a major repair, but there was no rot anywhere, and the character was incredible. The real enemies were surface growth and a coating someone had applied about ten years ago that was never meant for outdoors.",
+          "Up close, the table was much older than it first appeared. The top boards were joined with square-headed nails cut at both ends, used where we would use dowels or biscuits today. The legs looked like old 4x4 beams, nothing fancy and not even the same size. But someone had taken the time to hand-cut through mortise and tenon joints to tie them into the aprons. Weather had pulled them out of square, but otherwise they were perfect.",
+          "Given its age, I was betting the table had been assembled with hide glue, which softens with heat and lets a joint come apart without damage. It worked on three of the four legs. The fourth had been reglued at some point with modern yellow glue, so I sliced that joint apart with an oscillating saw and a very sharp, thin blade. Every joint was then cleaned, reglued, wedged, and clamped straight and square."
+        ],
+        "points": [],
+        "photos": [
           {
             "src": "/work/harvest-journal-2.webp",
-            "alt": "Weathered tabletop on supports during assessment"
-          }
-        ]
-      },
-      {
-        "name": "Take the base apart",
-        "duration": "",
-        "body": "Square-cut nails in the top and hand-cut through mortise-and-tenon joints in the base gave clues to the table’s age. Heat released the old glue in three legs. The fourth had been repaired with newer glue and needed a careful cut to free it.",
-        "points": [],
-        "photos": [
-          {
-            "src": "/work/harvest-journal-3.webp",
-            "alt": "Timber board and exposed fasteners during disassembly"
-          },
-          {
-            "src": "/work/harvest-journal-8.webp",
-            "alt": "Original mortise area exposed on a table leg"
-          },
-          {
-            "src": "/work/harvest-journal-9.webp",
-            "alt": "Framing square beside the original table joint"
-          }
-        ]
-      },
-      {
-        "name": "Square and reinforce the frame",
-        "duration": "",
-        "body": "The original joints were cleaned, glued and wedged square. Structural fasteners reinforce the frame from underneath so the joinery and old timber remain the details you see in use.",
-        "points": [],
-        "photos": [
-          {
-            "src": "/work/harvest-journal-5.webp",
-            "alt": "Clamped table frame during reassembly"
-          },
-          {
-            "src": "/work/harvest-journal-10.webp",
-            "alt": "Close view of a frame joint during repair"
+            "alt": "Back home, with the top boards already separating from the frame"
           },
           {
             "src": "/work/harvest-journal-13.webp",
-            "alt": "Reassembled corner of the table frame"
+            "alt": "A hand-cut through mortise and tenon, still tight after all these years"
+          },
+          {
+            "src": "/work/harvest-journal-glue-up.webp",
+            "alt": "Regluing the leg joints"
+          },
+          {
+            "src": "/work/harvest-journal-clamps.webp",
+            "alt": "Wedged and clamped while the glue sets"
+          },
+          {
+            "src": "/work/harvest-journal-9.webp",
+            "alt": "Checked for square before moving on"
           }
         ]
       },
       {
-        "name": "Repair cracks and nail holes",
-        "duration": "",
-        "body": "The crew glued sound splits and used marine epoxy for the remaining voids. Dark pigment blended the larger repairs into the weathered boards. Clear epoxy kept old nail holes visible while sealing them.",
+        "name": "Restoring for the weather, not the calendar",
+        "duration": "Structure",
+        "body": [
+          "This table was going straight back onto a patio with full sun and no cover from the rain, so a museum-style restoration was never an option. I approached it the way I would a wooden boat: function first, while keeping the look true to its age.",
+          "Glue alone would not hold those mortise and tenons through years of Ontario weather, so every joint was reinforced with GRK structural fasteners. People had already driven screws and nails into these legs over the years; this was simply a better, hidden version of the same idea.",
+          "That meant going over every board on its own, closing cracks and sealing holes without taking away from its age. To do that, we turned to proven modern materials."
+        ],
+        "quote": "The rule was simple: anything you can see with the table standing on its legs stays as authentic as possible.",
         "points": [],
         "photos": [
           {
+            "src": "/work/harvest-journal-10.webp",
+            "alt": "GRK structural screws, driven where you only see them with the table upside down"
+          },
+          {
+            "src": "/work/harvest-journal-fasten.webp",
+            "alt": "Fastening from the hidden side"
+          },
+          {
+            "src": "/work/harvest-journal-8.webp",
+            "alt": "Old holes from past repairs, waiting to be sealed"
+          },
+          {
+            "src": "/work/harvest-journal-frame.webp",
+            "alt": "The frame back together, solid and square"
+          }
+        ]
+      },
+      {
+        "name": "What makes a true farmhouse table",
+        "duration": "Authenticity",
+        "body": [
+          "To me, a farmhouse table was a working table on a working farm. Maybe it held produce for sale in the fall, or sat the whole family around an outdoor feast. It was probably built from spare barn boards and looked after by the farmer for a lifetime: a quick sand and a fresh coat of paint every few years, whenever there was paint to spare, and nothing more.",
+          "Those years leave grey undertones in the wood as the weather draws out the tannins. A run through the planer would have been easy, and it would have erased all of it. So we kept the marks on purpose."
+        ],
+        "pointsTitle": "What we kept on purpose",
+        "points": [
+          "Warped boards and weather checks, flattened by hand only where water would sit",
+          "The original square nails, sealed with clear epoxy and left on show",
+          "Mismatched, hand-joined legs: old beams that were never the same size",
+          "Dents, scrapes and worn paint: a chip from moving it into the barn, a scrape from fixing the old lawnmower"
+        ],
+        "photos": [
+          {
+            "src": "/work/harvest-journal-old-finish.webp",
+            "alt": "Before the finish: back together and still wearing its old dark coating"
+          }
+        ]
+      },
+      {
+        "name": "Sealing every crack without hiding it",
+        "duration": "Marine repairs",
+        "body": [
+          "For repairs we used WEST SYSTEM marine epoxy, which I know well from boat work. It is structural, it works as a filler, and it can be tinted. Cracks that could be pulled closed were reglued with Titebond III for water resistance. Everything else was filled with epoxy.",
+          "For the larger gaps and checks I mixed 405 Filleting Blend with iron oxide pigment, so the fill reads as old, dark wood. The nail holes were different: I wanted them to stay visible, so they were filled with clear epoxy. The first few coats soak into the end grain, so it took several applications, but in the end we didn’t lose a single hole and every one is waterproof."
+        ],
+        "points": [],
+        "photos": [
+          {
+            "src": "/work/harvest-journal-19.webp",
+            "alt": "WEST SYSTEM 105, the same epoxy I trust on boats"
+          },
+          {
             "src": "/work/harvest-journal-17.webp",
-            "alt": "Weathered boards with filled splits along the surface"
+            "alt": "Tinted filler going into the larger cracks"
           },
           {
             "src": "/work/harvest-journal-18.webp",
-            "alt": "Close view of dark repair areas on the old boards"
-          },
-          {
-            "src": "/work/harvest-journal-19.webp",
-            "alt": "Epoxy materials laid out in the workshop"
+            "alt": "Once sanded back, the fill reads as aged wood"
           }
         ]
       },
       {
-        "name": "Flatten the top by hand",
-        "duration": "",
-        "body": "The boards had cupped in the sun. A planer would have erased too much character, so the crew used belt and finish sanders, working from 60 to 320 grit. The two boards with the original square pins were moved to the outside edges where they would be visible.",
+        "name": "Flattening the top by hand",
+        "duration": "The top",
+        "body": [
+          "The top was a different challenge. Years of sun had cupped the boards, so water pooled in their centres. To keep them authentic, nothing went near a jointer or planer. A belt sander took down most of the cup, then the Festool worked each board from 60 up to 320 grit. We went through boxes of discs. Then came the same routine with the epoxy: bond and fill, sand, fill, sand, fill, adding pigment and shading as needed, and preserving every natural defect.",
+          "The two best boards were the middle pair with the square nails. We moved them to the outside edges, where their character can be seen."
+        ],
         "points": [],
         "photos": [
           {
-            "src": "/work/harvest-journal-15.webp",
-            "alt": "Long board laid out for sanding"
+            "src": "/work/harvest-journal-16.webp",
+            "alt": "No jointer, no planer: the cupping came out with sanders"
           },
           {
-            "src": "/work/harvest-journal-16.webp",
-            "alt": "Sander beside a board being flattened"
+            "src": "/work/harvest-journal-top-filling.webp",
+            "alt": "Gluing and filling the checks"
+          },
+          {
+            "src": "/work/harvest-journal-top-sanded.webp",
+            "alt": "Sanded: the repairs blend into the fir"
+          },
+          {
+            "src": "/work/harvest-journal-27.webp",
+            "alt": "An original square nail, sealed and kept"
+          }
+        ]
+      },
+      {
+        "name": "Perfecting the whitewash",
+        "duration": "Grey, then white",
+        "body": [
+          "The client wanted a whitewash. There is a lot more to a good one than most people realize, and when it is done right you can see the difference. The base, made of old beams that had already seen plenty of weather, needed little more than a light sanding to bring out the dark lines in the stressed areas. The real work was building the colour underneath."
+        ],
+        "pointsTitle": "The method, step by step",
+        "points": [
+          "1. Brew the iron acetate: steel wool soaked in vinegar for a set time. Brew it too long or apply too much and the wood turns dark brown, so testing is critical.",
+          "2. Add tannin with tea: oak is rich in tannins, but Douglas fir has very little. A strong brew of tea goes on first to give the stain something to react with.",
+          "3. Let the grey come up: applied in the right order, the acetate reacts with the tannin and turns the wood a weathered grey. It is magical to watch.",
+          "4. Mix the right white: store-bought whitewash was “the wrong colour of white.” A custom blend, with porch paint for adhesion and UV protection, matched the grey.",
+          "5. Rub in, board by board, heavier in some areas and lighter in others, until it looked like a solid coat.",
+          "6. Sand back and repeat: the Festool slowed to speed 3 to carve out the grain, then a whiter coat and more sanding, until it looked just right."
+        ],
+        "photos": [
+          {
+            "src": "/work/harvest-journal-brew.webp",
+            "alt": "The brew, ready to test on the frame"
+          },
+          {
+            "src": "/work/harvest-journal-grey-leg.webp",
+            "alt": "The grey coming up through the grain on a leg"
+          }
+        ]
+      },
+      {
+        "name": "An artist’s eye for white",
+        "duration": "Dylan Cullen",
+        "portrait": {
+          "src": "/work/harvest-journal-dylan.webp",
+          "alt": "Portrait of Dylan Cullen",
+          "name": "Dylan Cullen",
+          "role": "Fine arts graduate, University of Guelph"
+        },
+        "body": [
+          "The whitewash belongs to my daughter, Dylan Cullen, a fine arts graduate of the University of Guelph. She brought a real understanding of colour palettes, tones and accents. Once she knew the scope, she researched the history and techniques of whitewash and quickly had a clear picture of how the finished table should look.",
+          "We gave her complete trust, and she is a true pro. She is fascinating to watch, and the result is stunning. This was easily one of the most satisfying projects I have done with her."
+        ],
+        "points": [],
+        "photos": [
+          {
+            "src": "/work/harvest-journal-dylan-sanding.webp",
+            "alt": "Dylan carving the grain back out of the white with the Festool"
+          },
+          {
+            "src": "/work/harvest-journal-dylan-leg.webp",
+            "alt": "Every leg gets its own attention"
           },
           {
             "src": "/work/harvest-journal-22.webp",
-            "alt": "Prepared tabletop boards laid out together"
-          }
-        ]
-      },
-      {
-        "name": "Build the whitewash in layers",
-        "duration": "",
-        "body": "Grey undertones were set first. Dylan then tested whites and rubbed the chosen blend into each board. She sanded back selected areas and repeated the process so the finish kept its depth and the old wood showed through.",
-        "points": [],
-        "photos": [
-          {
-            "src": "/work/harvest-journal-27.webp",
-            "alt": "Whitewashed surface showing the grain and old timber marks"
+            "alt": "The top looks solid white before sanding brings the grain back"
           },
           {
-            "src": "/work/harvest-journal-28.webp",
-            "alt": "Pale finish across multiple tabletop boards"
+            "src": "/work/harvest-journal-base-finished.webp",
+            "alt": "The finished base, with grain and grey undertones under the white"
           }
         ]
       },
       {
-        "name": "Seal, refit and protect the feet",
-        "duration": "",
-        "body": "Seven coats of satin marine clear coat went on before final fitting. The top went back together with small spaces between the boards so rain can pass through. Recessed rubber feet lift the ends of the legs clear of standing water.",
+        "name": "Built to live outdoors",
+        "duration": "The details",
+        "body": [
+          "The topcoat had to be waterproof, not merely water-resistant, and it had to get along with the stain and paint beneath it. Robinsons Hardware’s marine department set us up with a water-based clear coat with high UV protection, the same kind used on wooden boats. Flat isn’t made, so we special-ordered satin. Seven coats went on, followed by a wet rub with 2000-grit paper to knock down the shine.",
+          "Fitting the top took some patience. The boards were quite warped, so I hand-planed the high spots to bring the top reasonably flat. Each board sits with a small gap to let rain drain through, and is fastened with pocket holes and GRK screws. A few new structural pieces went underneath, but every board can still move on its own with the seasons without cracking.",
+          "One last touch. Outdoors, the bottoms of the legs would sit wet after every rain. I chiselled out each leg tip and inset a custom foot cut from a corrugated rubber mat, epoxied in to seal the end grain and reinforced with stainless steel screws. Because the feet are inset, they won’t break off when the table is moved. Water now runs freely underneath, and the profile is low enough that you hardly notice them."
+        ],
         "points": [],
         "photos": [
           {
-            "src": "/work/harvest-journal-25.webp",
-            "alt": "Restored table corner with whitewashed top and leg"
+            "src": "/work/harvest-journal-topcoat.webp",
+            "alt": "Seven coats of marine clear coat, rubbed down to satin"
           },
           {
             "src": "/work/harvest-journal-30.webp",
-            "alt": "Underside of the table showing the fitted supports"
+            "alt": "Underneath: new cleats, pocket holes and GRK screws"
+          },
+          {
+            "src": "/work/harvest-journal-foot.webp",
+            "alt": "A leg tip chiselled out for its rubber foot"
           }
         ]
       }
     ],
-    "outcome": "The finished table retains the old timber’s colour and wear. The whitewash follows the grain, and the rebuilt base is ready for its place on the patio again.",
+    "outcome": "Ready to go home to the Blue Mountains: whitewash over old Douglas fir, with every square nail, check and scrape still there to see.",
     "outcomePhoto": {
       "src": "/work/harvest-journal-26.webp",
-      "alt": "Finished whitewashed harvest table with pale top and restored trestle base"
+      "alt": "Full view of the restored whitewashed harvest table"
+    },
+    "gallery": [
+      {
+        "src": "/work/harvest-journal-end-view.webp",
+        "alt": "Whitewash over old Douglas fir"
+      },
+      {
+        "src": "/work/harvest-journal-25.webp",
+        "alt": "Hand-worked edges and a weathered leg"
+      },
+      {
+        "src": "/work/harvest-journal-28.webp",
+        "alt": "Drainage gaps between the boards"
+      }
+    ],
+    "closing": {
+      "text": "Pleasure in the job puts perfection in the work.",
+      "by": "Aristotle"
     }
   },
   {

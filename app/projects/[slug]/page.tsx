@@ -49,6 +49,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               {c.title}
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">{c.summary}</p>
+            {c.byline && <p className="mt-6 text-sm text-primary-foreground/70">{c.byline}</p>}
           </div>
           {archiveCover && (
             <figure className="archive-project-photo">
@@ -131,15 +132,38 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                       </figure>
                     ))}
                   </div>
+                  {ph.portrait && (
+                    <div className="flex items-center gap-5">
+                      <div className="relative size-20 shrink-0 overflow-hidden rounded-full bg-background md:size-24">
+                        <Image src={ph.portrait.src} alt={ph.portrait.alt} fill sizes="96px" className="object-cover object-[50%_30%]" />
+                      </div>
+                      <div className="flex flex-col gap-1">
+                        <span className="font-display text-xl tracking-tight">{ph.portrait.name}</span>
+                        <span className="text-sm text-muted-foreground">{ph.portrait.role}</span>
+                      </div>
+                    </div>
+                  )}
                   <div className={ph.points.length ? "grid gap-6 md:grid-cols-5" : ""}>
-                    <p className="max-w-prose leading-relaxed text-pretty md:col-span-3">{ph.body}</p>
-                    {ph.points.length > 0 && <ul className="flex flex-col gap-2 text-sm text-muted-foreground md:col-span-2">
-                      {ph.points.map((pt) => (
-                        <li key={pt} className="border-b pb-2">
-                          {pt}
-                        </li>
+                    <div className="flex max-w-prose flex-col gap-4 md:col-span-3">
+                      {(Array.isArray(ph.body) ? ph.body : [ph.body]).map((para) => (
+                        <p key={para} className="leading-relaxed text-pretty">{para}</p>
                       ))}
-                    </ul>}
+                      {ph.quote && (
+                        <blockquote className="my-2 border-l-2 border-accent pl-5 font-display text-xl leading-snug tracking-[-0.015em] text-pretty md:text-2xl">
+                          {ph.quote}
+                        </blockquote>
+                      )}
+                    </div>
+                    {ph.points.length > 0 && <div className="flex flex-col gap-3 md:col-span-2">
+                      {ph.pointsTitle && <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">{ph.pointsTitle}</p>}
+                      <ul className="flex flex-col gap-2 text-sm text-muted-foreground">
+                        {ph.points.map((pt) => (
+                          <li key={pt} className="border-b pb-2">
+                            {pt}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>}
                   </div>
                 </li>
               ))}
@@ -180,6 +204,29 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             </div>
           </div>
         </section>
+
+        {(c.gallery?.length || c.closing) && (
+          <section className="mx-auto flex max-w-7xl flex-col gap-16 px-5 py-24 md:px-10 md:py-32">
+            {c.gallery && c.gallery.length > 0 && (
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {c.gallery.map((photo) => (
+                  <figure key={photo.src}>
+                    <a href={photo.src} className="relative block aspect-[4/3] overflow-hidden bg-card" aria-label={'View full image: ' + photo.alt}>
+                      <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+                    </a>
+                    <figcaption className="mt-2 text-sm text-muted-foreground">{photo.alt}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            )}
+            {c.closing && (
+              <blockquote className="mx-auto flex max-w-3xl flex-col items-center gap-4 text-center">
+                <p className="font-display text-3xl leading-snug tracking-[-0.02em] text-balance md:text-4xl">&ldquo;{c.closing.text}&rdquo;</p>
+                <footer className="text-xs uppercase tracking-[0.22em] text-muted-foreground">{c.closing.by}</footer>
+              </blockquote>
+            )}
+          </section>
+        )}
 
         <Link href={`/projects/${next.slug}`} className="group block border-t">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-16 md:px-10">
