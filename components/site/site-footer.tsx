@@ -9,13 +9,16 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="wrap">
         <div className="footer-callout">
-          <h2>Good work starts with a walk around the property.</h2>
+          <div>
+            <p className="field-label"><span aria-hidden="true" /> Start here</p>
+            <h2>Good work starts <em>with a walk.</em></h2>
+          </div>
           <Link href="/#consult" className="scene-button">Arrange a site visit <ArrowRight aria-hidden="true" /></Link>
         </div>
         <div className="footer-main">
           <div className="footer-brand">
             <Wordmark />
-            <p>Stone, water, light and timber for properties across southern Georgian Bay.</p>
+            <p>Stonework, timber and outdoor living for properties across southern Georgian Bay.</p>
             <div className="footer-contact">
               <a href={`tel:${site.tel}`}>{site.phone}</a>
               <a href={`mailto:${site.email}`}>{site.email}</a>

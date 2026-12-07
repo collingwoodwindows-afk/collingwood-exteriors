@@ -31,16 +31,22 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   return (
     <main id="main-content" tabIndex={-1}>
       <section className="project-hero" aria-labelledby="project-title">
-        <figure className="project-hero-image">
-          <ProjectPhoto src={project.cover.src} alt={project.cover.alt} fill priority sizes="(min-width: 700px) 60vw, 100vw" className="object-cover" />
-          <figcaption>Completed project · {project.place}</figcaption>
-        </figure>
-        <div className="project-hero-copy">
+        <div className="wrap project-hero-copy">
           <Link href="/projects/" className="project-back"><ArrowLeft aria-hidden="true" /> Project journal</Link>
-          <p className="project-kicker">{project.trades.join(' · ')}</p>
-          <h1 id="project-title">{project.title}</h1>
-          <p className="project-summary">{project.summary}</p>
+          <div className="project-hero-title">
+            <div>
+              <p className="project-kicker">{project.trades.join(' · ')}</p>
+              <h1 id="project-title">{project.title}</h1>
+            </div>
+            <p className="project-summary">{project.summary}</p>
+          </div>
         </div>
+        <figure className={`wrap project-cover-plate project-cover-plate--${project.slug}`}>
+          <div className="project-hero-image">
+            <ProjectPhoto src={project.cover.src} alt={project.cover.alt} fill priority sizes="(min-width: 1440px) 1330px, 100vw" className="object-cover" />
+          </div>
+          <figcaption><span>Completed project</span><span>{project.place}{project.year ? ` · ${project.year}` : ''}</span></figcaption>
+        </figure>
       </section>
 
       <section className="wrap" aria-label="Project details">

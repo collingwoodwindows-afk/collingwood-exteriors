@@ -52,9 +52,7 @@ export function CarePlan() {
           <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
             Ask us about the upkeep for the materials you are considering.
           </p>
-          <a href="#consult" className="inline-flex items-center rounded-sm border border-foreground px-5 py-3 text-sm font-medium transition-colors hover:bg-foreground hover:text-primary-foreground">
-            Discuss your project
-          </a>
+          <a href="#consult" className="plain-link">Discuss your project <ArrowUpRight size={17} aria-hidden="true" /></a>
         </div>
         </div>
       </div>

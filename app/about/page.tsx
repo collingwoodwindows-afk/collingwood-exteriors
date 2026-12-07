@@ -18,8 +18,8 @@ export default function AboutPage() {
     <main id="main-content" tabIndex={-1}>
       <section className="cover detail" aria-labelledby="about-title">
         <div className="cover-copy">
-          <p className="byline">About the crew · Southern Georgian Bay</p>
-          <h1 id="about-title">Behind<br />the work.</h1>
+          <p className="field-label"><span aria-hidden="true" /> About the crew</p>
+          <h1 id="about-title">Behind <em>the work.</em></h1>
           <p className="cover-intro">We build and restore the parts of a property people use every day: the front walk, the deck steps and the table outside.</p>
           <Link href="/#consult" className="solid-link">Arrange a site walk <ArrowUpRight aria-hidden="true" /></Link>
         </div>

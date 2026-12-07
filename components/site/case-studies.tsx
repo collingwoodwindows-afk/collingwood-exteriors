@@ -4,30 +4,34 @@ import { ArrowUpRight } from 'lucide-react'
 import { caseStudies } from '@/lib/projects'
 
 export function CaseStudies() {
-  const lead = caseStudies.find(({ slug }) => slug === 'oak-trestle-table')!
+  const lead = caseStudies.find(({ slug }) => slug === 'lakeside-deck')!
   const more = caseStudies.filter(({ slug }) => slug !== lead.slug)
-  const phase = lead.phases[1]
+  const phaseIndex = 1
+  const phase = lead.phases[phaseIndex]
+  const leadHref = `/projects/${lead.slug}/`
 
   return (
     <section id="work" aria-labelledby="journal-title" className="portfolio-room">
       <div className="wrap folio">
         <div className="room-head">
-          <div><p className="field-label"><span aria-hidden="true" /> The project journal</p><h2 id="journal-title">Inside the work.</h2></div>
-          <p>Field notes from the workshop and the site, from the first cut to the finished piece.</p>
+          <div><p className="field-label"><span aria-hidden="true" /> The project journal</p><h2 id="journal-title" className="font-sans">Selected work.</h2></div>
+          <Link href="/projects/" className="journal-read">View all projects <ArrowUpRight size={18} aria-hidden="true" /></Link>
         </div>
         <article className="journal-lead">
-          <Link href={`/projects/${lead.slug}/`} className="journal-photo" aria-label={`View the completed ${lead.title} project`}>
-            <Image src={lead.cover.src} alt={lead.cover.alt} fill sizes="(min-width: 900px) 58vw, 100vw" className="object-cover" />
-            <span className="photo-index">Completed work · {lead.place}</span>
-          </Link>
+          <figure className="journal-plate">
+            <Link href={leadHref} className="journal-photo" aria-label={`View the ${lead.title} project`}>
+              <Image {...lead.cover} fill sizes="(min-width: 1712px) 1040px, (min-width: 801px) 64vw, 100vw" className="object-cover" />
+            </Link>
+            <figcaption><span>Completed work</span><span>{lead.place}</span></figcaption>
+          </figure>
           <div className="journal-copy">
-            <p className="byline">{[lead.place, lead.year].filter(Boolean).join(' · ')}</p>
+            <p className="field-label"><span aria-hidden="true" /> Featured build</p>
             <h3>{lead.title}</h3>
             <p>{lead.summary}</p>
-            <Link className="journal-read" href={`/projects/${lead.slug}/`}>Read the build story <ArrowUpRight size={18} aria-hidden="true" /></Link>
-            <Link className="journal-note" href={`/projects/${lead.slug}/#phase-2`}>
-              <Image src={phase.photos[0].src} alt="" width={72} height={56} sizes="72px" />
-              <span><small>{['Inside the build', phase.duration].filter(Boolean).join(' · ')}</small><strong>{phase.name}</strong></span>
+            <Link className="journal-read" href={leadHref}>Read the build story <ArrowUpRight size={18} aria-hidden="true" /></Link>
+            <Link className="journal-note" href={`${leadHref}#phase-${phaseIndex + 1}`}>
+              <Image src={phase.photos[0].src} alt="" width={96} height={72} sizes="96px" />
+              <span><small>Inside the build</small><strong>{phase.name}</strong></span>
               <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
           </div>

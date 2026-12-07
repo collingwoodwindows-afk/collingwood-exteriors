@@ -10,48 +10,45 @@ const materials = [
 ]
 
 export function Hero() {
-  const project = caseStudies.find(({ slug }) => slug === 'granite-entry-court')!
+  const project = caseStudies.find(({ slug }) => slug === 'patio-restoration')!
+  const projectHref = `/projects/${project.slug}/`
+
   return (
     <section className="cinema" aria-labelledby="bay-title">
-      <div className="cinema-frame" aria-hidden="true">
-        <ProjectPhoto src="/work/entry-cover.webp" alt="" fill priority sizes="100vw" className="object-cover" />
-      </div>
-      <div className="cinema-grade" aria-hidden="true" />
-
-      <div className="cinema-stage">
-        <div className="cinema-slate">
-          <p className="cinema-reveal" style={{ '--d': '0ms' } as React.CSSProperties}>Southern Georgian Bay, Ontario</p>
-          <p className="cinema-reveal cinema-coords" style={{ '--d': '80ms' } as React.CSSProperties} aria-hidden="true">44.50° N / 80.22° W</p>
-        </div>
-
-        <div className="cinema-title-block">
-          <h1 id="bay-title" className="cinema-title">
-            <span className="cinema-line"><span style={{ '--d': '120ms' } as React.CSSProperties}>Hand-cut stone.</span></span>
-            <span className="cinema-line"><em style={{ '--d': '260ms' } as React.CSSProperties}>Custom timber.</em></span>
+      <div className="cinema-spread">
+        <div className="cinema-stage">
+          <p className="field-label"><span aria-hidden="true" /> Southern Georgian Bay, Ontario</p>
+          <h1 id="bay-title" className="cinema-title font-sans">
+            <span>Hand-cut stone.</span>{' '}<span>Custom timber.</span>
           </h1>
-
-          <div className="cinema-foot cinema-reveal" style={{ '--d': '520ms' } as React.CSSProperties}>
-            <p>Stone entries, timber decks and outdoor rooms, built for life on Georgian Bay.</p>
-            <div className="cinema-actions">
-              <a href="#work" className="cinema-primary">Explore the work <ArrowDown size={16} aria-hidden="true" /></a>
-              <a href="#consult" className="cinema-secondary">Discuss a project <ArrowUpRight size={16} aria-hidden="true" /></a>
-            </div>
+          <p className="cinema-deck">Stone entries, timber decks and outdoor rooms in Collingwood and The Blue Mountains.</p>
+          <div className="cinema-actions">
+            <a href="#work" className="cinema-primary">Explore the work <ArrowDown size={18} aria-hidden="true" /></a>
+            <a href="#consult" className="cinema-secondary">Discuss a project <ArrowUpRight size={16} aria-hidden="true" /></a>
           </div>
         </div>
+
+        <figure className="cinema-frame">
+          <div className="cinema-image">
+            <ProjectPhoto {...project.outcomePhoto} fill priority sizes="(min-width: 1850px) 980px, (min-width: 901px) 54vw, 100vw" className="object-cover" />
+          </div>
+          <figcaption>
+            <span>{project.place} <span aria-hidden="true">/</span> Completed work</span>
+            <Link href={projectHref} className="cinema-feature">
+              {project.title} <ArrowUpRight size={18} aria-hidden="true" />
+            </Link>
+          </figcaption>
+        </figure>
       </div>
 
-      <div className="cinema-rail cinema-reveal" style={{ '--d': '700ms' } as React.CSSProperties}>
-        <Link href={`/projects/${project.slug}/`} className="cinema-feature">
-          <span>On the cover</span>
-          <strong>{project.title}</strong>
-          <ArrowUpRight size={18} aria-hidden="true" />
-        </Link>
-        <nav aria-label="Explore by material" className="cinema-materials">
+      <nav aria-label="Explore exterior services" className="cinema-rail">
+        <div className="cinema-rail-inner">
+          <a className="cinema-rail-label" href="#services">Exterior services <ArrowDown size={16} aria-hidden="true" /></a>
           {materials.map((item) => (
             <Link key={item.href} href={item.href}>{item.label} <ArrowUpRight size={16} aria-hidden="true" /></Link>
           ))}
-        </nav>
-      </div>
+        </div>
+      </nav>
     </section>
   )
 }

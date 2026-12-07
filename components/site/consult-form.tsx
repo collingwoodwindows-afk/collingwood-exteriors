@@ -81,14 +81,12 @@ export function ConsultForm() {
   }
 
   return (
-    <section id="consult" className="border-t bg-primary text-primary-foreground">
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:grid-cols-12 md:px-10 md:py-28">
-        <div className="flex flex-col gap-10 md:col-span-5">
+    <section id="consult" aria-labelledby="consult-title">
+      <div className="wrap folio consult-spread">
+        <div className="flex flex-col gap-10">
           <div className="flex flex-col gap-4">
-            <p className="text-sm uppercase tracking-[0.2em] text-accent">Consultation</p>
-            <h2 className="font-display text-4xl font-medium tracking-[-0.03em] text-balance md:text-6xl">
-              Walk the property with us.
-            </h2>
+            <p className="field-label"><span aria-hidden="true" /> Consultation</p>
+            <h2 id="consult-title" className="consult-title font-display">Walk the property <em>with us.</em></h2>
             <p className="max-w-sm leading-relaxed text-primary-foreground/80">
               Three short steps. Send us your brief to start the conversation.
             </p>
@@ -124,7 +122,8 @@ export function ConsultForm() {
           </div>
         </div>
 
-        <div className="rounded-md bg-card p-5 text-foreground md:col-span-7 md:self-start md:p-8">
+        <div className="consult-sheet">
+          <p className="consult-sheet-label"><span>Project brief</span><span>Site visit inquiry</span></p>
           {ready ? (
             <div className="flex flex-col items-start gap-4 py-6" role="status">
               <span className="flex size-11 items-center justify-center rounded-full bg-primary text-primary-foreground">

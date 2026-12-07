@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Plus } from 'lucide-react'
 import { ProjectPhoto } from '@/components/site/project-photo'
 import { caseStudies, getCaseStudy } from '@/lib/projects'
 import { getService, services } from '@/lib/services'
@@ -69,22 +69,26 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <main id="main-content" tabIndex={-1}>
-      <section className={`service-hero service-hero--${service.slug}`} aria-labelledby="service-title">
-        <div className="service-copy">
-          <Link href="/#services" className="service-back">← All disciplines</Link>
-          <p className="byline">Collingwood · Southern Georgian Bay</p>
-          <h1 id="service-title">{service.name}</h1>
-          <p className="service-statement">{service.statement}</p>
-          <p className="service-intro">{service.intro}</p>
-          <ul className="service-points" aria-label="Service details">
-            {service.points.map((point) => <li key={point}>{point}</li>)}
-          </ul>
-          <Link href="/#consult" className="solid-link">Discuss your property <ArrowUpRight aria-hidden="true" /></Link>
+      <section className={`service-hero service-hero--${service.slug} ${note.concept ? 'service-hero--concept' : 'service-hero--built'}`} aria-labelledby="service-title">
+        <div className="wrap service-spread">
+          <div className="service-copy">
+            <Link href="/#services" className="service-back"><ArrowLeft aria-hidden="true" /> All services</Link>
+            <p className="field-label"><span aria-hidden="true" /> Southern Georgian Bay</p>
+            <h1 id="service-title">{service.name}</h1>
+            <p className="service-statement">{service.statement}</p>
+            <p className="service-intro">{service.intro}</p>
+            <Link href="/#consult" className="solid-link">Discuss your property <ArrowUpRight aria-hidden="true" /></Link>
+          </div>
+          <figure className="service-plate">
+            <div className="service-image">
+              <ProjectPhoto src={service.img.src} alt={service.img.alt} fill priority sizes="(min-width: 900px) 55vw, 100vw" className="object-cover" />
+            </div>
+            <figcaption className="plate-caption"><span>{note.concept ? 'Illustrative concept · not a completed project' : 'Completed project photography'}</span></figcaption>
+          </figure>
         </div>
-        <figure className="service-image">
-          <ProjectPhoto src={service.img.src} alt={service.img.alt} fill priority sizes="(min-width: 900px) 55vw, 100vw" className="object-cover" />
-          <figcaption>{note.concept ? 'Illustrative concept · not a completed project' : 'Completed project photography'}</figcaption>
-        </figure>
+        <ul className="wrap service-points" aria-label="Service details">
+          {service.points.map((point) => <li key={point}>{point}</li>)}
+        </ul>
       </section>
 
       <section className="wrap folio" aria-labelledby="service-overview-title">
@@ -125,18 +129,18 @@ export default async function ServicePage({ params }: Props) {
             <li key={step.title}><span>Step {index + 1}</span><h3>{step.title}</h3><p>{step.body}</p></li>
           ))}
         </ol>
-        <div className="service-specs" aria-label={`${service.name} material details`}>
+        <dl className="service-specs" aria-label={`${service.name} material details`}>
           {service.specs.map((spec) => (
             <div key={spec.label}><dt>{spec.label}</dt><dd>{spec.value}</dd></div>
           ))}
-        </div>
+        </dl>
       </section>
 
       <section className="wrap folio service-faq" aria-labelledby="service-faq-title">
         <div><p className="byline">Good questions</p><h2 id="service-faq-title">A few things worth knowing.</h2></div>
         <div className="service-faq-list">
           {service.faq.map((item) => (
-            <details key={item.q}><summary>{item.q}</summary><p>{item.a}</p></details>
+            <details key={item.q}><summary>{item.q}<Plus size={18} aria-hidden="true" /></summary><p>{item.a}</p></details>
           ))}
         </div>
       </section>
