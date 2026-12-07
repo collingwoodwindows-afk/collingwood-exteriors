@@ -11,7 +11,7 @@ import './harvest-blog.css'
  * call to action. Uses the blog's stylesheet (harvest-blog.css).
  */
 
-const dims = sizes as Record<string, [number, number]>
+const dims = sizes as unknown as Record<string, [number, number]>
 
 function Img({ p, sizes = '(min-width: 1100px) 400px, 100vw', priority }: { p: StoryPhoto; sizes?: string; priority?: boolean }) {
   const [w, h] = dims[p.src] ?? [1600, 1200]
