@@ -18,11 +18,11 @@ export function BeforeAfter() {
   return (
     <section
       id="before-after"
-      className="mx-auto grid max-w-7xl gap-10 px-5 py-20 md:grid-cols-12 md:px-10 md:py-28"
+      className="wrap grid gap-10 section-y md:grid-cols-12"
     >
       <div className="flex flex-col gap-5 md:col-span-4 md:justify-center">
         <p className="text-xs uppercase tracking-[0.2em] text-primary">Before &amp; after</p>
-        <h2 className="font-display text-4xl font-medium tracking-[-0.03em] text-balance md:text-5xl">
+        <h2 className="display display-sm">
           A tired patio, brought back.
         </h2>
         <p className="leading-relaxed text-muted-foreground">

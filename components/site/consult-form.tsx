@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
 import { site } from '@/lib/site'
 import { cn } from '@/lib/utils'
@@ -10,7 +10,6 @@ const scopes = [
   'Stone steps or porch',
   'Railings',
   'Landscape lighting',
-  'Timber structure',
   'Fire feature',
   'Custom deck or terrace',
   'Custom outdoor table',
@@ -40,6 +39,18 @@ export function ConsultForm() {
   const [ready, setReady] = useState(false)
   const [error, setError] = useState('')
   const [copyStatus, setCopyStatus] = useState('')
+  const card = useRef<HTMLDivElement>(null)
+  const stepBody = useRef<HTMLDivElement>(null)
+  const moved = useRef(false)
+
+  // After Continue / Back, bring the card into view and move focus to the new step,
+  // so keyboard and screen reader users land on the question they now need to answer.
+  useEffect(() => {
+    if (!moved.current) return
+    const top = card.current?.getBoundingClientRect().top ?? 0
+    if (top < 80) card.current?.scrollIntoView({ block: 'start' })
+    stepBody.current?.focus({ preventScroll: true })
+  }, [step, ready])
   const brief = [
     'Name: ' + data.name.trim(),
     'Email: ' + data.email.trim(),
@@ -69,6 +80,7 @@ export function ConsultForm() {
     if (step === 0 && !data.scope.length) return setError('Pick at least one type of work.')
     if (step === 1 && (!data.size || !data.timeline)) return setError('Choose a rough size and a timeline.')
     setError('')
+    moved.current = true
     setStep((s) => s + 1)
   }
 
@@ -77,16 +89,17 @@ export function ConsultForm() {
     if (step < 2) return next()
     if (!data.name.trim() || !/^\S+@\S+\.\S+$/.test(data.email) || !data.location.trim())
       return setError('Add your name, a valid email and the project town or area.')
+    moved.current = true
     setReady(true)
   }
 
   return (
     <section id="consult" className="border-t bg-primary text-primary-foreground">
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:grid-cols-12 md:px-10 md:py-28">
+      <div className="wrap grid gap-12 section-y md:grid-cols-12">
         <div className="flex flex-col gap-10 md:col-span-5">
           <div className="flex flex-col gap-4">
-            <p className="text-xs uppercase tracking-[0.2em] text-accent">Consultation</p>
-            <h2 className="font-display text-4xl font-medium tracking-[-0.03em] text-balance md:text-6xl">
+            <p className="eyebrow eyebrow-dark">Consultation</p>
+            <h2 className="display">
               Walk the property with us.
             </h2>
             <p className="max-w-sm leading-relaxed text-primary-foreground/80">
@@ -124,9 +137,9 @@ export function ConsultForm() {
           </div>
         </div>
 
-        <div className="rounded-md bg-card p-5 text-foreground md:col-span-7 md:self-start md:p-8">
+        <div ref={card} className="scroll-mt-24 rounded-md bg-card p-5 text-foreground shadow-[0_30px_60px_-30px_rgb(0_0_0/0.45)] md:col-span-7 md:self-start md:p-8">
           {ready ? (
-            <div className="flex flex-col items-start gap-4 py-6" role="status">
+            <div ref={stepBody} tabIndex={-1} className="step-in flex flex-col items-start gap-4 py-6 outline-none" role="status">
               <span className="flex size-11 items-center justify-center rounded-full bg-primary text-primary-foreground">
                 <Check className="size-5" aria-hidden="true" />
               </span>
@@ -168,6 +181,7 @@ export function ConsultForm() {
                 ))}
               </ol>
 
+              <div key={step} ref={stepBody} tabIndex={-1} className="step-in outline-none">
               {step === 0 && (
                 <fieldset className="flex flex-col gap-4">
                   <legend className="mb-4 font-serif text-2xl tracking-tight">What are you thinking about?</legend>
@@ -180,6 +194,7 @@ export function ConsultForm() {
                           className={cn(
                             'flex cursor-pointer items-center gap-3 rounded-md border px-4 py-3.5 text-sm transition-colors',
                             on ? 'border-primary bg-primary/5' : 'hover:border-foreground',
+                            scopes.length % 2 === 1 && s === scopes[scopes.length - 1] && 'sm:col-span-2',
                           )}
                         >
                           <input
@@ -228,14 +243,15 @@ export function ConsultForm() {
                       rows={3}
                       value={data.notes}
                       onChange={(e) => set('notes', e.target.value)}
-                      className="rounded-md border bg-background px-3 py-2.5 leading-relaxed"
+                      className="rounded-md border bg-background px-3 py-2.5 text-base leading-relaxed"
                     />
                   </label>
                 </fieldset>
               )}
+              </div>
 
               {error && (
-                <p role="alert" className="text-sm text-primary">
+                <p role="alert" className="form-error">
                   {error}
                 </p>
               )}
@@ -245,6 +261,7 @@ export function ConsultForm() {
                   type="button"
                   onClick={() => {
                     setError('')
+                    moved.current = true
                     setStep((s) => s - 1)
                   }}
                   className={cn('inline-flex items-center gap-2 text-sm', step === 0 && 'invisible')}
@@ -313,7 +330,7 @@ function Field(props: {
         required={props.required}
         autoComplete={props.autoComplete}
         onChange={(e) => props.onChange(e.target.value)}
-        className="rounded-md border bg-background px-3 py-2.5"
+        className="rounded-md border bg-background px-3 py-2.5 text-base"
       />
     </label>
   )

@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { usePathname } from 'next/navigation'
 import { Menu, Phone, X } from 'lucide-react'
 
 import { nav } from '@/lib/site'
@@ -29,6 +30,8 @@ export function SiteHeader() {
   }, [open])
 
   const solid = scrolled || open
+  const pathname = usePathname() ?? '/'
+  const isCurrent = (href: string) => !href.includes('#') && pathname.startsWith(href)
 
   return (
     <header
@@ -47,7 +50,12 @@ export function SiteHeader() {
 
         <nav aria-label="Main" className="hidden items-center gap-9 text-sm md:flex">
           {nav.map((n) => (
-            <a key={n.href} href={n.href} className="text-primary-foreground/75 transition-colors hover:text-primary-foreground">
+            <a
+              key={n.href}
+              href={n.href}
+              aria-current={isCurrent(n.href) ? 'page' : undefined}
+              className="nav-link text-primary-foreground/75 transition-colors hover:text-primary-foreground aria-[current=page]:text-primary-foreground"
+            >
               {n.label}
             </a>
           ))}
@@ -88,7 +96,8 @@ export function SiteHeader() {
                 key={n.href}
                 href={n.href}
                 onClick={() => setOpen(false)}
-                className="border-b border-primary-foreground/10 py-5 font-display text-3xl font-medium tracking-tight"
+                aria-current={isCurrent(n.href) ? 'page' : undefined}
+                className="border-b border-primary-foreground/10 py-5 font-display text-3xl font-medium tracking-tight aria-[current=page]:text-accent"
               >
                 {n.label}
               </a>

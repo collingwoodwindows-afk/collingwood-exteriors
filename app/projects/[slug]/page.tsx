@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const c = getCaseStudy(slug)
   if (!c) return {}
   return {
-    title: `${c.title}, ${c.place}`,
+    title: c.title.includes(c.place) ? c.title : `${c.title}, ${c.place}`,
     openGraph: { title: `${c.title} | Collingwood Exteriors`, description: c.summary, images: [c.cover.src] },
     description: c.summary,
   }
@@ -45,13 +45,13 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               <div className="absolute inset-0 -z-10 bg-gradient-to-t from-foreground via-foreground/50 to-foreground/30" aria-hidden="true" />
             </>
           )}
-          <div className="reveal mx-auto w-full max-w-7xl px-5 pt-40 pb-14 md:px-10 md:pb-20">
+          <div className="wrap reveal pt-40 pb-14 md:pb-20">
             <Link href="/projects/" className="inline-flex items-center gap-2 text-sm text-primary-foreground/75 hover:text-primary-foreground">
               <ArrowLeft className="size-4" aria-hidden="true" />
               Project journal
             </Link>
             <p className="mt-10 text-xs uppercase tracking-[0.24em] text-accent">{c.trades.join(' · ')}</p>
-            <h1 className="mt-5 max-w-4xl font-display text-5xl font-medium leading-[0.95] tracking-[-0.035em] text-balance md:text-7xl">
+            <h1 className="mt-5 max-w-5xl display display-xl">
               {c.title}
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-primary-foreground/80">{c.summary}</p>
@@ -66,7 +66,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         </section>
 
         <section className="border-b">
-          <dl className="mx-auto grid max-w-7xl grid-cols-2 px-5 md:grid-cols-4 md:px-10">
+          <dl className="wrap grid grid-cols-2 md:grid-cols-4">
             {[
               { label: 'Location', value: c.place },
               { label: 'Completed', value: c.year },
@@ -81,7 +81,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           </dl>
         </section>
 
-        <section className="mx-auto grid max-w-7xl gap-12 px-5 py-24 md:grid-cols-2 md:gap-20 md:px-10 md:py-32">
+        <section className="wrap grid gap-12 section-y md:grid-cols-2 md:gap-20">
           <div className="flex flex-col gap-5">
             <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">The brief</p>
             <p className="font-display text-2xl leading-snug tracking-[-0.015em] text-pretty md:text-3xl">{c.brief}</p>
@@ -93,12 +93,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         </section>
 
         <section className="border-t bg-card" aria-labelledby="process-title">
-          <div className="mx-auto grid max-w-7xl gap-12 px-5 py-24 md:px-10 md:py-32 lg:grid-cols-12">
+          <div className="wrap grid gap-12 section-y lg:grid-cols-12">
             <aside className="lg:col-span-4">
               <div className="flex flex-col gap-8 lg:sticky lg:top-12">
                 <div className="flex flex-col gap-4">
-                  <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">The process</p>
-                  <h2 id="process-title" className="font-display text-4xl font-medium tracking-[-0.03em] md:text-5xl">
+                  <p className="eyebrow">The process</p>
+                  <h2 id="process-title" className="display display-sm">
                     How it was built
                   </h2>
                 </div>
@@ -177,10 +177,10 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           </div>
         </section>
 
-        <section className="mx-auto grid max-w-7xl gap-12 px-5 py-24 md:px-10 md:py-32 lg:grid-cols-12">
+        <section className="wrap grid gap-12 section-y lg:grid-cols-12">
           <div className="flex flex-col gap-4 lg:col-span-4">
-            <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">Specification</p>
-            <h2 className="font-display text-4xl font-medium tracking-[-0.03em]">What went in</h2>
+            <p className="eyebrow">Specification</p>
+            <h2 className="display display-sm">What went in</h2>
           </div>
           <dl className="grid border-t sm:grid-cols-2 lg:col-span-8">
             {c.specs.map((s) => (
@@ -193,12 +193,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         </section>
 
         <section id="result" className="scroll-mt-24 bg-foreground text-primary-foreground">
-          <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 md:px-10 md:py-32 lg:grid-cols-2 lg:gap-20">
+          <div className="wrap grid items-center gap-12 section-y lg:grid-cols-2 lg:gap-20">
             <div className="relative aspect-[4/3] overflow-hidden">
               <Image src={c.outcomePhoto.src} alt={c.outcomePhoto.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
             </div>
             <div className="flex flex-col gap-6">
-              <p className="text-xs uppercase tracking-[0.22em] text-accent">The result</p>
+              <p className="eyebrow eyebrow-dark">The result</p>
               <p className="font-display text-3xl leading-snug tracking-[-0.02em] text-pretty md:text-4xl">{c.outcome}</p>
               <Link
                 href="/#consult"
@@ -235,10 +235,10 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         )}
 
         <Link href={`/projects/${next.slug}`} className="group block border-t">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-16 md:px-10">
+          <div className="wrap flex items-center justify-between gap-6 py-16">
             <div className="flex flex-col gap-2">
               <span className="text-xs uppercase tracking-[0.22em] text-muted-foreground">Next from the journal</span>
-              <span className="font-display text-3xl font-medium tracking-[-0.025em] transition-colors group-hover:text-primary md:text-5xl">
+              <span className="display display-sm transition-colors group-hover:text-primary">
                 {next.title}
               </span>
             </div>

@@ -21,6 +21,13 @@
           }
         ]
       }
+    ],
+    "redirects": [
+      {
+        "source": "/services/timber-structures{,/**}",
+        "destination": "/services/custom-decks/",
+        "type": 301
+      }
     ]
   }
 }

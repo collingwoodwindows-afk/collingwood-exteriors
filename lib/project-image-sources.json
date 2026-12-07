@@ -50,5 +50,13 @@
   "/work/patio-base.webp": "/work/responsive/patio-base-640.webp 640w, /work/responsive/patio-base-1080.webp 1080w, /work/patio-base.webp 2560w",
   "/work/patio-complete.webp": "/work/responsive/patio-complete-640.webp 640w, /work/responsive/patio-complete-1080.webp 1080w, /work/patio-complete.webp 2560w",
   "/work/patio-edge.webp": "/work/responsive/patio-edge-640.webp 640w, /work/responsive/patio-edge-1080.webp 1080w, /work/patio-edge.webp 2560w",
-  "/work/patio-field.webp": "/work/responsive/patio-field-640.webp 640w, /work/responsive/patio-field-1080.webp 1080w, /work/patio-field.webp 2560w"
+  "/work/patio-field.webp": "/work/responsive/patio-field-640.webp 640w, /work/responsive/patio-field-1080.webp 1080w, /work/patio-field.webp 2560w",
+  "/work/railings/rail-picket-front-steps.webp": "/work/responsive/rail-picket-front-steps-640.webp 640w, /work/railings/rail-picket-front-steps.webp 1067w",
+  "/work/railings/rail-glass-porch.webp": "/work/responsive/rail-glass-porch-640.webp 640w, /work/railings/rail-glass-porch.webp 800w",
+  "/work/railings/rail-deck-stair.webp": "/work/responsive/rail-deck-stair-640.webp 640w, /work/railings/rail-deck-stair.webp 1067w",
+  "/work/railings/rail-picket-porch.webp": "/work/responsive/rail-picket-porch-640.webp 640w, /work/railings/rail-picket-porch.webp 1067w",
+  "/work/railings/rail-glass-deck-dusk.webp": "/work/responsive/rail-glass-deck-dusk-640.webp 640w, /work/railings/rail-glass-deck-dusk.webp 800w",
+  "/work/railings/rail-glass-veranda.webp": "/work/responsive/rail-glass-veranda-640.webp 640w, /work/railings/rail-glass-veranda.webp 800w",
+  "/work/railings/rail-glass-terrace-view.webp": "/work/responsive/rail-glass-terrace-view-640.webp 640w, /work/railings/rail-glass-terrace-view.webp 800w",
+  "/work/railings/rail-picket-stone-steps.webp": "/work/responsive/rail-picket-stone-steps-640.webp 640w, /work/responsive/rail-picket-stone-steps-1080.webp 1080w, /work/railings/rail-picket-stone-steps.webp 2000w"
 }

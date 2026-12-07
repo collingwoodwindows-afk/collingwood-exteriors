@@ -18,7 +18,7 @@ To publish by hand instead, on a clean committed checkout:
 
 1. Fetch tags with **git fetch origin --tags**.
 2. Install with **pnpm install --frozen-lockfile**.
-3. Build with **pnpm exec next build --webpack**. Stamp the result with **node scripts/stamp-review.mjs**.
+3. Build with **pnpm exec next build --webpack**. Stamp the result with **node scripts/stamp-review.mjs**, which also copies the route prefetch files to the names the Next.js router requests (see scripts/flatten-prefetch.mjs).
 4. Run **firebase deploy --only hosting --project cullen-contracting**. The checked-in configuration selects the dedicated review site.
 5. Compare the deployed **/release.json** with **git rev-parse HEAD**. Verify the Firebase hosting target and URLs, then capture actual desktop and mobile screenshots at 1440×1000 and 390×844. Compare them with the approved baseline at the same sizes. Check navigation, journal chapters, finished photographs and the inquiry flow. Confirm the production homepage continues to serve its prior content.
 
