@@ -103,8 +103,7 @@ export const caseStudies: CaseStudy[] = [
     "year": "",
     "duration": "",
     "trades": [
-      "Custom decks",
-      "Timber structures"
+      "Custom decks"
     ],
     "summary": "Broad timber steps and built-in seating make a compact deck feel like a room outdoors.",
     "brief": "Connect the house to the patio with enough space to sit and gather.",

@@ -127,7 +127,7 @@ export const services: Service[] = [
     line: 'Handcrafted harvest tables, benches and outdoor dining pieces sized to your space.',
     points: ['Timber and finish selected for the setting', 'Custom sizing', 'Refinishing and restoration'],
     img: { src: '/work/harvest-journal-26.webp', alt: 'Restored whitewashed table in the workshop' },
-    statement: 'A table built the same way as the pavilion over it.',
+    statement: 'A table built to live outside.',
     intro:
       'Our tables are built in the shop from air-dried local white oak, joined with drawbored mortise and tenons and pegged so they can move with the seasons without loosening. They are sized to your patio and the people who sit at it.',
     scope: ['Trestle dining tables', 'Matching benches', 'Harvest and live-edge tops', 'Side and serving tables', 'Built-in seating', 'Refinishing and repair'],
@@ -152,38 +152,6 @@ export const services: Service[] = [
     faq: [
       { q: 'Can the table stay out all winter?', a: 'Yes. White oak is naturally rot-resistant. We recommend lifting it off the stone onto blocks so the feet can dry.' },
       { q: 'How long does a table take?', a: 'Six to eight weeks from deposit, depending on the season.' },
-    ],
-  },
-  {
-    slug: 'timber-structures',
-    name: 'Timber structures',
-    line: 'Timber-frame pavilions, pergolas and cedar decks, pegged and joined like the tables.',
-    points: ['Douglas fir and white oak frames', 'Engineered footings below frost', 'Standing seam or cedar roofs'],
-    img: { src: '/work/timber-pavilion.png', alt: 'Timber-frame pavilion with pegged joinery on a flagstone patio' },
-    statement: 'Timber frames joined like furniture, footed like a house.',
-    intro:
-      'Pavilions and pergolas are built with traditional timber-frame joinery and engineered footings below the frost line. Roofs are standing-seam steel or cedar shake, and posts land on stone so the timber never sits in water.',
-    scope: ['Timber-frame pavilions', 'Pergolas and arbours', 'Covered outdoor kitchens', 'Entry porticos', 'Boathouse and dock structures', 'Engineered permit drawings'],
-    method: [
-      { title: 'Engineer', body: 'Stamped drawings for snow and wind loads, and permits handled with the township.' },
-      { title: 'Footings', body: 'Concrete piers or helical piles taken below the 1.2 m frost line.' },
-      { title: 'Cut the frame', body: 'Timbers are cut and test-fitted in the shop, then raised on site in a day or two.' },
-      { title: 'Roof and finish', body: 'Standing seam or cedar roofing, with lighting and fans roughed in during the build.' },
-    ],
-    gallery: [
-      { src: '/work/timber-pavilion.png', alt: 'Timber-frame pavilion with pegged joinery' },
-      { src: '/work/20.jpg', alt: 'Covered timber entry with a granite walkway' },
-    ],
-    specs: [
-      { label: 'Timber', value: 'Douglas fir or white oak' },
-      { label: 'Joinery', value: 'Pegged mortise and tenon' },
-      { label: 'Footings', value: 'Below 1.2 m frost line' },
-      { label: 'Roofing', value: 'Standing seam steel or cedar shake' },
-    ],
-    related: ['granite-entry-court', 'oak-trestle-table'],
-    faq: [
-      { q: 'Do I need a permit?', a: 'Most roofed structures over 10 m² do. We prepare the drawings and manage the application.' },
-      { q: 'Can a pavilion handle Blue Mountains snow loads?', a: 'Yes. Every frame is engineered for the snow load of its specific site.' },
     ],
   },
   {

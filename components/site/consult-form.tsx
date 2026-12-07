@@ -10,7 +10,6 @@ const scopes = [
   'Stone steps or porch',
   'Railings',
   'Landscape lighting',
-  'Timber structure',
   'Fire feature',
   'Custom deck or terrace',
   'Custom outdoor table',
@@ -195,6 +194,7 @@ export function ConsultForm() {
                           className={cn(
                             'flex cursor-pointer items-center gap-3 rounded-md border px-4 py-3.5 text-sm transition-colors',
                             on ? 'border-primary bg-primary/5' : 'hover:border-foreground',
+                            scopes.length % 2 === 1 && s === scopes[scopes.length - 1] && 'sm:col-span-2',
                           )}
                         >
                           <input

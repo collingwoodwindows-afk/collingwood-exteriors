@@ -32,12 +32,6 @@ const designNotes: Record<string, { heading: string; body: string; concept?: boo
     body: 'Seating clearance, shade and exposure matter as much as the shape of the top. On a restoration, we look at which marks belong to the piece and which joints or surfaces need work.',
     proof: ['oak-trestle-table'],
   },
-  'timber-structures': {
-    heading: 'Set the frame against the house and the view.',
-    body: 'Post locations shape the way the space is used. We consider how the frame meets the house, how people move through it and what you see from the rooms beside it.',
-    concept: true,
-    proof: [],
-  },
   'fire-features': {
     heading: 'Lay out the seats before placing the fire.',
     body: 'The approach, shelter and room to move around the seating are part of the layout. The site and fuel choice guide clearances, materials and the work needed before installation.',
