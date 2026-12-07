@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowUpRight } from 'lucide-react'
 import { RailingsGallery } from '@/components/site/railings'
+import { JsonLd, breadcrumbJsonLd, serviceJsonLd } from '@/lib/seo'
 
 import { ProjectPhoto as Image } from '@/components/site/project-photo'
 import { caseStudies, getCaseStudy } from '@/lib/projects'
@@ -59,7 +60,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = getService((await params).slug)
   if (!service) return {}
-  return { title: service.name + ' in Collingwood', description: service.line }
+  const path = '/services/' + service.slug + '/'
+  return {
+    title: service.name + ' in Collingwood & The Blue Mountains',
+    description: service.line,
+    alternates: { canonical: path },
+    openGraph: { title: service.name + ' | Collingwood Exteriors', description: service.line, url: path, images: [service.img.src] },
+  }
 }
 
 export default async function ServicePage({ params }: Props) {
@@ -70,6 +77,8 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <main id="main-content" tabIndex={-1}>
+      <JsonLd data={serviceJsonLd(service)} />
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Services', path: '/#services' }, { name: service.name, path: '/services/' + service.slug + '/' }])} />
       <section className="cover detail">
         <div className="cover-copy">
           <Link href="/#services" className="byline">← All disciplines</Link>

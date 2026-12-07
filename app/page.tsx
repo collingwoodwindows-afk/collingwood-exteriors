@@ -5,7 +5,7 @@ import { CaseStudies } from '@/components/site/case-studies'
 import { ConsultForm } from '@/components/site/consult-form'
 import { CarePlan } from '@/components/site/care-plan'
 import { Railings } from '@/components/site/railings'
-import { site } from '@/lib/site'
+import { JsonLd, businessJsonLd } from '@/lib/seo'
 export default function Page() {
-  return <main id="main-content" tabIndex={-1}><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':'GeneralContractor',name:site.name,description:site.description,areaServed:site.towns})}}/><Hero/><CaseStudies/><Services/><Railings/><ProcessShowcase/><CarePlan/><ConsultForm/></main>
+  return <main id="main-content" tabIndex={-1}><JsonLd data={businessJsonLd()}/><Hero/><CaseStudies/><Services/><Railings/><ProcessShowcase/><CarePlan/><ConsultForm/></main>
 }
