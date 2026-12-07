@@ -453,10 +453,12 @@
   .site-navigation, .site-cta { display: none; }
   .site-header-actions { margin-left: auto; }
   .menu-toggle { display: inline-flex; }
-  .mobile-menu { position: absolute; inset: 100% 0 auto; display: block; max-height: calc(100svh - 4.75rem); overflow-y: auto; padding: .5rem max(1.5rem, calc((100vw - 46rem) / 2)) 2rem; background: var(--foreground); border-top: 1px solid rgb(243 241 235 / 16%); }
-  .site-header.is-open { height: 100svh; overflow-y: auto; }
-  .mobile-menu nav { display: flex; flex-direction: column; }
-  .mobile-menu nav a { padding: 1rem 0; border-bottom: 1px solid rgb(243 241 235 / 15%); font-family: var(--font-display), sans-serif; font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 400; letter-spacing:-.015em; }
+  .mobile-menu { display: block; padding: 1.5rem max(1.25rem, calc((100vw - 46rem) / 2)) 2rem; background: var(--foreground); border-top: 1px solid var(--on-dark-rule); }
+  .site-header.is-open { height: 100svh; overflow-y: auto; overscroll-behavior: contain; background: var(--foreground); }
+  .mobile-menu .field-label { color: var(--on-dark-muted); }
+  .mobile-menu nav { display: flex; flex-direction: column; margin-top: 1rem; }
+  .mobile-menu nav a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--on-dark-rule); font: 550 clamp(1.5rem, 4vw, 2.15rem)/1.25 var(--font-sans); letter-spacing: -.045em; }
+  .mobile-menu nav a svg { flex: none; color: var(--accent); }
   .mobile-menu-actions { display: flex; flex-direction: column; align-items: stretch; gap: 1rem; padding-top: 1.5rem; }
   .mobile-menu-cta { justify-content: space-between; background: var(--accent); }
   .mobile-menu-actions > a:last-child { padding: .8rem 0; color: rgb(243 241 235 / 73%); }
