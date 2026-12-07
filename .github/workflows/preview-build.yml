@@ -1,0 +1,38 @@
+# Builds the static site for a branch and keeps the result as a downloadable
+# artifact, so changes can be previewed before they are deployed.
+# Needs no secrets and deploys nothing.
+
+name: Preview build
+
+on:
+  push:
+    branches-ignore: [exteriors-review, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm exec next build --webpack
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-out
+          path: out/
+          retention-days: 7
