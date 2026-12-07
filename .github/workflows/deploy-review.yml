@@ -1,5 +1,5 @@
 # Publishes the review site (cullencontracting.ca/demo -> collingwood-exteriors-review.web.app)
-# whenever exteriors-review changes, or on demand from the Actions tab.
+# on demand from the Actions tab (Mike deploys manually from his PC for now).
 # Follows the "Publish a review" steps in README.md.
 #
 # One-time setup: add the repository secret FIREBASE_SERVICE_ACCOUNT containing the JSON
@@ -9,8 +9,6 @@
 name: Deploy review site
 
 on:
-  push:
-    branches: [exteriors-review]
   workflow_dispatch:
 
 concurrency:
