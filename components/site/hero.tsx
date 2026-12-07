@@ -25,14 +25,14 @@ export function Hero() {
         </div>
         <figure className="scene-image-wrap">
           <ProjectPhoto
-            src="/work/hero-dusk.png"
-            alt="A lit stone terrace beneath tall pines overlooking Georgian Bay at dusk"
+            src="/work/deck-finished-wide.webp"
+            alt="Finished timber deck with broad steps, seating and privacy screen"
             fill
             priority
             sizes="(min-width: 900px) 58vw, 100vw"
             className="scene-photo"
           />
-          <figcaption><span>Outdoor living, after the sun goes down</span><span>Southern Georgian Bay</span></figcaption>
+          <figcaption><span>Custom timber deck &amp; privacy screen</span><span>Southern Georgian Bay</span></figcaption>
         </figure>
       </div>
     </section>

@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     description: site.description,
     locale: 'en_CA',
     type: 'website',
-    images: [{ url: '/work/hero-dusk.png', alt: 'A Georgian Bay terrace at dusk' }],
+    images: [{ url: '/work/deck-finished-wide.webp', alt: 'A completed timber deck in Southern Georgian Bay' }],
   },
 }
 

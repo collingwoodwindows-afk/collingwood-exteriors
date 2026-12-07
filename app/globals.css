@@ -2,12 +2,12 @@
 @import 'tw-animate-css';
 
 :root {
-  --background: #f3f1eb;
-  --card: #f3f1eb;
+  --background: #f2f1ec;
+  --card: #f2f1ec;
   --foreground: #202823;
-  --muted-foreground: #69716b;
+  --muted-foreground: #59635c;
   --primary: #34483d;
-  --primary-foreground: #f3f1eb;
+  --primary-foreground: #f2f1ec;
   --accent: #c1975b;
   --border: rgb(32 40 35 / 15%);
   --radius: 0.18rem;
@@ -560,6 +560,58 @@
   .project-result-inner { grid-template-columns: 1fr; }
   .project-result-image { min-height: 0; aspect-ratio: 1.25; }
   .not-found { min-height: 65svh; padding-top: 7rem; }
+}
+
+.bay-scene { min-height: 0; }
+.scene-inner {
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  gap: clamp(2.5rem, 5vw, 5.5rem);
+  padding-block: 9.5rem 5rem;
+}
+.scene-locator { margin-bottom: clamp(2.5rem, 4vw, 4.5rem); }
+.scene-copy h1 { max-width: 13ch; font-size: clamp(3.4rem, 5.9vw, 6.2rem); }
+.scene-image-wrap::before { display: none; }
+.scene-image-wrap > picture { position: relative; inset: auto; display: block; width: 100%; height: clamp(29rem, 50vw, 44rem); overflow: hidden; }
+.scene-image-wrap picture > img { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: center; }
+.scene-image-wrap figcaption { padding-top: .25rem; }
+
+.portfolio-room { background: var(--background); color: var(--foreground); }
+.portfolio-room .scene-kicker { color: var(--primary); }
+.room-head > p { color: var(--muted-foreground); }
+.journal-lead { grid-template-columns: minmax(0, 1.4fr) minmax(19rem, .6fr); background: var(--primary); color: var(--primary-foreground); }
+.journal-copy .byline { color: var(--accent); }
+.journal-copy > p:not(.byline), .journal-note small { color: rgb(242 241 236 / 75%); }
+.journal-note { border-color: rgb(242 241 236 / 25%); }
+.journal-copy .journal-read:hover { color: var(--accent); }
+.journal-more-head { margin-top: 4.5rem; border-color: var(--border); }
+.journal-more-head > span { color: var(--muted-foreground); }
+.journal-index-link { color: var(--foreground); }
+.journal-index-link:hover { color: var(--primary); }
+.project-wall { gap: 1rem; }
+
+.trade-index { background: var(--primary); color: var(--primary-foreground); }
+.trade-index .byline { color: var(--accent); }
+.trade-index .section-head h2 em { color: var(--primary-foreground); }
+.trade-index .section-head > p, .trade-index .trade-title small, .trade-index .trade-index-number { color: rgb(242 241 236 / 78%); }
+.trade-list, .trade-link { border-color: rgb(242 241 236 / 22%); }
+.trade-link { min-height: 8.5rem; }
+.trade-link:hover, .trade-link > svg { color: var(--accent); }
+.trade-title strong { font-size: clamp(1.4rem, 2.5vw, 2.25rem); }
+.trade-thumb { width: 7.25rem; height: 5.5rem; }
+
+@media (max-width: 800px) {
+  .scene-inner { grid-template-columns: 1fr; padding-block: 7.5rem 3rem; }
+  .scene-image-wrap { aspect-ratio: auto; margin: 0; }
+  .scene-image-wrap > picture { position: relative; inset: auto; height: auto; aspect-ratio: 1.45; }
+}
+@media (max-width: 700px) {
+  .scene-copy h1 { max-width: 13ch; font-size: clamp(2.7rem, 10vw, 4.5rem); }
+  .scene-image-wrap > picture { aspect-ratio: 1.2; }
+  .journal-lead { grid-template-columns: 1fr; }
+  .journal-more-head { margin-top: 3rem; }
+  .trade-link { min-height: 6.5rem; }
+  .trade-thumb { width: 5rem; height: 3.75rem; }
+  .trade-title strong { font-size: 1.15rem; }
 }
 
 @media (max-width: 380px) {
