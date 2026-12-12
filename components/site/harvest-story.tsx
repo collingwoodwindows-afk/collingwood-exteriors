@@ -44,7 +44,7 @@ export function HarvestStory() {
   return (
     <Lightbox>
       <div className="hb">
-        <header className="hero">
+        <div className="hero">
           <div className="hero-photo">
             <Img n="26" alt="The restored harvest table with its whitewashed top, in the workshop" sizes="100vw" priority />
           </div>
@@ -53,7 +53,7 @@ export function HarvestStory() {
             <p className="dek">How we rebuilt an old fir farmhouse table to live in full sun and rain in the Blue Mountains, without sanding away a single year of its history.</p>
             <p className="by"><b>Mike Cullen, Cullen Contracting</b><br />November 30, 2026</p>
           </div></div>
-        </header>
+        </div>
 
         <main id="main-content" tabIndex={-1}>
           <nav className="stages" aria-label="The restoration, stage by stage">

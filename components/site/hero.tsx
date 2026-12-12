@@ -7,7 +7,7 @@ export function Hero() {
   return (
     <section className="bay-scene" aria-labelledby="bay-title">
       <Image
-        src="/work/hero-dusk.png"
+        src="/work/hero-dusk.webp"
         alt="A lit stone terrace beneath tall pines at dusk"
         fill
         priority

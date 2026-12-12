@@ -43,7 +43,7 @@ export function Lighting() {
         <div className="mt-14 grid gap-4 md:grid-cols-12">
           <div className="relative aspect-[16/11] overflow-hidden rounded-sm md:col-span-8">
             <Image
-              src="/work/lighting-path.png"
+              src="/work/lighting-path.webp"
               alt="Flagstone garden path at night lit by brass path lights with uplit tree trunks behind"
               fill
               sizes="(min-width: 768px) 65vw, 100vw"
@@ -53,7 +53,7 @@ export function Lighting() {
           <div className="flex flex-col gap-4 md:col-span-4">
             <div className="relative aspect-square overflow-hidden rounded-sm md:aspect-auto md:flex-1">
               <Image
-                src="/work/lighting-fixture.png"
+                src="/work/lighting-fixture.webp"
                 alt="Solid brass uplight grazing a natural stone wall at dusk"
                 fill
                 sizes="(min-width: 768px) 30vw, 100vw"

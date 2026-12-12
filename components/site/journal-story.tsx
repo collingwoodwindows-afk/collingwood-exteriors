@@ -77,14 +77,14 @@ export function JournalStory({ s }: { s: Story }) {
   return (
     <Lightbox>
       <div className="hb">
-        <header className="hero">
+        <div className="hero">
           <div className="hero-photo"><Img p={s.cover} sizes="100vw" priority /></div>
           <div className="title"><div>
             <h1>{s.title}</h1>
             <p className="dek">{s.dek}</p>
             <p className="by"><b>{s.byline}</b>{s.dateline && <><br />{s.dateline}</>}</p>
           </div></div>
-        </header>
+        </div>
 
         <main id="main-content" tabIndex={-1}>
           <nav className="stages" aria-label="The project, stage by stage">

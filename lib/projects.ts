@@ -39,7 +39,7 @@ export type CaseStudy = {
 }
 
 const jpg = (n: string, alt: string): Photo => ({ src: `/work/${n}.jpg`, alt })
-const png = (n: string, alt: string): Photo => ({ src: `/work/${n}.png`, alt })
+const png = (n: string, alt: string): Photo => ({ src: `/work/${n}.webp`, alt })
 
 export const caseStudies: CaseStudy[] = [
   {

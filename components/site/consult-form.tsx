@@ -148,7 +148,7 @@ export function ConsultForm() {
           </div>
 
           <div className="flex flex-col">
-            <p className="text-xs uppercase tracking-[0.2em] text-primary-foreground/60">What happens next</p>
+            <p className="text-xs uppercase tracking-[0.2em] text-primary-foreground/80">What happens next</p>
             <ol className="mt-4 flex flex-col border-t border-primary-foreground/15">
               {[
                 ['Site walk', 'Walk the site together and review priorities, access and existing conditions.'],
