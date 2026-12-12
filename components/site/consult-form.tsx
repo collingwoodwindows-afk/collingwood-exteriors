@@ -18,11 +18,13 @@ const scopes = [
 ]
 const sizes = ['Under 20 m²', '20 to 60 m²', 'Over 60 m²', 'Not sure yet']
 const timelines = ['This season', 'Next spring', 'Within a year', 'Just planning']
+const budgets = ['Under $10,000', '$10,000 to $25,000', '$25,000 to $50,000', 'Over $50,000', 'Rather discuss it']
 const stepNames = ['Scope', 'Size & timing', 'Your details']
 
 type Data = {
   scope: string[]
   size: string
+  budget: string
   timeline: string
   name: string
   email: string
@@ -31,7 +33,7 @@ type Data = {
   notes: string
 }
 
-const empty: Data = { scope: [], size: '', timeline: '', name: '', email: '', phone: '', location: '', notes: '' }
+const empty: Data = { scope: [], size: '', budget: '', timeline: '', name: '', email: '', phone: '', location: '', notes: '' }
 
 export function ConsultForm() {
   const [step, setStep] = useState(0)
@@ -62,6 +64,7 @@ export function ConsultForm() {
     'Scope: ' + data.scope.join(', '),
     'Approximate size: ' + data.size,
     'Timing: ' + data.timeline,
+    data.budget && 'Budget: ' + data.budget,
     data.notes.trim() && '\n' + data.notes.trim(),
   ].filter(Boolean).join('\n')
 
@@ -102,7 +105,7 @@ export function ConsultForm() {
           phone: data.phone.trim(),
           address: data.location.trim(),
           services: data.scope,
-          message: ['Size: ' + data.size, 'Timing: ' + data.timeline, data.notes.trim(), 'From collingwoodexteriors consultation form']
+          message: ['Size: ' + data.size, 'Timing: ' + data.timeline, data.budget && 'Budget: ' + data.budget, data.notes.trim(), 'From collingwoodexteriors consultation form']
             .filter(Boolean)
             .join('\n'),
           website: '',
@@ -267,6 +270,13 @@ export function ConsultForm() {
                     value={data.timeline}
                     onChange={(v) => set('timeline', v)}
                     name="timeline"
+                  />
+                  <Choice
+                    legend="Rough budget (optional)"
+                    options={budgets}
+                    value={data.budget}
+                    onChange={(v) => set('budget', v)}
+                    name="budget"
                   />
                 </div>
               )}

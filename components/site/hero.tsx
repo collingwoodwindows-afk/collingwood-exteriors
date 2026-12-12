@@ -19,7 +19,7 @@ export function Hero() {
         <div className="scene-body">
           <div className="scene-copy">
             <p className="scene-kicker">Stone · Railings · Lighting</p>
-            <h1 id="bay-title">Hand-cut stone.<br />Custom timber.</h1>
+            <h1 id="bay-title">Hand-cut stone,<br />railings and light.</h1>
             <p className="scene-lede">Stone entries, railings, landscape lighting and decks, built around the way you live in Collingwood and The Blue Mountains.</p>
             <div className="scene-actions">
               <a className="scene-button" href="#work">Explore the work <ArrowDown size={17} aria-hidden="true" /></a>
