@@ -1,0 +1,29 @@
+2:"$Sreact.fragment"
+3:I[6572,[],""]
+4:I[6947,[],""]
+9:"static/chunks/742-887b493e7bd9a11a.js"
+a:"static/chunks/919-4be9d76825184553.js"
+b:"static/chunks/296-a1ff81569682f647.js"
+c:"static/chunks/app/page-3244a550b4d13ffa.js"
+d:I[742,["742","$9","919","$a","296","$b","974","$c"],""]
+e:I[1750,[],"OutletBoundary"]
+f:"$Sreact.suspense"
+12:"ViewportBoundary"
+13:I[1750,[],"$12"]
+14:"MetadataBoundary"
+15:I[1750,[],"$14"]
+16:I[1043,[],"IconMark"]
+6:X
+6:C
+7:X
+8:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","main",null,{"id":"main-content","tabIndex":-1,"className":"bg-foreground text-primary-foreground","children":["$","div",null,{"className":"wrap folio journal-index-heading","children":[["$","p",null,{"className":"scene-kicker","children":"Collingwood Exteriors"}],["$","h1",null,{"className":"mt-5 text-5xl font-medium tracking-tight md:text-7xl","children":"Page not found."}],["$","div",null,{"className":"mt-8 flex flex-wrap items-center gap-6","children":[["$","$Ld",null,{"href":"/","className":"scene-button !mt-0","children":"Return home"}],["$","$Ld",null,{"href":"/projects/","className":"plain-link","children":"Browse the project journal"}]]}]]}]}],null,["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":"$@11","v":null,"s":"$7"}}]]
+1:[["children",{"s":"_not-found","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@5","v":"$6","s":"$7"},"c":"$Q8"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#192d29"}]]}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Page not found | Collingwood Exteriors"}],["$","meta","1",{"name":"description","content":"Custom stonework, architectural lighting, railings, decks and handcrafted outdoor tables in southern Georgian Bay."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"canonical","href":"https://collingwood-exteriors-review.web.app/"}],["$","meta","4",{"property":"og:title","content":"Collingwood Exteriors"}],["$","meta","5",{"property":"og:description","content":"Custom stonework, architectural lighting, railings, decks and handcrafted outdoor tables in southern Georgian Bay."}],["$","meta","6",{"property":"og:site_name","content":"Collingwood Exteriors"}],["$","meta","7",{"property":"og:locale","content":"en_CA"}],["$","meta","8",{"property":"og:image","content":"https://collingwood-exteriors-review.web.app/work/hero-dusk.jpg"}],["$","meta","9",{"property":"og:image:alt","content":"A Georgian Bay terrace at dusk"}],["$","meta","10",{"property":"og:type","content":"website"}],["$","meta","11",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","12",{"name":"twitter:title","content":"Collingwood Exteriors"}],["$","meta","13",{"name":"twitter:description","content":"Custom stonework, architectural lighting, railings, decks and handcrafted outdoor tables in southern Georgian Bay."}],["$","meta","14",{"name":"twitter:image","content":"https://collingwood-exteriors-review.web.app/work/hero-dusk.jpg"}],["$","meta","15",{"name":"twitter:image:alt","content":"A Georgian Bay terrace at dusk"}],["$","link","16",{"rel":"icon","href":"/icon.svg?9ec0f52a01eae8ed","type":"image/svg+xml","sizes":"any"}],["$","$L16","17",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@17","v":null,"s":"$7"}},"a":"$@18","u":"$@19","b":"mywTcI2FRc0nKwMBJR_g0"}
+10:null
+19:true
+7:300
+7:C
+18:0
+5:"$undefined"
+17:"$undefined"
+11:"$undefined"
