@@ -6,7 +6,7 @@ name: Preview build
 
 on:
   push:
-    branches-ignore: [exteriors-review, main, preview-site]
+    branches-ignore: [exteriors-review, main, preview-site, "design-*"]
   workflow_dispatch:
 
 permissions:
