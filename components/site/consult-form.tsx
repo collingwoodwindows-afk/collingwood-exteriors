@@ -39,6 +39,9 @@ export function ConsultForm() {
   const [ready, setReady] = useState(false)
   const [error, setError] = useState('')
   const [copyStatus, setCopyStatus] = useState('')
+  const [sending, setSending] = useState(false)
+  const [sent, setSent] = useState(false)
+  const opened = useRef(Date.now())
   const card = useRef<HTMLDivElement>(null)
   const stepBody = useRef<HTMLDivElement>(null)
   const moved = useRef(false)
@@ -84,11 +87,45 @@ export function ConsultForm() {
     setStep((s) => s + 1)
   }
 
-  const submit = (e: React.FormEvent) => {
+  // With a CrewDocket form id, the inquiry goes straight into CrewDocket Leads.
+  // Without one, or if that fails, the visitor gets the email draft as before.
+  async function sendToCrewDocket(): Promise<boolean> {
+    if (!site.crewdocketForm) return false
+    try {
+      const r = await fetch('https://us-central1-crewdocket.cloudfunctions.net/leadSubmit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          form: site.crewdocketForm,
+          name: data.name.trim(),
+          email: data.email.trim(),
+          phone: data.phone.trim(),
+          address: data.location.trim(),
+          services: data.scope,
+          message: ['Size: ' + data.size, 'Timing: ' + data.timeline, data.notes.trim(), 'From collingwoodexteriors consultation form']
+            .filter(Boolean)
+            .join('\n'),
+          website: '',
+          elapsedMs: Date.now() - opened.current,
+        }),
+      })
+      const j = await r.json().catch(() => ({}))
+      return r.ok && j.ok === true
+    } catch {
+      return false
+    }
+  }
+
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (step < 2) return next()
     if (!data.name.trim() || !/^\S+@\S+\.\S+$/.test(data.email) || !data.location.trim())
       return setError('Add your name, a valid email and the project town or area.')
+    if (sending) return
+    setSending(true)
+    const ok = await sendToCrewDocket()
+    setSending(false)
+    setSent(ok)
     moved.current = true
     setReady(true)
   }
@@ -144,14 +181,22 @@ export function ConsultForm() {
                 <Check className="size-5" aria-hidden="true" />
               </span>
               <h3 className="font-serif text-3xl tracking-tight">Thank you, {data.name.trim().split(/\s+/)[0]}.</h3>
-              <p className="leading-relaxed text-muted-foreground">
-                Your brief is ready to email to {site.email}.
-              </p>
+              {sent ? (
+                <p className="leading-relaxed text-muted-foreground">
+                  We have your request. We will be in touch at {data.email.trim()} to set a time to walk the property.
+                </p>
+              ) : (
+                <p className="leading-relaxed text-muted-foreground">
+                  Your brief is ready to email to {site.email}.
+                </p>
+              )}
+              {!sent && (
               <div className="flex flex-wrap items-center gap-4">
                 <a className="solid-link" href={'mailto:' + site.email + '?subject=Site%20visit%20request&body=' + encodeURIComponent(brief)}>Open email draft ↗</a>
                 <button type="button" onClick={copyBrief} className="text-sm font-medium underline underline-offset-4">Copy project brief</button>
               </div>
-              <p role="status" className="text-sm text-muted-foreground">{copyStatus}</p>
+              )}
+              {!sent && <p role="status" className="text-sm text-muted-foreground">{copyStatus}</p>}
               <details className="w-full border-t pt-3">
                 <summary className="cursor-pointer text-sm">Preview your brief</summary>
                 <pre className="mt-3 whitespace-pre-wrap break-words font-sans text-sm">{brief}</pre>
@@ -161,7 +206,9 @@ export function ConsultForm() {
                   setData(empty)
                   setStep(0)
                   setReady(false)
+                  setSent(false)
                   setCopyStatus('')
+                  opened.current = Date.now()
                 }}
                 className="text-sm underline underline-offset-4"
               >
@@ -271,9 +318,10 @@ export function ConsultForm() {
                 </button>
                 <button
                   type="submit"
+                  disabled={sending}
                   className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-medium text-primary-foreground hover:opacity-90"
                 >
-                  {step < 2 ? 'Continue' : 'Prepare inquiry'}
+                  {step < 2 ? 'Continue' : sending ? 'Sending…' : site.crewdocketForm ? 'Send inquiry' : 'Prepare inquiry'}
                   <ArrowRight className="size-4" aria-hidden="true" />
                 </button>
               </div>

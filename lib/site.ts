@@ -7,6 +7,8 @@ export const site = {
   email: 'cullencontracting@gmail.com',
   description:
     'Custom stonework, architectural lighting, railings, decks and handcrafted outdoor tables in southern Georgian Bay.',
+  // CrewDocket request-form id (Leads → Request form). Empty keeps the email-draft flow.
+  crewdocketForm: process.env.NEXT_PUBLIC_CREWDOCKET_FORM_ID ?? '',
   towns: ['Collingwood', 'The Blue Mountains', 'Thornbury', 'Meaford', 'Wasaga Beach', 'Creemore', 'Clarksburg', 'Barrie'],
 }
 
