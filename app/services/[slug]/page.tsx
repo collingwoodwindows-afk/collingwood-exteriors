@@ -58,7 +58,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!service) return {}
   const path = '/services/' + service.slug + '/'
   return {
-    title: service.name + ' in Collingwood & The Blue Mountains',
+    // The brand already says Collingwood, so the title names the other town and stays under ~60 characters.
+    title: service.name + ' in The Blue Mountains',
     description: servicePages[service.slug].intro[0].slice(0, 155).replace(/\s+\S*$/, '') + '…',
     alternates: { canonical: path },
     openGraph: { title: service.name + ' | Collingwood Exteriors', description: service.line, url: path, images: [service.img.src] },

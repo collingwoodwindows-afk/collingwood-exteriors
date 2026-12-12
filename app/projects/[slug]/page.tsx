@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const c = getCaseStudy(slug)
   if (!c) return {}
   return {
-    title: c.title.includes(c.place) ? c.title : `${c.title}, ${c.place}`,
+    title: (() => { const full = c.title.includes(c.place) ? c.title : `${c.title}, ${c.place}`; return (full + ' | Collingwood Exteriors').length > 62 ? c.title : full })(),
     openGraph: { title: `${c.title} | Collingwood Exteriors`, description: c.summary, images: [c.cover.src] },
     description: c.summary,
   }
