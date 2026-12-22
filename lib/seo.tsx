@@ -23,7 +23,7 @@ export function businessJsonLd() {
     url: site.url,
     telephone: site.tel,
     email: site.email,
-    image: `${site.url}/work/hero-dusk.png`,
+    image: `${site.url}/share.jpg`,
     logo: `${site.url}/icon.svg`,
     areaServed,
     knowsAbout: services.map((s) => s.name),
