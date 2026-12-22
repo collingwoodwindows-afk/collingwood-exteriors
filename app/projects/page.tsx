@@ -23,13 +23,13 @@ export default function JournalPage() {
         </div>
       </header>
       <div className="wrap folio journal-index">
-        {caseStudies.map((project) => (
-          <article key={project.slug} className="journal-index-entry">
+        {caseStudies.map((project, i) => (
+          <article key={project.slug} className={'journal-index-entry' + (i === 0 ? ' is-feature' : '')}>
             <Link href={'/projects/' + project.slug + '/'} className="journal-index-image" aria-label={'Read ' + project.title}>
               <Image src={project.cover.src} alt={project.cover.alt} fill sizes="(min-width:800px) 55vw,100vw" className="object-cover" />
             </Link>
             <div className="journal-index-copy">
-              <p className="byline">{project.trades.join(' · ')}</p>
+              <p className="byline"><span className="journal-num">{String(i + 1).padStart(2, '0')} / {String(caseStudies.length).padStart(2, '0')}</span>{project.trades.join(' · ')}</p>
               <h2>{project.title}</h2>
               <p>{project.summary}</p>
               <Link href={'/projects/' + project.slug + '/'} className="journal-read">Read the build story <ArrowUpRight size={18} aria-hidden="true" /></Link>

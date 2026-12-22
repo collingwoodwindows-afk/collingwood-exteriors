@@ -327,3 +327,45 @@ dd,.journal-note small,.scene-feature small,[class*=duration],time{font-variant-
   .fact-strip li+li{border-left:0;border-top:1px solid var(--border);padding-left:0}
   .faq-list details p{padding-right:0}
 }
+
+/* ── Polish layer, Dec 2026 ─────────────────────────────────────────────
+   One grade across the photography so phone shots sit beside the hero,
+   an editorial journal index, and the fuller About page. */
+.project-panel img,.journal-photo img,.cover-photo img,.journal-index-image img,.work-image img,.trade-thumb,.about-strip-photo img,.journal-note img,.scene-detail img{filter:saturate(.9) contrast(1.05) brightness(.99)}
+.cover-photo:after,.journal-index-image:after,.about-strip-photo:after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgb(20 25 22/.08);background:linear-gradient(180deg,transparent 60%,rgb(20 25 22/.12))}
+.journal-index-image{position:relative;overflow:hidden;display:block}
+.journal-index-image img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.journal-index-entry:hover .journal-index-image img{transform:scale(1.03)}
+.journal-num{display:inline-block;margin-right:1rem;padding-right:1rem;border-right:1px solid var(--border);color:var(--primary);font-variant-numeric:tabular-nums}
+@media(min-width:900px){
+  .journal-index-entry:nth-child(even):not(.is-feature){grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
+  .journal-index-entry:nth-child(even):not(.is-feature) .journal-index-image{order:2}
+  .journal-index-entry.is-feature{grid-template-columns:1fr!important}
+  .journal-index-entry.is-feature .journal-index-image{aspect-ratio:2.2!important;min-height:0}
+  .journal-index-entry.is-feature .journal-index-copy{display:grid;grid-template-columns:1fr 1fr;column-gap:4rem;align-items:start;padding-top:1rem}
+  .journal-index-entry.is-feature .journal-index-copy>*{grid-column:2}
+  .journal-index-entry.is-feature .journal-index-copy h2{grid-column:1;grid-row:1/span 3;align-self:start;margin-top:0;font-size:clamp(3rem,5vw,5.5rem)}
+}
+.about-standards{background:var(--foreground);color:var(--card)}
+.about-standards .room-head h2{font-size:clamp(2.6rem,5vw,5.5rem);line-height:.98;margin-top:1rem}
+.standards-list{display:grid;gap:0;margin-top:2.5rem}
+.standards-list li{display:grid;grid-template-columns:4.5rem 1fr;gap:1.25rem;padding:1.75rem 0;border-top:1px solid rgb(250 249 245/.16)}
+.standards-num{font-size:.9rem;letter-spacing:.08em;color:var(--accent);font-variant-numeric:tabular-nums;padding-top:.45rem}
+.standards-list h3{font-family:var(--font-display);font-size:clamp(1.6rem,2.4vw,2.4rem);letter-spacing:-.045em;font-weight:520;line-height:1.05}
+.standards-list p{margin-top:.6rem;max-width:52ch;line-height:1.6;opacity:.82}
+@media(min-width:900px){.standards-list{grid-template-columns:1fr 1fr;column-gap:5rem}}
+.about-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+@media(min-width:900px){.about-strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.about-strip-item{display:flex;flex-direction:column;gap:.45rem}
+.about-strip-photo{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;margin-bottom:.5rem}
+.about-strip-photo img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.about-strip-item:hover .about-strip-photo img{transform:scale(1.035)}
+.about-strip-item small{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-foreground)}
+.about-strip-item strong{font-family:var(--font-display);font-size:1.35rem;font-weight:520;letter-spacing:-.035em;line-height:1.15}
+.about-area{display:grid;gap:2rem;border-top:1px solid var(--border)}
+.about-area h2{font-family:var(--font-display);font-size:clamp(2.2rem,3.8vw,4rem);letter-spacing:-.055em;font-weight:560;line-height:1;margin-top:1rem;max-width:16ch}
+.about-area ul{display:flex;flex-wrap:wrap;gap:.6rem;align-content:end}
+.about-area li{border:1px solid var(--border);padding:.55rem .9rem;font-size:.95rem}
+@media(min-width:900px){.about-area{grid-template-columns:1.2fr 1fr;align-items:end}}
+@media(prefers-reduced-motion:reduce){.journal-index-image img,.about-strip-photo img{transition:none}}
+.journal-index-entry.is-feature .journal-index-copy .byline{margin-bottom:.9rem}
