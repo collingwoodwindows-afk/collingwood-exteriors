@@ -1,83 +1,96 @@
 'use client'
 
-import { useState } from 'react'
-import Image from 'next/image'
+import { useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
+import { ProjectPhoto } from './project-photo'
 
-const specs = [
-  { k: 'Fixtures', v: 'Solid cast brass. Ages to a dark patina, never rusts.' },
-  { k: 'Colour', v: 'Warm 2700K, dimmable. No blue-white glare across the water.' },
-  { k: 'Wiring', v: '12V low-voltage, buried 150 mm and mapped to your plan.' },
-  { k: 'Control', v: 'Astronomical timer follows sunset all year. App zones optional.' },
-]
+/**
+ * After dark: one property, three groups of lights. The scene arrives unlit and
+ * each group comes on in turn as it scrolls into view; after that the visitor
+ * works the switches. The photograph is a design concept and is labelled as one.
+ */
+const groups = [
+  { id: 'path', name: 'Path', note: 'Where people walk' },
+  { id: 'trees', name: 'Trees', note: 'What the eye goes to' },
+  { id: 'house', name: 'House', note: 'Where they arrive' },
+] as const
+type Id = (typeof groups)[number]['id']
 
-const zones = ['Paths and walks', 'Steps and stone walls', 'Trees and water edge', 'Patios and tables']
+const src = '/work/lighting-path.webp'
+const alt = 'A flagstone path at night, with brass path lights, lit birch trunks and a cabin at the end'
 
 export function Lighting() {
-  const [on, setOn] = useState(true)
+  const [on, setOn] = useState<Record<Id, boolean>>({ path: false, trees: false, house: false })
+  const scene = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const el = scene.current
+    if (!el) return
+    const timers: number[] = []
+    const all = { path: true, trees: true, house: true }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+      setOn(all)
+      return
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        io.disconnect()
+        ;(['path', 'trees', 'house'] as Id[]).forEach((id, i) =>
+          timers.push(window.setTimeout(() => setOn((s) => ({ ...s, [id]: true })), 500 + i * 850)),
+        )
+      },
+      { threshold: 0.45 },
+    )
+    io.observe(el)
+    return () => {
+      io.disconnect()
+      timers.forEach(clearTimeout)
+    }
+  }, [])
 
   return (
-    <section id="lighting" className="bg-foreground text-primary-foreground">
-      <div className="wrap section-y">
-        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="text-xs uppercase tracking-[0.24em] text-accent">Landscape lighting</p>
-            <h2 className="mt-4 max-w-3xl display">
-              Half the year it is dark by five. Use the property anyway.
+    <section id="lighting" aria-labelledby="lighting-title" className="night">
+      <div className="night-scene" ref={scene}>
+        <ProjectPhoto src={src} alt={alt} fill sizes="100vw" className="night-base" />
+        {groups.map((g) => (
+          <div key={g.id} className={`night-lit night-${g.id}`} data-on={on[g.id]} aria-hidden="true">
+            <ProjectPhoto src={src} alt="" fill sizes="100vw" />
+          </div>
+        ))}
+        <div className="night-inner">
+          <div className="night-copy">
+            <p className="scene-kicker">Landscape lighting</p>
+            <h2 id="lighting-title" className="display">
+              Dark by five.
+              <br />
+              Use the property anyway.
             </h2>
+            <p>Path, steps, trees and stonework, planned together and aimed after dark with you there.</p>
+            <Link className="scene-secondary" href="/services/landscape-lighting/">
+              How we light a property <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
           </div>
-
-          <button
-            type="button"
-            role="switch"
-            aria-checked={on}
-            onClick={() => setOn((v) => !v)}
-            className="flex shrink-0 items-center gap-4 rounded-full border border-primary-foreground/20 py-2 pr-5 pl-2 text-sm transition-colors hover:border-primary-foreground/50"
-          >
-            <span className={`flex h-8 w-14 items-center rounded-full p-1 transition-colors ${on ? 'bg-accent' : 'bg-primary-foreground/20'}`}>
-              <span className={`size-6 rounded-full bg-primary-foreground transition-transform ${on ? 'translate-x-6' : ''}`} />
-            </span>
-            {on ? 'Lights on' : 'Lights off'}
-          </button>
-        </div>
-
-        <div className="mt-14 grid gap-4 md:grid-cols-12">
-          <div className="relative aspect-[16/11] overflow-hidden rounded-sm md:col-span-8">
-            <Image
-              src="/work/lighting-path.png"
-              alt="Flagstone garden path at night lit by brass path lights with uplit tree trunks behind"
-              fill
-              sizes="(min-width: 768px) 65vw, 100vw"
-              className={`object-cover transition-[filter] duration-1000 ${on ? '' : 'brightness-[0.18] saturate-[0.3]'}`}
-            />
-          </div>
-          <div className="flex flex-col gap-4 md:col-span-4">
-            <div className="relative aspect-square overflow-hidden rounded-sm md:aspect-auto md:flex-1">
-              <Image
-                src="/work/lighting-fixture.png"
-                alt="Solid brass uplight grazing a natural stone wall at dusk"
-                fill
-                sizes="(min-width: 768px) 30vw, 100vw"
-                className={`object-cover transition-[filter] duration-1000 ${on ? '' : 'brightness-[0.18] saturate-[0.3]'}`}
-              />
-            </div>
-            <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-sm bg-primary-foreground/10">
-              {zones.map((z) => (
-                <li key={z} className="bg-foreground p-4 text-sm text-primary-foreground/80">
-                  {z}
-                </li>
-              ))}
-            </ul>
+          <div className="night-panel" role="group" aria-label="Switch the lights">
+            {groups.map((g) => (
+              <button
+                key={g.id}
+                type="button"
+                role="switch"
+                aria-checked={on[g.id]}
+                onClick={() => setOn((s) => ({ ...s, [g.id]: !s[g.id] }))}
+              >
+                <span>
+                  {g.name}
+                  <small>{g.note}</small>
+                </span>
+                <i aria-hidden="true" />
+              </button>
+            ))}
+            <p>Design concept</p>
           </div>
         </div>
-
-        <dl className="mt-16 grid gap-10 border-t border-primary-foreground/15 pt-10 sm:grid-cols-2 lg:grid-cols-4">
-          {specs.map((s) => (
-            <div key={s.k}>
-              <dt className="text-xs uppercase tracking-[0.2em] text-accent">{s.k}</dt>
-              <dd className="mt-3 leading-relaxed text-primary-foreground/80">{s.v}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   )

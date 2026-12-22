@@ -1,5 +1,7 @@
 import { ProjectPhoto } from '@/components/site/project-photo'
 import { Lightbox } from '@/components/site/lightbox'
+import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
 import './harvest-blog.css'
 
 /*
@@ -223,7 +225,8 @@ export function HarvestStory() {
             <div className="col">
               <div>
                 <h2>Have a piece worth saving?</h2>
-                <p>Cullen Contracting restores furniture and builds custom cabinetry, landscapes and hardscapes in Barrie, Collingwood and the surrounding area. Get in touch to talk about your project.</p>
+                <p>We restore tables and furniture, and build new ones, for homes in Collingwood, The Blue Mountains and southern Georgian Bay. Send a photo and we will tell you what it needs.</p>
+                <Link href="/#consult" className="scene-button">Start a conversation <ArrowUpRight size={17} aria-hidden="true" /></Link>
               </div>
               <div className="tags">Furniture restoration<br />Cabinetmaking<br />Landscaping and hardscape</div>
             </div>

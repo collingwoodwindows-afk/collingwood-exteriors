@@ -7,7 +7,7 @@ import { Wordmark } from './wordmark'
 export function SiteFooter() {
   return (
     <footer className="bg-foreground text-primary-foreground">
-      <div className="wrap flex flex-col gap-8 border-b border-primary-foreground/10 py-16 md:flex-row md:items-end md:justify-between md:py-24">
+      <div className="foot-cta wrap flex flex-col gap-8 border-b border-primary-foreground/10 py-16 md:flex-row md:items-end md:justify-between md:py-24">
         <p className="max-w-3xl display">Built once. Built to stay.</p>
         <Link
           href="/#consult"

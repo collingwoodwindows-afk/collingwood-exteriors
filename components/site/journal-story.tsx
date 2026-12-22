@@ -2,6 +2,8 @@ import { ProjectPhoto } from '@/components/site/project-photo'
 import { Lightbox } from '@/components/site/lightbox'
 import sizes from '@/lib/work-sizes.json'
 import type { Story, StoryChapter, StoryPhoto } from '@/lib/stories'
+import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
 import './harvest-blog.css'
 
 /*
@@ -76,7 +78,7 @@ export function JournalStory({ s }: { s: Story }) {
   const after = s.chapters.slice(s.bandAfter)
   return (
     <Lightbox>
-      <div className="hb">
+      <div className="hb hb-stone">
         <header className="hero">
           <div className="hero-photo"><Img p={s.cover} sizes="100vw" priority /></div>
           <div className="title"><div>
@@ -132,6 +134,7 @@ export function JournalStory({ s }: { s: Story }) {
               <div>
                 <h2>{s.foot.title}</h2>
                 <p>{s.foot.body}</p>
+                <Link href="/#consult" className="scene-button">Book a site visit <ArrowUpRight size={17} aria-hidden="true" /></Link>
               </div>
               <div className="tags">{s.foot.tags.map((t, i) => <span key={t}>{i > 0 && <br />}{t}</span>)}</div>
             </div>

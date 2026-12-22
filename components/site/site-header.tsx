@@ -45,7 +45,7 @@ export function SiteHeader() {
         }`}
       >
         <a href="/" className="flex flex-col leading-none" onClick={() => setOpen(false)}>
-          <Wordmark />
+          <Wordmark sub={false} />
         </a>
 
         <nav aria-label="Main" className="hidden items-center gap-9 text-sm lg:flex">

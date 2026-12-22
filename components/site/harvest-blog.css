@@ -4,15 +4,15 @@
  * in place of Fraunces (headings) and Figtree (reading text).
  */
 .hb {
-  --hb-bg: #ffffff;
+  --hb-bg: #faf9f5;
   --hb-ink: #23201d;
   --hb-soft: #5d5750;
   --hb-fir: #3b2f26;
   --hb-firink: #f3eee8;
   --hb-grey: #eef0f0;
   --hb-line: #dcd8d2;
-  --hb-accent: #2f6b86;
-  --hb-panel: #ffffff;
+  --hb-accent: #8f6427;
+  --hb-panel: #faf9f5;
   --hb-head: var(--font-geist), 'Geist', system-ui, sans-serif;
   --hb-body: var(--font-geist), 'Geist', system-ui, sans-serif;
   background: var(--hb-bg);
@@ -101,7 +101,7 @@
 .hb .steps p { font-size: 15.5px; margin: 0; color: var(--hb-soft); }
 
 /* spec card */
-.hb .spec { clear: both; border: 1px solid var(--hb-line); border-radius: 6px; padding: 22px 24px; margin: 8px 0 28px; }
+.hb .spec { clear: both; border: 1px solid var(--hb-line); border-radius: 6px; padding: 22px 24px; margin: 28px 0 28px; }
 .hb .spec h3 { margin-bottom: 12px; }
 .hb .spec dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 20px; margin: 0; font-size: 15.5px; }
 .hb .spec dt { font-weight: 600; }
@@ -145,3 +145,12 @@
 @media (prefers-reduced-motion: reduce) {
   .hb .stages img { transition: none; }
 }
+
+/* Stone, deck and porch stories use the site's forest tone; the table keeps its fir brown. */
+.hb-stone { --hb-fir: #2f3b33; --hb-firink: #f1f2ec; --hb-grey: #e9eae3; --hb-line: #d5d7cd; --hb-ink: #202521; --hb-soft: #586059; }
+.hb-stone .band p, .hb-stone .foot p { color: #d5dacf; }
+.hb-stone .keep figcaption, .hb-stone .foot .tags { color: #b9c1b6; }
+.hb .foot .scene-button { margin-top: 22px; color: var(--foreground); text-decoration: none; }
+.hb h1 { letter-spacing: -0.045em; font-weight: 600; font-size: clamp(36px, 5.4vw, 66px); line-height: 1; }
+.hb h2 { letter-spacing: -0.04em; font-weight: 600; }
+.hb figure img, .hb .stages img, .hb .spec, .hb .title > div { border-radius: 2px; }

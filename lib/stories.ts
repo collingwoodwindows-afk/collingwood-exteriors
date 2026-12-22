@@ -353,7 +353,7 @@ patio.chapters.push(
 )
 
 for (const s of [granite, deck, porch, patio]) {
-  s.foot = { title: 'Planning a project?', body: `Cullen Contracting builds landscapes, hardscapes and outdoor living spaces ${area}`, tags: ['Landscaping and hardscape', 'Natural stone', 'Decks and timber'] }
+  s.foot = { title: 'Planning a project?', body: `We build stonework, railings, lighting and decks across Collingwood, The Blue Mountains and southern Georgian Bay. Walk the property with us and we will talk it through.`, tags: ['Landscaping and hardscape', 'Natural stone', 'Decks and timber'] }
 }
 
 export const stories: Record<string, Story> = Object.fromEntries([granite, deck, porch, patio].map((s) => [s.slug, s]))

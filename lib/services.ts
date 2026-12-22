@@ -93,7 +93,7 @@ export const services: Service[] = [
     name: 'Landscape lighting',
     line: 'Architectural outdoor lighting for paths, stairs and stonework, with premium fixtures from our specialist supplier.',
     points: ['Solid brass, warm 2700K', 'Wiring buried and mapped', 'Astronomical timers, app control'],
-    img: { src: '/work/lighting-path.png', alt: 'Flagstone garden path lit at night by brass path lights' },
+    img: { src: '/work/lighting-path.webp', alt: 'Flagstone garden path lit at night by brass path lights' },
     statement: 'Lighting that makes the property yours after dark.',
     intro:
       'We design lighting with the stone, not after it. Wire runs go in before the base is built, fixtures are solid brass that weathers rather than corrodes, and every lamp is aimed at night once the job is done.',
@@ -105,9 +105,9 @@ export const services: Service[] = [
       { title: 'Aim and adjust', body: 'A final night visit to aim every fixture and set the scenes with you.' },
     ],
     gallery: [
-      { src: '/work/lighting-path.png', alt: 'Flagstone path lit by brass path lights' },
-      { src: '/work/lighting-fixture.png', alt: 'Solid brass landscape light fixture' },
-      { src: '/work/hero-dusk.png', alt: 'Waterfront home and patio lit at dusk' },
+      { src: '/work/lighting-path.webp', alt: 'Flagstone path lit by brass path lights' },
+      { src: '/work/lighting-fixture.webp', alt: 'Solid brass landscape light fixture' },
+      { src: '/work/hero-dusk.webp', alt: 'Waterfront home and patio lit at dusk' },
     ],
     specs: [
       { label: 'Fixtures', value: 'Solid cast brass' },
@@ -159,7 +159,7 @@ export const services: Service[] = [
     name: 'Fire features',
     line: 'Built-in stone fire pits, hearths and seat walls, sized to the people who gather there.',
     points: ['Wood or natural gas', 'Cut-stone caps, firebrick lined', 'Seat walls at 450 mm'],
-    img: { src: '/work/fire-feature.png', alt: 'Limestone fire pit set into a flagstone patio with a stone seat wall' },
+    img: { src: '/work/fire-feature.webp', alt: 'Limestone fire pit set into a flagstone patio with a stone seat wall' },
     statement: 'The place everyone ends up at the end of the night.',
     intro:
       'We build fire pits and hearths into the stonework so they read as part of the property, not something dropped on top. Firebrick-lined, capped in cut stone and sized so the seat walls sit at the right distance from the heat.',
@@ -171,8 +171,8 @@ export const services: Service[] = [
       { title: 'Seat and light', body: 'Seat walls at 450 mm, with lighting tucked under the caps.' },
     ],
     gallery: [
-      { src: '/work/fire-feature.png', alt: 'Limestone fire pit set into a flagstone patio' },
-      { src: '/work/hero-dusk.png', alt: 'Patio with fire pit at dusk overlooking the bay' },
+      { src: '/work/fire-feature.webp', alt: 'Limestone fire pit set into a flagstone patio' },
+      { src: '/work/hero-dusk.webp', alt: 'Patio with fire pit at dusk overlooking the bay' },
     ],
     specs: [
       { label: 'Fuel', value: 'Wood, natural gas or propane' },
@@ -203,7 +203,7 @@ export const services: Service[] = [
       { title: 'Deck and finish', body: 'Boards, stairs and railings are fitted, cut ends sealed and every edge finished clean.' },
     ],
     gallery: [
-      { src: '/work/deck-framing.png', alt: 'Deck framing on helical piles' },
+      { src: '/work/deck-framing.webp', alt: 'Deck framing on helical piles' },
       { src: '/work/deck-finished-wide.webp', alt: 'Finished two-level hardwood deck with cable railings' },
     ],
     specs: [

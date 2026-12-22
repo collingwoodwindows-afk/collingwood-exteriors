@@ -58,5 +58,11 @@
   "/work/railings/rail-glass-deck-dusk.webp": "/work/responsive/rail-glass-deck-dusk-640.webp 640w, /work/railings/rail-glass-deck-dusk.webp 800w",
   "/work/railings/rail-glass-veranda.webp": "/work/responsive/rail-glass-veranda-640.webp 640w, /work/railings/rail-glass-veranda.webp 800w",
   "/work/railings/rail-glass-terrace-view.webp": "/work/responsive/rail-glass-terrace-view-640.webp 640w, /work/railings/rail-glass-terrace-view.webp 800w",
-  "/work/railings/rail-picket-stone-steps.webp": "/work/responsive/rail-picket-stone-steps-640.webp 640w, /work/responsive/rail-picket-stone-steps-1080.webp 1080w, /work/railings/rail-picket-stone-steps.webp 2000w"
+  "/work/railings/rail-picket-stone-steps.webp": "/work/responsive/rail-picket-stone-steps-640.webp 640w, /work/responsive/rail-picket-stone-steps-1080.webp 1080w, /work/railings/rail-picket-stone-steps.webp 2000w",
+  "/work/hero-dusk.webp": "/work/responsive/hero-dusk-640.webp 640w, /work/responsive/hero-dusk-1080.webp 1080w, /work/hero-dusk.webp 1376w",
+  "/work/lighting-path.webp": "/work/responsive/lighting-path-640.webp 640w, /work/responsive/lighting-path-1080.webp 1080w, /work/lighting-path.webp 1408w",
+  "/work/lighting-fixture.webp": "/work/responsive/lighting-fixture-640.webp 640w, /work/responsive/lighting-fixture-1080.webp 1080w, /work/lighting-fixture.webp 1408w",
+  "/work/fire-feature.webp": "/work/responsive/fire-feature-640.webp 640w, /work/responsive/fire-feature-1080.webp 1080w, /work/fire-feature.webp 1408w",
+  "/work/deck-framing.webp": "/work/responsive/deck-framing-640.webp 640w, /work/responsive/deck-framing-1080.webp 1080w, /work/deck-framing.webp 1408w",
+  "/work/deck-finished.webp": "/work/responsive/deck-finished-640.webp 640w, /work/responsive/deck-finished-1080.webp 1080w, /work/deck-finished.webp 1408w"
 }

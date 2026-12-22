@@ -1,13 +1,12 @@
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
-import Image from 'next/image'
 
 import { ProjectPhoto } from './project-photo'
 
 export function Hero() {
   return (
     <section className="bay-scene" aria-labelledby="bay-title">
-      <Image
-        src="/work/hero-dusk.png"
+      <ProjectPhoto
+        src="/work/hero-dusk.webp"
         alt="A lit stone terrace beneath tall pines at dusk"
         fill
         priority
@@ -15,7 +14,7 @@ export function Hero() {
         className="scene-photo"
       />
       <div className="scene-inner">
-        <p className="scene-locator"><span aria-hidden="true">⌖</span> Southern Georgian Bay, Ontario</p>
+        <p className="scene-locator"><span aria-hidden="true">⌖</span> Design concept<b>, Southern Georgian Bay</b></p>
         <div className="scene-body">
           <div className="scene-copy">
             <p className="scene-kicker">Stone · Railings · Lighting</p>
